@@ -39,6 +39,9 @@ Requires your own API key from the portal (not needed for the microdata tools). 
 | `fiscal_*` (3개) | 예산·결산·세입·세출 등 재정 데이터셋 찾기와 조회 (열린재정) |
 | `emp_*` (3개) | 시·군·구의 구인·구직, 고용보험, 실업급여 합계 (EIS 고용행정통계) |
 | `bill_*` (2개) | 국회 의안 찾기와 심사 경과 (열린국회정보) |
+| `minutes_*` (2개) | 국회 위원회·공청회·국정감사 회의록 찾기, PDF 링크 (열린국회정보). 발언 내용은 없음 |
+| `trade_by_country` | 품목(HS코드)별·국가별 월별 수출입 금액과 중량 (관세청). 물품만 집계 |
+| `list_sources_used` | 조회한 자료의 출처 목록 보기 |
 
 모든 조회 도구는 읽기 전용이며 각 기관이 공개한 Open API만 호출합니다. 원천데이터 도구는 인터넷을 쓰지 않고 PC 안에서만 동작하며, **집계 결과만** 돌려줍니다(개별 응답은 돌려주지 않음).
 
@@ -70,8 +73,9 @@ Requires your own API key from the portal (not needed for the microdata tools). 
 | 공연 예매·공연장 | [KOPIS](https://www.kopis.or.kr) → 고객센터 → OPEN API |
 | 영화 박스오피스·영화 정보 | [KOBIS Open API](https://www.kobis.or.kr/kobisopenapi/homepg/main/main.do) → 키 발급/관리 |
 | 외래관광객·국민 해외관광객·관광수지 | [공공데이터포털](https://www.data.go.kr)에서 '한국문화관광연구원_출입국관광통계서비스_GW' 활용신청 |
+| 품목별·국가별 수출입 | 공공데이터포털에서 [관세청_품목별 국가별 수출입실적(GW)](https://www.data.go.kr/data/15100475/openapi.do) 활용신청(키는 위와 같음, 신청은 따로. 이름이 비슷한 '국가별 수출입실적'이 아님) |
 | 예산·결산 등 재정 | [열린재정](https://www.openfiscaldata.go.kr) → OPEN API → 인증키 발급 |
-| 국회 의안 | [열린국회정보](https://open.assembly.go.kr) → Open API → 인증키 발급 |
+| 국회 의안·회의록 | [열린국회정보](https://open.assembly.go.kr) → Open API → 인증키 발급 |
 | 시·군·구 고용, 원천데이터 집계 | 필요 없음 |
 
 ---
@@ -108,7 +112,7 @@ Requires your own API key from the portal (not needed for the microdata tools). 
    }
    ```
    - `MCST_DATA_DIR`은 원천데이터를 쓸 때만 필요합니다(비우면 `문서\mcst-data`).
-   - 특정 버전에 고정하려면 주소 끝에 `@v0.3.4`처럼 버전을 붙입니다.
+   - 특정 버전에 고정하려면 주소 끝에 `@v0.4.0`처럼 버전을 붙입니다.
    - Windows에서 Claude Desktop이 `uvx`를 찾지 못하면 `command`에 전체 경로를 넣으세요. 경로는 PowerShell에서 `(Get-Command uvx).Source`로 확인할 수 있습니다(JSON 안에서는 `\`를 `\\`로 씁니다).
 3. Claude Desktop을 **완전히 종료**(트레이 아이콘까지)했다가 다시 켭니다. 새 대화의 도구 목록에 `mcst-stat`이 보이면 연결된 것입니다.
 4. "문화셈터 키 상태 확인해 줘"라고 물어 키가 정상인지 확인할 수 있습니다.
@@ -157,7 +161,11 @@ claude mcp add mcst-stat -e MCST_API_KEY=여기에_발급받은_키 -- uvx --fro
 
 ## 출처 표시
 
-수치를 돌려주는 도구는 항상 출처 정보를 함께 돌려주며, AI가 답변에 밝히도록 안내합니다.
+자료를 돌려주는 도구는 항상 출처를 함께 돌려주며, AI가 글 끝에 '활용 데이터' 목록을 쓰도록 지시합니다.
+
+- **자료 번호:** 결과마다 `[자료 1]`처럼 번호와 붙여 넣을 출처 문구(기관·자료명·조회 조건·조회 시각·링크)가 붙습니다.
+- **빠진 출처 대조:** "사용한 자료 목록 보여줘"라고 하면 프로그램을 켠 뒤 조회한 자료를 모두 보여 줍니다. 기록은 PC의 메모리에만 있고 프로그램을 끄면 지워집니다.
+- **한계:** AI가 쓰는 최종 문장까지 강제할 수는 없습니다. 글을 쓰기 전에 위 목록과 한 번 대조하세요.
 
 - **공표 통계표(`get_table_data`):** 통계명(예: 국민여가활동조사), 통계표 이름과 ID(`STBL-…`), 기준연도, 문화셈터 통계표 화면 링크, `출처: 문화체육관광부 문화셈터(https://stat.mcst.go.kr)`, 이용 조건 안내
 - **원천데이터(`query_local_dataset`):** 조사·구분·연도·파일 이름, "공표값이 아니라 PC에서 집계한 값"이라는 안내, MDSS 출처
@@ -214,7 +222,9 @@ uv run --no-project --python 3.14 scripts\deploy_cloudrun.py   # 빌드·배포�
 - **커넥터 주소(비밀 값 포함)는 다른 사람과 나누지 마세요.** 인증키를 나눠 쓰는 것과 같습니다. 다른 사람에게는 위의 원천데이터 집계 서버(`--tools data`)를 엽니다.
 - 준비·비용·보안·문제 해결: [docs/cloudrun_deploy.md](docs/cloudrun_deploy.md)
 
-## 면책
+## 이용 전 확인 (면책)
+
+> 이 도구는 비공식 도구이며, 결과의 정확성·완전성을 보증하지 않습니다. 수치와 내용은 이용자가 원자료에서 직접 확인해야 하며, 이용 결과에 대한 책임은 이용자에게 있습니다. 제작자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다.
 
 - 이 프로그램은 문화체육관광부를 비롯한 자료 제공 기관과 무관한 개인 프로젝트이며, 어떠한 보증도 하지 않습니다([LICENSE](LICENSE)).
 - 공표 통계표 수치의 정확성과 최신성은 원 자료인 문화셈터를 따릅니다. 이 프로그램은 Open API 응답을 그대로 옮기되, 표시 형식(소수점 등)만 정리합니다. 원천데이터 집계값은 이 프로그램이 PC에서 계산한 값이며 공표값이 아닙니다.

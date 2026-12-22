@@ -19,7 +19,7 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from . import assembly, fiscal, kobis, kopis, tourstat
+from . import assembly, customs, fiscal, kobis, kopis, tourstat
 from .config import EXTERNAL_APIS, ConfigError, external_key, external_key_status
 from .extbase import ExternalApiError, ExternalClient, numberize
 
@@ -71,6 +71,16 @@ KEY_GUIDES = {
         ],
         "link": tourstat.SITE_URL,
     },
+    "customs": {
+        "steps": [
+            "공공데이터포털(https://www.data.go.kr)에 로그인합니다.",
+            "'관세청_품목별 국가별 수출입실적(GW)' 화면에서 '활용신청'을 누릅니다(개발단계 자동승인, 무료). "
+            "출입국관광통계를 이미 신청했더라도 이 API는 따로 신청해야 하며, 이름이 비슷한 '국가별 수출입실적(GW)'은 다른 API입니다.",
+            "키는 출입국관광통계와 같은 일반 인증키를 씁니다. 이미 DATA_GO_KR_API_KEY에 넣었다면 다시 넣을 필요가 없습니다. "
+            "승인 직후에는 1시간쯤 걸릴 수 있습니다.",
+        ],
+        "link": customs.SITE_URL,
+    },
     "openfiscal": {
         "steps": [
             "열린재정(https://www.openfiscaldata.go.kr)에 로그인합니다(회원가입 필요).",
@@ -96,7 +106,7 @@ KEY_GUIDES = {
 API_BOX = {
     "KOPIS_API_KEY": "KOPIS(공연예술통합전산망) Open API 키",
     "KOBIS_API_KEY": "KOBIS(영화관입장권통합전산망) Open API 키",
-    "DATA_GO_KR_API_KEY": "공공데이터포털 인증키(출입국관광통계)",
+    "DATA_GO_KR_API_KEY": "공공데이터포털 인증키(출입국관광통계·관세청)",
     "OPENFISCAL_API_KEY": "열린재정 Open API 인증키",
     "ASSEMBLY_API_KEY": "열린국회정보 Open API 인증키",
 }
@@ -125,6 +135,7 @@ class _State:
 _state = _State()
 _CLASSES: dict[str, type[ExternalClient]] = {
     "kopis": kopis.KopisClient, "kobis": kobis.KobisClient, "datagokr": tourstat.TourStatClient,
+    "customs": customs.CustomsClient,
     "openfiscal": fiscal.FiscalClient, "assembly": assembly.AssemblyClient,
 }
 

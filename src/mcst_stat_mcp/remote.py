@@ -31,6 +31,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import ToolAnnotations
 from starlette.applications import Starlette
 
+from .citations import DISCLAIMER, CitedServer
 from .config import ConfigError, load_local_settings
 from .local.store import LocalDataError, LocalStore
 
@@ -158,7 +159,7 @@ def create_remote_server(state: RemoteState | None = None) -> MCPServer:
         finally:
             logger.info("원격 MCP 서버 종료")
 
-    server = MCPServer(
+    server = CitedServer(  # 여러 사람이 쓰므로 조회 기록(source_log)은 두지 않는다
         "mcst-stat-remote",
         description="문화셈터 MDSS 원천데이터 집계 결과를 제공하는 원격 MCP 서버(비공식)",
         instructions=(
@@ -168,7 +169,8 @@ def create_remote_server(state: RemoteState | None = None) -> MCPServer:
             "결과에 cautions(이 데이터의 주의사항)가 있으면 수치와 함께 반드시 알린다. "
             f"응답자 수가 {st.min_cell} 미만인 칸은 숨겨져 있으니(suppressed) 값을 추측하지 않는다. "
             "공표 통계표 조회는 이 서버에 없으므로, 필요하면 사용자가 각자 설치한 mcst-stat 도구를 쓰라고 안내한다. "
-            "문화체육관광부와 무관한 비공식 도구이다."
+            "답이나 글 끝에는 '활용 데이터' 목록을 두고 결과의 attribution.reference와 check_notice를 반드시 적는다. "
+            f"문화체육관광부와 무관한 비공식 도구이다. {DISCLAIMER}"
         ),
         lifespan=lifespan,
     )

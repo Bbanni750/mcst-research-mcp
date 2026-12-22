@@ -225,8 +225,9 @@ EXTERNAL_APIS: dict[str, ExternalApi] = {
     "kopis": ExternalApi("kopis", "KOPIS_API_KEY", "service", "KOPIS(공연예술통합전산망)"),
     "kobis": ExternalApi("kobis", "KOBIS_API_KEY", "key", "KOBIS(영화관입장권통합전산망)"),
     "datagokr": ExternalApi("datagokr", "DATA_GO_KR_API_KEY", "serviceKey", "공공데이터포털(출입국관광통계)"),
+    "customs": ExternalApi("customs", "DATA_GO_KR_API_KEY", "serviceKey", "공공데이터포털(관세청 수출입실적)"),
     "openfiscal": ExternalApi("openfiscal", "OPENFISCAL_API_KEY", "Key", "열린재정(재정정보공개시스템)"),
-    "assembly": ExternalApi("assembly", "ASSEMBLY_API_KEY", "KEY", "열린국회정보(국회 의안정보)"),
+    "assembly": ExternalApi("assembly", "ASSEMBLY_API_KEY", "KEY", "열린국회정보(국회 의안·회의록)"),
 }
 
 

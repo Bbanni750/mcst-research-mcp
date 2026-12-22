@@ -17,7 +17,8 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from . import assembly_tools, emp_tools, ext_tools, fiscal_tools, tour_tools
+from . import assembly_tools, citations, customs_tools, emp_tools, ext_tools, fiscal_tools, minutes_tools, tour_tools
+from .citations import CitedServer, SourceLog
 from .client import McstApiError, McstClient
 from .config import ConfigError, key_source, key_status, load_local_settings, load_settings
 from .local.store import LocalDataError, LocalStore
@@ -46,14 +47,15 @@ async def _lifespan(_server: MCPServer) -> AsyncIterator[dict[str, Any]]:
         logger.info("mcst-stat MCP 서버 종료")
 
 
-mcp = MCPServer(
+mcp = CitedServer(
     "mcst-stat",
     title="문화체육관광 연구자용 MCP",
     description=(
         "문화셈터(stat.mcst.go.kr) 통계표 Open API 조회, MDSS 원천데이터 로컬 집계, "
-        "KOPIS(공연예술통합전산망)·KOBIS(영화관입장권통합전산망)·출입국관광통계(한국문화관광연구원)·열린재정(재정정보공개시스템)·EIS 고용행정통계·열린국회정보(의안) Open API 조회를 하는 비공식 MCP 서버"
+        "KOPIS(공연예술통합전산망)·KOBIS(영화관입장권통합전산망)·출입국관광통계(한국문화관광연구원)·열린재정(재정정보공개시스템)·EIS 고용행정통계·열린국회정보(의안·회의록)·관세청 수출입실적 Open API 조회를 하는 비공식 MCP 서버"
     ),
     instructions=(
+        citations.INSTRUCTIONS +
         "문화체육관광부 문화셈터의 승인통계 통계표를 찾아보고 수치를 조회한다. "
         "처음에는 list_stat_categories로 분야·통계 목록을 보고, browse_stat_tree로 분류를 내려가며 통계표를 찾는다. "
         "수치를 답할 때는 도구가 돌려준 출처(통계명, 통계표 ID, 기준연도, 링크)를 함께 밝힌다. "
@@ -73,10 +75,14 @@ mcp = MCPServer(
         "시·군·구의 구인·구직·취업, 고용보험 피보험자·취득·상실, 실업급여 신청·지급(월별)은 EIS 고용행정통계 emp_* 도구로 조회한다"
         "(인증키 불필요, 줄을 더한 합계만 돌려줌, 한 번에 시·군·구 1곳). 답할 때 source.citation을 밝힌다. "
         "국회 의안(법률안·예산안 등)의 발의·심사·처리 현황은 bill_search(찾기) → bill_detail(심사 경과)로 조회하고 source.citation을 밝힌다. "
+        "국회 위원회 회의록은 minutes_search(안건·위원회·날짜), 공청회·국정감사 회의록은 minutes_hearing_audit으로 찾는다. "
+        "회의록 도구는 목록과 PDF 링크만 주므로 발언 내용을 추측해 답하지 않는다. "
+        "품목(HS코드)별·국가별 수출입 금액은 관세청 trade_by_country로 조회한다. 물품만 센 통계라 콘텐츠산업 수출액으로 쓰지 않는다. "
         "KOPIS·KOBIS·공공데이터포털·열린재정·열린국회정보 키가 없다는 오류가 나면 get_api_key_guide의 other_apis로 안내한다. "
-        "문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원·기획재정부·한국재정정보원·고용노동부·한국고용정보원·국회사무처와 무관한 비공식 도구이다."
+        "문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원·기획재정부·한국재정정보원·고용노동부·한국고용정보원·국회사무처·관세청과 무관한 비공식 도구이다."
     ),
     lifespan=_lifespan,
+    source_log=SourceLog(),
 )
 
 READ_ONLY = ToolAnnotations(readOnlyHint=True, openWorldHint=True, idempotentHint=True)
@@ -532,7 +538,7 @@ async def get_api_key_guide(check: bool = True) -> dict[str, Any]:
     인증키 오류(키 없음, 코드 20·21)가 나거나 사용자가 키 발급 방법을 물을 때 부른다.
     - check: true면 키가 설정되어 있을 때 문화셈터에 가벼운 시험 호출을 해서 키가 통하는지 확인한다.
     키 값 자체는 어떤 경우에도 돌려주지 않는다.
-    KOPIS(공연)·KOBIS(영화)·공공데이터포털(출입국관광통계)·열린재정(재정)·열린국회정보(의안) 키의 상태와 발급 방법은 결과의 other_apis에 있다(check=true면 시험 호출도 한다).
+    KOPIS(공연)·KOBIS(영화)·공공데이터포털(출입국관광통계, 관세청)·열린재정(재정)·열린국회정보(의안·회의록) 키의 상태와 발급 방법은 결과의 other_apis에 있다(check=true면 시험 호출도 한다).
     결과의 key_source는 이 사용자가 키를 실제로 넣어 둔 곳이다. 키를 바꾸는 방법을 안내할 때는
     key_source.change_here를 안내하고, 다른 설치 방식(where_to_put의 나머지)은 사용자가 물을 때만 말한다.
     """
@@ -561,6 +567,7 @@ async def get_api_key_guide(check: bool = True) -> dict[str, Any]:
             "faq_link": f"{SITE_URL}/portal/intro/faq",
             "note": "원천데이터(MDSS 파일) 로컬 집계 도구는 인증키 없이도 쓸 수 있습니다.",
             "contact": CONTACT,
+            "disclaimer": citations.DISCLAIMER,
         }
         if check and status == "set":
             try:
@@ -670,6 +677,9 @@ tour_tools.register(mcp)
 fiscal_tools.register(mcp)
 emp_tools.register(mcp)
 assembly_tools.register(mcp)
+minutes_tools.register(mcp)
+customs_tools.register(mcp)
+citations.register(mcp, LOCAL_READ_ONLY)
 
 
 def _result_item(t: tuple[str, str, str]) -> dict[str, Any]:
