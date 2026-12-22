@@ -2,7 +2,7 @@
 
 > **문화체육관광부와 무관한 비공식 도구입니다.** 문화체육관광부나 문화셈터가 만들거나 관리하는 프로그램이 아닙니다.
 
-문화체육관광부 통계 포털 **[문화셈터](https://stat.mcst.go.kr)**의 통계를 Claude 같은 AI가 쓸 수 있게 해 주는 [MCP](https://modelcontextprotocol.io) 서버입니다.
+문화체육관광부 통계 포털 <b>[문화셈터](https://stat.mcst.go.kr)</b>의 통계를 Claude 같은 AI가 쓸 수 있게 해 주는 [MCP](https://modelcontextprotocol.io) 서버입니다.
 
 - **공표 통계표 조회:** "2025년 20대 영화 관람률 알려줘"처럼 말로 물으면, 문화셈터가 공개한 통계표 Open API에서 알맞은 표를 찾아 **수치와 출처를 함께** 답합니다.
 - **원천데이터 집계:** 문화셈터 MDSS에서 직접 내려받은 원천데이터를 PC에서 가중 집계해, 공표 통계표에 없는 교차분석을 할 수 있습니다. 원천데이터는 PC 밖으로 나가지 않습니다.
@@ -54,7 +54,7 @@ Requires your own API key from the portal (not needed for the microdata tools). 
 ## 설치 (Windows, Claude Desktop)
 
 1. [Releases](https://github.com/Bbanni750/mcst-research-mcp/releases/latest)에서 `.mcpb` 파일을 내려받습니다.
-2. 파일을 두 번 눌러 **설치(Install)**를 누릅니다. 필요한 부품을 받느라 몇 분 걸릴 수 있습니다. 열리지 않으면 Claude Desktop의 설정 → 확장(Extensions) 화면에 끌어다 놓습니다.
+2. 파일을 두 번 눌러 <b>설치(Install)</b>를 누릅니다. 필요한 부품을 받느라 몇 분 걸릴 수 있습니다. 열리지 않으면 Claude Desktop의 설정 → 확장(Extensions) 화면에 끌어다 놓습니다.
 3. 설정 칸에 쓸 기관의 인증키를 넣습니다. **필요한 것만** 넣으면 됩니다.
 4. Claude Desktop을 완전히 종료했다가 다시 켭니다. "인증키 상태 확인해 줘"라고 물으면 잘 됐는지 알려 줍니다.
 
