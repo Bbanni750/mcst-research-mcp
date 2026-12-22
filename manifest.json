@@ -1,0 +1,242 @@
+{
+  "manifest_version": "0.4",
+  "name": "mcst-stat",
+  "display_name": "문화체육관광 연구자용 MCP",
+  "version": "0.3.4",
+  "description": "문화셈터 통계표 Open API 조회, MDSS 원천데이터 로컬 집계, KOPIS(공연)·KOBIS(영화)·출입국관광통계(관광) Open API 조회. 문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원과 무관한 비공식 도구입니다.",
+  "long_description": "문화체육관광부 통계 포털 문화셈터(stat.mcst.go.kr)의 통계표를 찾아 수치와 출처를 함께 돌려주고, MDSS 원천데이터를 PC에서 가중 집계합니다. 원천데이터는 PC 밖으로 보내지 않고, 도구는 집계 결과만 돌려줍니다. 공연예술통합전산망(KOPIS)의 예매상황판·공연/예매 통계·공연/공연시설 정보와 영화관입장권통합전산망(KOBIS)의 박스오피스·영화 정보도 각 기관 키로 조회합니다(키는 선택).\n\n출입국관광통계(한국문화관광연구원, 공공데이터포털): 월별 방한 외래관광객·국민 해외관광객 수, 성별·연령·목적·입출국항별 세부, 평균 체재일, 관광수지(2020년까지)를 tour_* 도구로 조회합니다. 공공데이터포털 일반 인증키가 필요합니다.\n\n이용조건·업데이트 문의: 강용수 (kys@kcti.re.kr)",
+  "author": {
+    "name": "강용수",
+    "email": "kys@kcti.re.kr"
+  },
+  "license": "MIT",
+  "keywords": [
+    "문화셈터",
+    "통계",
+    "MDSS",
+    "문화체육관광",
+    "statistics",
+    "korea",
+    "KOPIS",
+    "KOBIS",
+    "공연",
+    "영화",
+    "박스오피스",
+    "관광",
+    "외래관광객",
+    "출입국"
+  ],
+  "server": {
+    "type": "uv",
+    "entry_point": "src/mcst_stat_mcp/__main__.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "--no-dev",
+        "--quiet",
+        "mcst-stat-mcp"
+      ],
+      "env": {
+        "MCST_API_KEY": "${user_config.mcst_api_key}",
+        "KOPIS_API_KEY": "${user_config.kopis_api_key}",
+        "KOBIS_API_KEY": "${user_config.kobis_api_key}",
+        "MCST_INSTALL": "mcpb",
+        "PYTHONUTF8": "1",
+        "DATA_GO_KR_API_KEY": "${user_config.data_go_kr_api_key}",
+        "OPENFISCAL_API_KEY": "${user_config.openfiscal_api_key}",
+        "ASSEMBLY_API_KEY": "${user_config.assembly_api_key}",
+        "MCST_DB_PATH": "${user_config.data_file}"
+      }
+    }
+  },
+  "user_config": {
+    "data_file": {
+      "type": "file",
+      "title": "원천데이터 파일",
+      "description": "따로 받은 '문화셈터_원천데이터.duckdb'가 있으면 고르세요(먼저 내 PC에 복사). 없으면 비워 두고, MDSS에서 직접 내려받은 파일을 문서\\mcst-data 폴더에 넣은 뒤 '원천데이터 적재해 줘'라고 하세요.",
+      "required": false
+    },
+    "mcst_api_key": {
+      "type": "string",
+      "title": "문화셈터 Open API 키",
+      "description": "문화셈터 통계표 화면의 [Open API] 버튼으로 만든 URL 전체를 붙여넣거나 ctfcnVl 값만 넣으세요. 원천데이터 집계만 쓸 때는 비워도 됩니다.",
+      "sensitive": true,
+      "required": false
+    },
+    "kopis_api_key": {
+      "type": "string",
+      "title": "KOPIS(공연예술통합전산망) Open API 키",
+      "description": "공연 예매 순위·티켓판매 통계·공연/공연장 정보 도구(kopis_*)에 씁니다. kopis.or.kr → 고객센터 → OPEN API → 인증키 발급신청. 쓰지 않으면 비워 두세요.",
+      "sensitive": true,
+      "required": false
+    },
+    "kobis_api_key": {
+      "type": "string",
+      "title": "KOBIS(영화관입장권통합전산망) Open API 키",
+      "description": "영화 박스오피스·영화 정보 도구(kobis_*)에 씁니다. kobis.or.kr/kobisopenapi 회원가입 후 키 발급/관리. 쓰지 않으면 비워 두세요.",
+      "sensitive": true,
+      "required": false
+    },
+    "data_go_kr_api_key": {
+      "type": "string",
+      "title": "공공데이터포털 인증키(출입국관광통계)",
+      "description": "방한 외래관광객·국민 해외관광객·관광수지 도구(tour_*)에 씁니다. data.go.kr에서 '한국문화관광연구원_출입국관광통계서비스_GW' 활용신청 후 마이페이지의 일반 인증키. 쓰지 않으면 비워 두세요.",
+      "sensitive": true,
+      "required": false
+    },
+    "openfiscal_api_key": {
+      "type": "string",
+      "title": "열린재정 Open API 인증키",
+      "description": "예산·결산·세입·세출 등 재정 도구(fiscal_*)에 씁니다. 열린재정(openfiscaldata.go.kr) → 재정자료‧분석실 → OPEN API → 인증키 발급. 키 하나로 모든 데이터셋을 부릅니다. 쓰지 않으면 비워 두세요.",
+      "sensitive": true,
+      "required": false
+    },
+    "assembly_api_key": {
+      "type": "string",
+      "title": "열린국회정보 Open API 인증키",
+      "description": "국회 의안 도구(bill_*)에 씁니다. 열린국회정보(open.assembly.go.kr) 로그인 → Open API → 인증키 발급. 쓰지 않으면 비워 두세요.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "tools": [
+    {
+      "name": "list_stat_categories",
+      "description": "분야와 분야별 통계 목록 보기"
+    },
+    {
+      "name": "browse_stat_tree",
+      "description": "통계 → 분류 → 통계표로 한 단계씩 내려가며 보기"
+    },
+    {
+      "name": "search_stat_tables",
+      "description": "통계표를 이름으로 찾기"
+    },
+    {
+      "name": "get_table_structure",
+      "description": "통계표의 연도·구분·항목 목록 보기"
+    },
+    {
+      "name": "get_table_data",
+      "description": "통계표 수치를 출처와 함께 받기"
+    },
+    {
+      "name": "get_api_key_guide",
+      "description": "인증키 설정 상태 확인과 발급·입력 방법 안내"
+    },
+    {
+      "name": "load_local_files",
+      "description": "데이터 폴더의 MDSS 원천데이터를 로컬 DB에 적재"
+    },
+    {
+      "name": "list_local_datasets",
+      "description": "적재된 원천데이터 데이터셋 목록"
+    },
+    {
+      "name": "describe_local_dataset",
+      "description": "원천데이터 변수 목록과 코드표(항목정의서) 보기"
+    },
+    {
+      "name": "query_local_dataset",
+      "description": "원천데이터 가중 집계(분포·평균·합계)"
+    },
+    {
+      "name": "kobis_box_office",
+      "description": "영화 박스오피스(일별·주간·주말) 보기"
+    },
+    {
+      "name": "kobis_search_movies",
+      "description": "영화를 이름·감독·개봉연도로 찾기"
+    },
+    {
+      "name": "kobis_movie_info",
+      "description": "영화 상세정보 보기"
+    },
+    {
+      "name": "kobis_codes",
+      "description": "KOBIS 공통코드(지역·국적·영화유형) 보기"
+    },
+    {
+      "name": "kopis_search_performances",
+      "description": "기간·장르·지역으로 공연 찾기"
+    },
+    {
+      "name": "kopis_performance_detail",
+      "description": "공연 상세정보 보기"
+    },
+    {
+      "name": "kopis_search_venues",
+      "description": "공연시설 찾기"
+    },
+    {
+      "name": "kopis_venue_detail",
+      "description": "공연시설 상세정보 보기"
+    },
+    {
+      "name": "kopis_box_office",
+      "description": "공연 예매상황판(예매 순위) 보기"
+    },
+    {
+      "name": "kopis_stats",
+      "description": "공연·예매 통계(기간·지역·장르·공연별 등) 보기"
+    },
+    {
+      "name": "tour_visitor_counts",
+      "description": "월별 방한 외래관광객(국적별)·국민 해외관광객 수"
+    },
+    {
+      "name": "tour_visitor_details",
+      "description": "관광객을 성별·연령대·목적·입출국항별로 나눠 보기"
+    },
+    {
+      "name": "tour_avg_stay",
+      "description": "방한 외래관광객 국적별 평균 체재일"
+    },
+    {
+      "name": "tour_balance",
+      "description": "월별 관광수지(관광수입·지출, 2020년까지)"
+    },
+    {
+      "name": "fiscal_search",
+      "description": "열린재정 재정 데이터셋(198개) 찾기"
+    },
+    {
+      "name": "fiscal_describe",
+      "description": "열린재정 데이터셋의 요청인자·출력 항목 보기"
+    },
+    {
+      "name": "fiscal_get_data",
+      "description": "열린재정 재정 수치(예산·결산·세입·세출 등) 받기"
+    },
+    {
+      "name": "emp_job_seeking",
+      "description": "시·군·구 월별 구인·구직·취업 합계(EIS 고용행정통계)"
+    },
+    {
+      "name": "emp_insured",
+      "description": "시·군·구 월별 고용보험 피보험자·취득·상실 합계"
+    },
+    {
+      "name": "emp_unemployment_benefit",
+      "description": "시·군·구 월별 실업급여 신청·지급 합계"
+    },
+    {
+      "name": "bill_search",
+      "description": "국회 의안(법률안·예산안 등) 찾기"
+    },
+    {
+      "name": "bill_detail",
+      "description": "국회 의안 하나의 심사 경과와 보고서 링크"
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ]
+  }
+}
