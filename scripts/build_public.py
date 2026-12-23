@@ -18,7 +18,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 FILES = (
     ".env.example", ".gitignore", ".python-version", ".github/workflows/test.yml", "README.md", "CHANGELOG.md", "LICENSE",
-    "manifest.json", "pyproject.toml", "uv.lock", "docs/api_notes.md", "docs/cloudrun_deploy.md", "docs/사용안내_틀.html",
+    "manifest.json", "pyproject.toml", "uv.lock", "docs/api_notes.md", "docs/cloudrun_deploy.md", "docs/custom_connector.md",
+    "docs/사용안내_틀.html",
     "deploy/cloudrun/Dockerfile",
 )
 TREES = {"src": (".py", ".json"), "tests": (".py",), "scripts": (".py", ".ps1")}

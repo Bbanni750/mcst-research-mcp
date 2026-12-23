@@ -3,6 +3,8 @@
 PC에서 쓰는 mcst-stat 도구를 Google Cloud Run에 올려서, **claude.ai 웹과 모바일 앱**에서도 커넥터로 쓰는 방법입니다.
 운영자 **본인만** 쓰는 서버입니다(2026-12-17 결정).
 
+처음이라면 인증키와 원천데이터를 넣는 법까지 순서대로 적은 [커스텀 커넥터로 연결하기](custom_connector.md)를 먼저 보세요. 이 문서는 옵션·비용·보안·문제 해결을 자세히 다룹니다.
+
 | | PC(로컬, stdio) | Cloud Run(원격) |
 |---|---|---|
 | 쓸 수 있는 곳 | 이 PC의 Claude 데스크톱 | claude.ai 웹·모바일·데스크톱 어디서나 |
@@ -30,7 +32,7 @@ PC에서 쓰는 mcst-stat 도구를 Google Cloud Run에 올려서, **claude.ai �
    gcloud init          # 브라우저로 Google 로그인 → 위에서 만든 프로젝트 고르기
    ```
    (winget이 없으면 https://cloud.google.com/sdk/docs/install 의 Windows 설치 프로그램을 씁니다.)
-3. **PC에서 원천데이터 적재가 끝나 있어야** 합니다. 배포 스크립트가 PC의 로컬 DB(`%LOCALAPPDATA%\mcst-stat-mcp\local.duckdb`)를 그대로 복사해 올립니다.
+3. **PC에서 원천데이터 적재가 끝나 있어야** 합니다(PowerShell에서 `uv run mcst-stat-mcp load`. 원천데이터를 안 쓰면 배포할 때 `--no-data`). 배포 스크립트가 PC의 로컬 DB(`%LOCALAPPDATA%\mcst-stat-mcp\local.duckdb`)를 그대로 복사해 올립니다.
 
 ## 2. 배포하기
 
@@ -44,7 +46,7 @@ uv run --no-project --python 3.14 scripts\deploy_cloudrun.py
 - 처음에는 API 켜기와 빌드 때문에 5~10분쯤 걸립니다. 다음부터는 더 빠릅니다.
 - `--no-project`라서 G: 드라이브에 `.venv`를 만들지 않습니다(스크립트는 표준 라이브러리만 씀).
 - 스크립트가 하는 일
-  1. 인증키를 이 PC에서 찾습니다: 환경변수 → Claude 설정 파일(`claude_desktop_config.json`의 mcst-stat `env`) → 프로젝트 `.env`. **키 값은 화면에 찍지 않고** 어디서 찾았는지만 보여 줍니다.
+  1. 인증키를 이 PC에서 찾습니다: 환경변수 → Claude 설정 파일(`claude_desktop_config.json`의 mcst-stat `env`) → 프로젝트 `.env`. `.mcpb` 확장 설정에 넣은 키는 읽지 못하므로 `.env`에 넣습니다. **키 값은 화면에 찍지 않고** 어디서 찾았는지만 보여 줍니다.
   2. `%LOCALAPPDATA%\mcst-stat-mcp-v2\cloudrun-build`에 코드·`uv.lock`·Dockerfile·로컬 DB만 모읍니다. Google Drive 폴더를 통째로 올리지 않으므로 `.env`는 올라가지 않고, DB가 드라이브에 동기화되지도 않습니다.
   3. 비밀 주소 값을 처음에 한 번 만들어 `%LOCALAPPDATA%\mcst-stat-mcp\cloudrun-secret.txt`에 두고, 다음 배포 때 다시 씁니다(커넥터 주소가 바뀌지 않음).
   4. Cloud Run에 빌드·배포하고(서울 `asia-northeast3`), 허용 Host를 서비스 주소에 맞추고, 오래된 이미지는 최근 2개만 남기는 정리 규칙을 겁니다.

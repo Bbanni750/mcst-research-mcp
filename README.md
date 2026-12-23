@@ -5,7 +5,7 @@
 문화체육관광부 통계 포털 <b>[문화셈터](https://stat.mcst.go.kr)</b>의 통계를 Claude 같은 AI가 쓸 수 있게 해 주는 [MCP](https://modelcontextprotocol.io) 서버입니다.
 
 - **공표 통계표 조회:** "2025년 20대 영화 관람률 알려줘"처럼 말로 물으면, 문화셈터가 공개한 통계표 Open API에서 알맞은 표를 찾아 **수치와 출처를 함께** 답합니다.
-- **원천데이터 집계:** 문화셈터 MDSS에서 직접 내려받은 원천데이터를 PC에서 가중 집계해, 공표 통계표에 없는 교차분석을 할 수 있습니다. 원천데이터는 PC 밖으로 나가지 않습니다.
+- **원천데이터 집계:** 문화셈터 MDSS에서 직접 내려받은 원천데이터를 PC에서 가중 집계해, 공표 통계표에 없는 교차분석을 할 수 있습니다. PC에 설치해 쓰면 원천데이터는 PC 밖으로 나가지 않습니다.
 
 <details>
 <summary>English summary</summary>
@@ -51,6 +51,20 @@ Requires your own API key from the portal (not needed for the microdata tools). 
 - "평일 여가시간이 몇 년 동안 어떻게 바뀌었어?"
 - "국내여행 경험률을 연령별로 비교해 줘"
 - (원천데이터) "원천데이터 적재해 줘" → "공연시설 2024 데이터에서 시설유형별 운영주체 비율 보여줘"
+
+---
+
+## 어떤 방법으로 연결할까요?
+
+| | PC에 설치 (`.mcpb`) | 커스텀 커넥터 |
+|---|---|---|
+| 쓸 수 있는 곳 | 그 PC의 Claude Desktop | claude.ai 웹·모바일·데스크톱 |
+| 인증키 | 확장 설정 화면에 입력 | 내 PC의 `.env`에 넣고 내 서버에 배포 |
+| 원천데이터 | 내 PC의 폴더에서 적재 | 내 PC에서 적재한 뒤 내 서버에 함께 배포 |
+| 준비물 | 없음 | 본인 Google Cloud 계정 |
+| 안내 | 바로 아래 [설치](#설치-windows-claude-desktop) | **[커스텀 커넥터로 연결하기](docs/custom_connector.md)** |
+
+처음이라면 PC 설치를 권합니다. 커스텀 커넥터는 함께 쓰는 공용 주소가 없고, **각자 자기 서버를 만들어** 자기 키와 데이터를 넣는 방식입니다.
 
 ---
 
@@ -155,7 +169,7 @@ claude mcp add mcst-stat -e MCST_API_KEY=여기에_발급받은_키 -- uvx --fro
 - **특수 코드:** 평균·합계에서는 항목정의서에 적힌 특수값(예: 999=무응답)을 자동으로 뺍니다. 분포에서 빼려면 `exclude_codes`(예: '모름')를 씁니다.
 - **데이터별 주의사항:** 데이터 폴더의 `주의사항.xlsx`(열: `데이터셋 | 변수 | 주의 문구 | 근거`)에 적은 내용을 적재할 때 DB에 담아, 목록·변수 설명·집계 결과의 `cautions`로 함께 보여 줍니다. 엑셀에서 고친 뒤 다시 적재하면 바뀝니다.
 - **공표값과의 관계:** 공연예술조사 공연단체(2024) 장르별 분포는 로컬 가중 집계가 공표 통계표와 일치함을 확인했습니다. 다만 조사마다 무응답·반올림 처리가 달라 값이 조금 다를 수 있으니, 보고서에는 공표값(`get_table_data`)을 우선 쓰세요.
-- **데이터 보호:** 원천데이터는 PC(또는 본인 동기화 폴더) 밖으로 보내지 않고, 도구는 집계 결과만 돌려줍니다. 이용 조건은 아래 [라이선스](#라이선스)를 보세요.
+- **데이터 보호:** 원천데이터는 PC(또는 본인 동기화 폴더) 밖으로 보내지 않고, 도구는 집계 결과만 돌려줍니다. 단, [커스텀 커넥터](docs/custom_connector.md)를 만들면 적재한 DB가 본인 Google Cloud 서버에 올라갑니다. 이용 조건은 아래 [라이선스](#라이선스)를 보세요.
 
 ---
 
@@ -220,7 +234,8 @@ uv run --no-project --python 3.14 scripts\deploy_cloudrun.py   # 빌드·배포�
 - 도구는 로컬과 같고 적재(`load_local_files`)만 없습니다. 원천데이터는 배포할 때 PC의 DB를 함께 올립니다.
 - 인증키는 PC에서 찾아 Cloud Run 환경변수로만 넣고, 화면·이미지에 남기지 않습니다.
 - **커넥터 주소(비밀 값 포함)는 다른 사람과 나누지 마세요.** 인증키를 나눠 쓰는 것과 같습니다. 다른 사람에게는 위의 원천데이터 집계 서버(`--tools data`)를 엽니다.
-- 준비·비용·보안·문제 해결: [docs/cloudrun_deploy.md](docs/cloudrun_deploy.md)
+- 처음부터 따라 하기(인증키·원천데이터 넣는 법 포함): [docs/custom_connector.md](docs/custom_connector.md)
+- 배포 옵션·비용·보안·문제 해결: [docs/cloudrun_deploy.md](docs/cloudrun_deploy.md)
 
 ## 이용 전 확인 (면책)
 
@@ -266,7 +281,7 @@ src/mcst_stat_mcp/
 ├─ table.py    수치 응답 해석·필터
 ├─ source.py   출처 블록·화면 링크
 └─ local/      MDSS 원천데이터: files(찾기·짝짓기) · codebook(항목정의서) · datafile(txt 해석) · store(DuckDB 적재·집계)
-docs/          API 탐색 노트, Cloud Run 안내, 사용안내 틀
+docs/          API 탐색 노트, 커스텀 커넥터 안내, Cloud Run 안내, 사용안내 틀
 scripts/       setup-dev.ps1 (동기화 폴더의 코드 + 로컬 가상환경 설치), deploy_cloudrun.py (개인 전용 원격 배포)
 deploy/        cloudrun/Dockerfile (개인 전용 원격 서버 이미지)
 manifest.json  .mcpb 확장 설치 정보
