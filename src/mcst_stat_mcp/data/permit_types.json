@@ -1,0 +1,1367 @@
+[
+{
+"name": "게임물배급업",
+"field": "문화",
+"slug": "game_distributors",
+"op": "info",
+"id": "15154926"
+},
+{
+"name": "게임물제작업",
+"field": "문화",
+"slug": "game_producers",
+"op": "info",
+"id": "15154931"
+},
+{
+"name": "공연장",
+"field": "문화",
+"slug": "performance_halls",
+"op": "info",
+"id": "15154966"
+},
+{
+"name": "관광공연장업",
+"field": "문화",
+"slug": "tourist_performance_halls",
+"op": "info",
+"id": "15154970"
+},
+{
+"name": "관광궤도업",
+"field": "문화",
+"slug": "tourist_railways",
+"op": "info",
+"id": "15155236"
+},
+{
+"name": "관광극장유흥업",
+"field": "문화",
+"slug": "tourist_theater_entertainment",
+"op": "info",
+"id": "15154983"
+},
+{
+"name": "관광사업자",
+"field": "문화",
+"slug": "tourism_businesses",
+"op": "info",
+"id": "15155130"
+},
+{
+"name": "관광숙박업",
+"field": "문화",
+"slug": "tourist_accommodations",
+"op": "info",
+"id": "15155090"
+},
+{
+"name": "관광유람선업",
+"field": "문화",
+"slug": "tourist_cruises",
+"op": "info",
+"id": "15155134"
+},
+{
+"name": "관광펜션업",
+"field": "문화",
+"slug": "tourist_pensions",
+"op": "info",
+"id": "15155103"
+},
+{
+"name": "국내여행업",
+"field": "문화",
+"slug": "domestic_travel_agencies",
+"op": "info",
+"id": "15154821"
+},
+{
+"name": "국내외여행업",
+"field": "문화",
+"slug": "domestic_international_travel_agencies",
+"op": "info",
+"id": "15154825"
+},
+{
+"name": "국제회의기획업",
+"field": "문화",
+"slug": "international_convention_planners",
+"op": "info",
+"id": "15155166"
+},
+{
+"name": "국제회의시설업",
+"field": "문화",
+"slug": "international_convention_facilities",
+"op": "info",
+"id": "15155138"
+},
+{
+"name": "노래연습장업",
+"field": "문화",
+"slug": "karaoke_rooms",
+"op": "info",
+"id": "15155135"
+},
+{
+"name": "농어촌민박업",
+"field": "문화",
+"slug": "rural_homestays",
+"op": "info",
+"id": "15155113"
+},
+{
+"name": "대중문화예술기획업",
+"field": "문화",
+"slug": "pop_culture_art_planners",
+"op": "info",
+"id": "15155155"
+},
+{
+"name": "문화예술법인",
+"field": "문화",
+"slug": "cultural_art_corporations",
+"op": "info",
+"id": "15155142"
+},
+{
+"name": "박물관 및 미술관",
+"field": "문화",
+"slug": "museums_and_art_galleries",
+"op": "info",
+"id": "15155146"
+},
+{
+"name": "복합영상물제공업",
+"field": "문화",
+"slug": "mixed_video_content_providers",
+"op": "info",
+"id": "15154937"
+},
+{
+"name": "복합유통게임제공업",
+"field": "문화",
+"slug": "mixed_game_providers",
+"op": "info",
+"id": "15154945"
+},
+{
+"name": "비디오물감상실업",
+"field": "문화",
+"slug": "video_viewing_rooms",
+"op": "info",
+"id": "15155128"
+},
+{
+"name": "비디오물배급업",
+"field": "문화",
+"slug": "video_distributors",
+"op": "info",
+"id": "15155025"
+},
+{
+"name": "비디오물소극장업",
+"field": "문화",
+"slug": "video_mini_theaters",
+"op": "info",
+"id": "15155043"
+},
+{
+"name": "비디오물시청제공업",
+"field": "문화",
+"slug": "video_streaming_providers",
+"op": "info",
+"id": "15155059"
+},
+{
+"name": "비디오물제작업",
+"field": "문화",
+"slug": "video_producers",
+"op": "info",
+"id": "15155078"
+},
+{
+"name": "숙박업",
+"field": "문화",
+"slug": "lodgings",
+"op": "info",
+"id": "15155124"
+},
+{
+"name": "시내순환관광업",
+"field": "문화",
+"slug": "city_tour_businesses",
+"op": "info",
+"id": "15155152"
+},
+{
+"name": "영화배급업",
+"field": "문화",
+"slug": "film_distributors",
+"op": "info",
+"id": "15154837"
+},
+{
+"name": "영화상영관",
+"field": "문화",
+"slug": "movie_theaters",
+"op": "info",
+"id": "15154848"
+},
+{
+"name": "영화상영업",
+"field": "문화",
+"slug": "film_screenings",
+"op": "info",
+"id": "15154857"
+},
+{
+"name": "영화수입업",
+"field": "문화",
+"slug": "film_importers",
+"op": "info",
+"id": "15154869"
+},
+{
+"name": "영화제작업",
+"field": "문화",
+"slug": "film_producers",
+"op": "info",
+"id": "15154875"
+},
+{
+"name": "온라인음악서비스제공업",
+"field": "문화",
+"slug": "online_music_services",
+"op": "info",
+"id": "15154879"
+},
+{
+"name": "외국인관광도시민박업",
+"field": "문화",
+"slug": "foreigner_city_homestays",
+"op": "info",
+"id": "15155139"
+},
+{
+"name": "음반물배급업",
+"field": "문화",
+"slug": "record_distributors",
+"op": "info",
+"id": "15154902"
+},
+{
+"name": "음반물제작업",
+"field": "문화",
+"slug": "record_producers",
+"op": "info",
+"id": "15154909"
+},
+{
+"name": "음반및음악영상물배급업",
+"field": "문화",
+"slug": "music_video_distributors",
+"op": "info",
+"id": "15154886"
+},
+{
+"name": "음반및음악영상물제작업",
+"field": "문화",
+"slug": "music_video_producers",
+"op": "info",
+"id": "15154895"
+},
+{
+"name": "인터넷컴퓨터게임시설제공업",
+"field": "문화",
+"slug": "pc_bangs",
+"op": "info",
+"id": "15154951"
+},
+{
+"name": "일반게임제공업",
+"field": "문화",
+"slug": "general_game_providers",
+"op": "info",
+"id": "15154955"
+},
+{
+"name": "일반야영장업",
+"field": "문화",
+"slug": "general_campgrounds",
+"op": "info",
+"id": "15155149"
+},
+{
+"name": "일반테마파크업",
+"field": "문화",
+"slug": "general_amusement_facilities",
+"op": "info",
+"id": "15155157"
+},
+{
+"name": "자동차야영장업",
+"field": "문화",
+"slug": "auto_campgrounds",
+"op": "info",
+"id": "15154788"
+},
+{
+"name": "전문휴양업",
+"field": "문화",
+"slug": "special_resorts",
+"op": "info",
+"id": "15155232"
+},
+{
+"name": "전통사찰",
+"field": "문화",
+"slug": "traditional_temples",
+"op": "info",
+"id": "15155235"
+},
+{
+"name": "종합여행업",
+"field": "문화",
+"slug": "comprehensive_travel_agencies",
+"op": "info",
+"id": "15154829"
+},
+{
+"name": "종합테마파크업",
+"field": "문화",
+"slug": "comprehensive_amusement_facilities",
+"op": "info",
+"id": "15155238"
+},
+{
+"name": "종합휴양업",
+"field": "문화",
+"slug": "comprehensive_resorts",
+"op": "info",
+"id": "15155242"
+},
+{
+"name": "지방문화원",
+"field": "문화",
+"slug": "local_culture_centers",
+"op": "info",
+"id": "15155246"
+},
+{
+"name": "청소년게임제공업",
+"field": "문화",
+"slug": "youth_game_providers",
+"op": "info",
+"id": "15154958"
+},
+{
+"name": "테마파크업(기타)",
+"field": "문화",
+"slug": "amusement_facilities_other",
+"op": "info",
+"id": "15155250"
+},
+{
+"name": "한옥체험업",
+"field": "문화",
+"slug": "hanok_experience",
+"op": "info",
+"id": "15154808"
+},
+{
+"name": "골프연습장업",
+"field": "생활",
+"slug": "golf_practice_ranges",
+"op": "info",
+"id": "15154975"
+},
+{
+"name": "골프장",
+"field": "생활",
+"slug": "golf_courses",
+"op": "info",
+"id": "15154978"
+},
+{
+"name": "다단계판매업체",
+"field": "생활",
+"slug": "multilevel_marketing",
+"op": "info",
+"id": "15154939"
+},
+{
+"name": "당구장업",
+"field": "생활",
+"slug": "billiard_halls",
+"op": "info",
+"id": "15155011"
+},
+{
+"name": "대규모점포",
+"field": "생활",
+"slug": "large_scale_retail_stores",
+"op": "info",
+"id": "15154948"
+},
+{
+"name": "등록체육시설업",
+"field": "생활",
+"slug": "registered_sports_facilities",
+"op": "info",
+"id": "15155018"
+},
+{
+"name": "목욕장업",
+"field": "생활",
+"slug": "public_baths",
+"op": "info",
+"id": "15155091"
+},
+{
+"name": "무도장업",
+"field": "생활",
+"slug": "dance_halls",
+"op": "info",
+"id": "15155022"
+},
+{
+"name": "무도학원업",
+"field": "생활",
+"slug": "dance_academies",
+"op": "info",
+"id": "15155029"
+},
+{
+"name": "미용업",
+"field": "생활",
+"slug": "beauty_salons_v2",
+"op": "info_v2",
+"id": "15154918"
+},
+{
+"name": "방문판매업",
+"field": "생활",
+"slug": "door_to_door_sales_v2",
+"op": "info_v2",
+"id": "15154956"
+},
+{
+"name": "빙상장업",
+"field": "생활",
+"slug": "ice_rinks",
+"op": "info",
+"id": "15155033"
+},
+{
+"name": "세탁업",
+"field": "생활",
+"slug": "laundries",
+"op": "info",
+"id": "15154927"
+},
+{
+"name": "수영장업",
+"field": "생활",
+"slug": "swimming_pools",
+"op": "info",
+"id": "15155038"
+},
+{
+"name": "스키장",
+"field": "생활",
+"slug": "ski_resorts",
+"op": "info",
+"id": "15155041"
+},
+{
+"name": "승마장업",
+"field": "생활",
+"slug": "horse_riding",
+"op": "info",
+"id": "15155045"
+},
+{
+"name": "썰매장업",
+"field": "생활",
+"slug": "sledding",
+"op": "info",
+"id": "15155051"
+},
+{
+"name": "요트장업",
+"field": "생활",
+"slug": "yacht_marinas",
+"op": "info",
+"id": "15155061"
+},
+{
+"name": "의료기관세탁물처리업",
+"field": "생활",
+"slug": "medical_laundry",
+"op": "info",
+"id": "15154932"
+},
+{
+"name": "이용업",
+"field": "생활",
+"slug": "barber_shops",
+"op": "info",
+"id": "15154922"
+},
+{
+"name": "전화권유판매업",
+"field": "생활",
+"slug": "telemarketing_sales",
+"op": "info",
+"id": "15154960"
+},
+{
+"name": "종합체육시설업",
+"field": "생활",
+"slug": "comprehensive_sports_facilities",
+"op": "info",
+"id": "15155071"
+},
+{
+"name": "체력단련장업",
+"field": "생활",
+"slug": "fitness_centers",
+"op": "info",
+"id": "15155077"
+},
+{
+"name": "체육도장업",
+"field": "생활",
+"slug": "martial_arts_dojo",
+"op": "info",
+"id": "15155085"
+},
+{
+"name": "통신판매업",
+"field": "생활",
+"slug": "ecommerce_businesses_v2",
+"op": "info_v2",
+"id": "15154963"
+},
+{
+"name": "후원방문판매업체",
+"field": "생활",
+"slug": "sponsored_door_to_door_sales",
+"op": "info",
+"id": "15154969"
+},
+{
+"name": "건강기능식품유통전문판매업",
+"field": "식품",
+"slug": "health_functional_food_specialty_retailers",
+"op": "info",
+"id": "15155173"
+},
+{
+"name": "건강기능식품일반판매업",
+"field": "식품",
+"slug": "health_functional_food_general_retailers_v2",
+"op": "info_v2",
+"id": "15155221"
+},
+{
+"name": "관광식당",
+"field": "식품",
+"slug": "tourist_restaurants",
+"op": "info",
+"id": "15154897"
+},
+{
+"name": "관광유흥음식점업",
+"field": "식품",
+"slug": "tourist_entertainment_restaurants",
+"op": "info",
+"id": "15154903"
+},
+{
+"name": "단란주점영업",
+"field": "식품",
+"slug": "singing_bars",
+"op": "info",
+"id": "15154883"
+},
+{
+"name": "식용얼음판매업",
+"field": "식품",
+"slug": "edible_ice_retailers",
+"op": "info",
+"id": "15155226"
+},
+{
+"name": "식육포장처리업",
+"field": "식품",
+"slug": "meat_packers",
+"op": "info",
+"id": "15155169"
+},
+{
+"name": "식품냉동냉장업",
+"field": "식품",
+"slug": "food_freezing_refrigeration",
+"op": "info",
+"id": "15155164"
+},
+{
+"name": "식품소분업",
+"field": "식품",
+"slug": "food_repackagers",
+"op": "info",
+"id": "15155126"
+},
+{
+"name": "식품운반업",
+"field": "식품",
+"slug": "food_transporters",
+"op": "info",
+"id": "15155133"
+},
+{
+"name": "식품자동판매기업",
+"field": "식품",
+"slug": "food_vending_machines_v2",
+"op": "info_v2",
+"id": "15155144"
+},
+{
+"name": "식품제조가공업",
+"field": "식품",
+"slug": "food_manufacturing_processors_v2",
+"op": "info_v2",
+"id": "15155150"
+},
+{
+"name": "식품첨가물제조업",
+"field": "식품",
+"slug": "food_additive_manufacturers",
+"op": "info",
+"id": "15155162"
+},
+{
+"name": "식품판매업(기타)",
+"field": "식품",
+"slug": "other_food_retailers",
+"op": "info",
+"id": "15155170"
+},
+{
+"name": "옹기류제조업",
+"field": "식품",
+"slug": "onggi_manufacturers",
+"op": "info",
+"id": "15155237"
+},
+{
+"name": "외국인전용유흥음식점업",
+"field": "식품",
+"slug": "foreigners_entertainment_restaurants",
+"op": "info",
+"id": "15154910"
+},
+{
+"name": "용기냉동기특정설비",
+"field": "식품",
+"slug": "container_refrigeration_equipment",
+"op": "info",
+"id": "15155257"
+},
+{
+"name": "용기및포장지제조업",
+"field": "식품",
+"slug": "container_packaging_manufacturers",
+"op": "info",
+"id": "15155262"
+},
+{
+"name": "위탁급식영업",
+"field": "식품",
+"slug": "contract_catering",
+"op": "info",
+"id": "15155159"
+},
+{
+"name": "유통전문판매업",
+"field": "식품",
+"slug": "distribution_specialty_retailers",
+"op": "info",
+"id": "15155251"
+},
+{
+"name": "유흥주점영업",
+"field": "식품",
+"slug": "entertainment_bars",
+"op": "info",
+"id": "15154890"
+},
+{
+"name": "일반음식점",
+"field": "식품",
+"slug": "general_restaurants_v2",
+"op": "info_v2",
+"id": "15154916"
+},
+{
+"name": "제과점영업",
+"field": "식품",
+"slug": "bakeries",
+"op": "info",
+"id": "15155252"
+},
+{
+"name": "즉석판매제조가공업",
+"field": "식품",
+"slug": "instant_food_processors_v2",
+"op": "info_v2",
+"id": "15155245"
+},
+{
+"name": "집단급식소",
+"field": "식품",
+"slug": "group_meal_facilities",
+"op": "info",
+"id": "15155168"
+},
+{
+"name": "집단급식소식품판매업",
+"field": "식품",
+"slug": "group_meal_food_retailers",
+"op": "info",
+"id": "15154784"
+},
+{
+"name": "집유업",
+"field": "식품",
+"slug": "milk_collection",
+"op": "info",
+"id": "15154803"
+},
+{
+"name": "축산가공업",
+"field": "식품",
+"slug": "livestock_processing",
+"op": "info",
+"id": "15154842"
+},
+{
+"name": "축산물보관업",
+"field": "식품",
+"slug": "livestock_storage",
+"op": "info",
+"id": "15154851"
+},
+{
+"name": "축산물운반업",
+"field": "식품",
+"slug": "livestock_transport",
+"op": "info",
+"id": "15154861"
+},
+{
+"name": "축산판매업",
+"field": "식품",
+"slug": "livestock_retail_v2",
+"op": "info_v2",
+"id": "15154871"
+},
+{
+"name": "휴게음식점",
+"field": "식품",
+"slug": "rest_cafes_v2",
+"op": "info_v2",
+"id": "15154921"
+},
+{
+"name": "병원",
+"field": "건강",
+"slug": "hospitals",
+"op": "info",
+"id": "15154458"
+},
+{
+"name": "부속의료기관",
+"field": "건강",
+"slug": "affiliated_medical_institutions",
+"op": "info",
+"id": "15154643"
+},
+{
+"name": "산후조리업",
+"field": "건강",
+"slug": "postpartum_care",
+"op": "info",
+"id": "15154981"
+},
+{
+"name": "안경업",
+"field": "건강",
+"slug": "optical_shops",
+"op": "info",
+"id": "15154899"
+},
+{
+"name": "안전상비의약품 판매업소",
+"field": "건강",
+"slug": "over_the_counter_medicine_stores_v2",
+"op": "info_v2",
+"id": "15154791"
+},
+{
+"name": "약국",
+"field": "건강",
+"slug": "pharmacies",
+"op": "info",
+"id": "15154822"
+},
+{
+"name": "응급환자이송업",
+"field": "건강",
+"slug": "emergency_patient_transport",
+"op": "info",
+"id": "15154834"
+},
+{
+"name": "의료기기수리업",
+"field": "건강",
+"slug": "medical_device_repair",
+"op": "info",
+"id": "15154913"
+},
+{
+"name": "의료기기판매(임대)업",
+"field": "건강",
+"slug": "medical_device_sales_rental_v2",
+"op": "info_v2",
+"id": "15154923"
+},
+{
+"name": "의료법인",
+"field": "건강",
+"slug": "medical_corporations",
+"op": "info",
+"id": "15154853"
+},
+{
+"name": "의료유사업",
+"field": "건강",
+"slug": "medical_related_businesses",
+"op": "info",
+"id": "15154864"
+},
+{
+"name": "의원",
+"field": "건강",
+"slug": "clinics_v2",
+"op": "info_v2",
+"id": "15154874"
+},
+{
+"name": "치과기공소",
+"field": "건강",
+"slug": "dental_labs",
+"op": "info",
+"id": "15154933"
+},
+{
+"name": "가축사육업",
+"field": "동물",
+"slug": "livestock_farming_v3",
+"op": "info_v3",
+"id": "15155089"
+},
+{
+"name": "가축인공수정소",
+"field": "동물",
+"slug": "artificial_insemination_centers",
+"op": "info",
+"id": "15155097"
+},
+{
+"name": "도축업",
+"field": "동물",
+"slug": "slaughterhouses",
+"op": "info",
+"id": "15155105"
+},
+{
+"name": "동물미용업",
+"field": "동물",
+"slug": "pet_grooming",
+"op": "info",
+"id": "15154944"
+},
+{
+"name": "동물병원",
+"field": "동물",
+"slug": "animal_hospitals",
+"op": "info",
+"id": "15154952"
+},
+{
+"name": "동물생산업",
+"field": "동물",
+"slug": "animal_breeding",
+"op": "info",
+"id": "15154957"
+},
+{
+"name": "동물수입업",
+"field": "동물",
+"slug": "animal_import",
+"op": "info",
+"id": "15154961"
+},
+{
+"name": "동물약국",
+"field": "동물",
+"slug": "animal_pharmacies",
+"op": "info",
+"id": "15155272"
+},
+{
+"name": "동물용의료용구판매업",
+"field": "동물",
+"slug": "veterinary_medical_equipment_sales",
+"op": "info",
+"id": "15154971"
+},
+{
+"name": "동물용의약품도매상",
+"field": "동물",
+"slug": "veterinary_drug_wholesalers",
+"op": "info",
+"id": "15154984"
+},
+{
+"name": "동물운송업",
+"field": "동물",
+"slug": "animal_transport",
+"op": "info",
+"id": "15155024"
+},
+{
+"name": "동물위탁관리업",
+"field": "동물",
+"slug": "animal_boarding",
+"op": "info",
+"id": "15155055"
+},
+{
+"name": "동물장묘업",
+"field": "동물",
+"slug": "animal_cremation",
+"op": "info",
+"id": "15155065"
+},
+{
+"name": "동물전시업",
+"field": "동물",
+"slug": "animal_exhibition",
+"op": "info",
+"id": "15155075"
+},
+{
+"name": "동물판매업",
+"field": "동물",
+"slug": "animal_sales",
+"op": "info",
+"id": "15155083"
+},
+{
+"name": "부화업",
+"field": "동물",
+"slug": "hatcheries_v2",
+"op": "info_v2",
+"id": "15155112"
+},
+{
+"name": "사료제조업",
+"field": "동물",
+"slug": "feed_manufacturers",
+"op": "info",
+"id": "15155121"
+},
+{
+"name": "종축업",
+"field": "동물",
+"slug": "breeding_stock_businesses_v2",
+"op": "info_v2",
+"id": "15155118"
+},
+{
+"name": "가축분뇨배출시설관리업(사업장)",
+"field": "자원환경",
+"slug": "manure_facility_management",
+"op": "info",
+"id": "15154930"
+},
+{
+"name": "가축분뇨수집운반업",
+"field": "자원환경",
+"slug": "manure_collection_transport",
+"op": "info",
+"id": "15154914"
+},
+{
+"name": "개인하수처리시설관리업(사업장)",
+"field": "자원환경",
+"slug": "small_sewage_facility_management",
+"op": "info",
+"id": "15154940"
+},
+{
+"name": "건물위생관리업",
+"field": "자원환경",
+"slug": "building_sanitation",
+"op": "info",
+"id": "15154949"
+},
+{
+"name": "건설폐기물처리업",
+"field": "자원환경",
+"slug": "construction_waste_disposal",
+"op": "info",
+"id": "15154954"
+},
+{
+"name": "계량기수리업",
+"field": "자원환경",
+"slug": "weighing_instrument_repair",
+"op": "info",
+"id": "15155127"
+},
+{
+"name": "계량기수입업",
+"field": "자원환경",
+"slug": "weighing_instrument_import",
+"op": "info",
+"id": "15155137"
+},
+{
+"name": "계량기제조업",
+"field": "자원환경",
+"slug": "weighing_instrument_manufacturing",
+"op": "info",
+"id": "15155147"
+},
+{
+"name": "계량기증명업",
+"field": "자원환경",
+"slug": "weighing_instrument_certification",
+"op": "info",
+"id": "15155154"
+},
+{
+"name": "고압가스업",
+"field": "자원환경",
+"slug": "high_pressure_gas",
+"op": "info",
+"id": "15155163"
+},
+{
+"name": "급수공사대행업",
+"field": "자원환경",
+"slug": "water_supply_agents",
+"op": "info",
+"id": "15154964"
+},
+{
+"name": "단독정화조 및 오수처리시설설계시공업",
+"field": "자원환경",
+"slug": "septic_sewage_design_build",
+"op": "info",
+"id": "15154968"
+},
+{
+"name": "대기오염물질배출시설설치사업장",
+"field": "자원환경",
+"slug": "air_pollution_facility_installation_v2",
+"op": "info_v2",
+"id": "15154973"
+},
+{
+"name": "목재수입유통업",
+"field": "자원환경",
+"slug": "lumber_import_distribution",
+"op": "info",
+"id": "15155098"
+},
+{
+"name": "배출가스전문정비사업자(확인검사대행자)",
+"field": "자원환경",
+"slug": "emission_inspection_agencies",
+"op": "info",
+"id": "15154976"
+},
+{
+"name": "분뇨수집운반업",
+"field": "자원환경",
+"slug": "night_soil_collection_transport",
+"op": "info",
+"id": "15154979"
+},
+{
+"name": "석연탄제조업",
+"field": "자원환경",
+"slug": "briquette_manufacturers",
+"op": "info",
+"id": "15155171"
+},
+{
+"name": "석유및석유대체연료판매업체",
+"field": "자원환경",
+"slug": "petroleum_alt_fuel_retailers",
+"op": "info",
+"id": "15155258"
+},
+{
+"name": "석유판매업",
+"field": "자원환경",
+"slug": "oil_retailers",
+"op": "info",
+"id": "15155253"
+},
+{
+"name": "소독업",
+"field": "자원환경",
+"slug": "disinfection_companies",
+"op": "info",
+"id": "15154982"
+},
+{
+"name": "수질오염원설치시설(기타)",
+"field": "자원환경",
+"slug": "water_pollution_source_other",
+"op": "info",
+"id": "15154989"
+},
+{
+"name": "쓰레기종량제봉투판매업",
+"field": "자원환경",
+"slug": "pay_as_you_throw_bag_retailers",
+"op": "info",
+"id": "15155015"
+},
+{
+"name": "액화석유가스용품제조업체",
+"field": "자원환경",
+"slug": "lpg_equipment_manufacturers",
+"op": "info",
+"id": "15154787"
+},
+{
+"name": "원목생산업",
+"field": "자원환경",
+"slug": "log_production",
+"op": "info",
+"id": "15155114"
+},
+{
+"name": "일반도시가스업체",
+"field": "자원환경",
+"slug": "city_gas_companies",
+"op": "info",
+"id": "15154835"
+},
+{
+"name": "저수조청소업",
+"field": "자원환경",
+"slug": "water_tank_cleaning",
+"op": "info",
+"id": "15155019"
+},
+{
+"name": "전력기술감리업체",
+"field": "자원환경",
+"slug": "power_supervision_companies",
+"op": "info",
+"id": "15154854"
+},
+{
+"name": "전력기술설계업체",
+"field": "자원환경",
+"slug": "power_design_companies",
+"op": "info",
+"id": "15154866"
+},
+{
+"name": "제재업",
+"field": "자원환경",
+"slug": "sawmills",
+"op": "info",
+"id": "15155120"
+},
+{
+"name": "지하수시공업체",
+"field": "자원환경",
+"slug": "groundwater_construction",
+"op": "info",
+"id": "15154891"
+},
+{
+"name": "지하수영향조사기관",
+"field": "자원환경",
+"slug": "groundwater_impact_assessment",
+"op": "info",
+"id": "15154900"
+},
+{
+"name": "지하수정화업체",
+"field": "자원환경",
+"slug": "groundwater_remediation",
+"op": "info",
+"id": "15154905"
+},
+{
+"name": "특정고압가스업",
+"field": "자원환경",
+"slug": "specific_high_pressure_gas",
+"op": "info",
+"id": "15154881"
+},
+{
+"name": "환경관리대행기관",
+"field": "자원환경",
+"slug": "environment_management_agencies",
+"op": "info",
+"id": "15155021"
+},
+{
+"name": "환경전문공사업",
+"field": "자원환경",
+"slug": "environment_contractors",
+"op": "info",
+"id": "15155027"
+},
+{
+"name": "환경측정대행업",
+"field": "자원환경",
+"slug": "environment_measurement_agencies",
+"op": "info",
+"id": "15155030"
+},
+{
+"name": "환경컨설팅회사",
+"field": "자원환경",
+"slug": "environment_consulting_companies",
+"op": "info",
+"id": "15155036"
+},
+{
+"name": "국제물류주선업",
+"field": "기타",
+"slug": "international_logistics_forwarders",
+"op": "info",
+"id": "15155056"
+},
+{
+"name": "담배도매업",
+"field": "기타",
+"slug": "tobacco_wholesalers",
+"op": "info",
+"id": "15155028"
+},
+{
+"name": "담배소매업",
+"field": "기타",
+"slug": "tobacco_retailers_v2",
+"op": "info_v2",
+"id": "15155031"
+},
+{
+"name": "담배수입판매업체",
+"field": "기타",
+"slug": "tobacco_import_retailers",
+"op": "info",
+"id": "15155047"
+},
+{
+"name": "무료직업소개소",
+"field": "기타",
+"slug": "free_job_centers",
+"op": "info",
+"id": "15155099"
+},
+{
+"name": "물류창고업체",
+"field": "기타",
+"slug": "logistics_warehouses",
+"op": "info",
+"id": "15155066"
+},
+{
+"name": "민방위급수시설",
+"field": "기타",
+"slug": "civil_defense_water_facilities",
+"op": "info",
+"id": "15155082"
+},
+{
+"name": "상조업",
+"field": "기타",
+"slug": "funeral_service_providers",
+"op": "info",
+"id": "15155088"
+},
+{
+"name": "승강기유지관리업체",
+"field": "기타",
+"slug": "elevator_maintenance",
+"op": "info",
+"id": "15155095"
+},
+{
+"name": "승강기제조및수입업체",
+"field": "기타",
+"slug": "elevator_manufacturers_importers",
+"op": "info",
+"id": "15155100"
+},
+{
+"name": "옥외광고업",
+"field": "기타",
+"slug": "outdoor_advertising_companies",
+"op": "info",
+"id": "15155004"
+},
+{
+"name": "요양보호사교육기관",
+"field": "기타",
+"slug": "caregiver_training",
+"op": "info",
+"id": "15155108"
+},
+{
+"name": "유료직업소개소",
+"field": "기타",
+"slug": "paid_job_centers",
+"op": "info",
+"id": "15155093"
+},
+{
+"name": "인쇄사",
+"field": "기타",
+"slug": "printing_shops",
+"op": "info",
+"id": "15155014"
+},
+{
+"name": "장례지도사 교육기관",
+"field": "기타",
+"slug": "funeral_director_training",
+"op": "info",
+"id": "15155110"
+},
+{
+"name": "출판사",
+"field": "기타",
+"slug": "publishers",
+"op": "info",
+"id": "15155020"
+}
+]

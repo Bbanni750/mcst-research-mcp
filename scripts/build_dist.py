@@ -28,7 +28,7 @@ DATA_FILE = "문화셈터_원천데이터.duckdb"
 GUIDE_FILE = "사용안내.html"
 PACK = ("manifest.json", "pyproject.toml", "uv.lock", ".python-version", "README.md", "LICENSE")
 PACK_SRC = (".py", ".json")
-SECRET_NAMES = ("MCST_API_KEY", "KOPIS_API_KEY", "KOBIS_API_KEY", "DATA_GO_KR_API_KEY", "OPENFISCAL_API_KEY", "ASSEMBLY_API_KEY")
+SECRET_NAMES = ("MCST_API_KEY", "KOPIS_API_KEY", "KOBIS_API_KEY", "DATA_GO_KR_API_KEY", "OPENFISCAL_API_KEY", "ASSEMBLY_API_KEY", "LOFIN365_API_KEY")
 
 
 def _secrets() -> list[bytes]:

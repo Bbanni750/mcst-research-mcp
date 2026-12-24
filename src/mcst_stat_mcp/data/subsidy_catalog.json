@@ -1,0 +1,1003 @@
+{
+ "built": "2026-12-24",
+ "page": "https://www.data.go.kr/data/15097584/openapi.do",
+ "operations": [
+  {
+   "id": "T_OPD_PRMSCT_SBBGST",
+   "name": "분야부문별보조금예산현황",
+   "params": [
+    {
+     "name": "bsnsyear",
+     "label": "사업연도",
+     "required": true,
+     "example": "2021"
+    },
+    {
+     "name": "realm_nm",
+     "label": "분야명",
+     "required": false,
+     "example": "일반·지방행정"
+    }
+   ],
+   "fields": [
+    {
+     "name": "BSNSYEAR",
+     "label": "사업연도"
+    },
+    {
+     "name": "REALM_CODE",
+     "label": "분야코드"
+    },
+    {
+     "name": "REALM_NM",
+     "label": "분야명"
+    },
+    {
+     "name": "SECT_CODE",
+     "label": "부문코드"
+    },
+    {
+     "name": "SECT_NM",
+     "label": "부문명"
+    },
+    {
+     "name": "BGAMT",
+     "label": "예산액",
+     "desc": "예산액(단위:억원)"
+    },
+    {
+     "name": "STDR_DE",
+     "label": "기준일자",
+     "desc": "데이터 개방 기준 일자"
+    }
+   ]
+  },
+  {
+   "id": "T_OPD_PCMNOF_SBBGST",
+   "name": "중앙부처별보조금예산현황",
+   "params": [
+    {
+     "name": "bsnsyear",
+     "label": "사업연도",
+     "required": true,
+     "example": "2020"
+    },
+    {
+     "name": "jrsd_nm",
+     "label": "소관명",
+     "required": false,
+     "example": "국회",
+     "desc": "소관명(중앙부처)"
+    },
+    {
+     "name": "realm_nm",
+     "label": "분야명",
+     "required": false,
+     "example": "일반·지방행정"
+    },
+    {
+     "name": "exmk_nm",
+     "label": "지출목명",
+     "required": false,
+     "example": "민간이전"
+    }
+   ],
+   "fields": [
+    {
+     "name": "BSNSYEAR",
+     "label": "사업연도"
+    },
+    {
+     "name": "JRSD_CODE",
+     "label": "소관코드",
+     "desc": "소관코드(중앙부처)"
+    },
+    {
+     "name": "JRSD_NM",
+     "label": "소관명",
+     "desc": "소관명(중앙부처)"
+    },
+    {
+     "name": "REALM_CODE",
+     "label": "분야코드"
+    },
+    {
+     "name": "REALM_NM",
+     "label": "분야명"
+    },
+    {
+     "name": "SECT_CODE",
+     "label": "부문코드"
+    },
+    {
+     "name": "SECT_NM",
+     "label": "부문명"
+    },
+    {
+     "name": "EXMK_CODE",
+     "label": "지출목코드"
+    },
+    {
+     "name": "EXMK_NM",
+     "label": "지출목명"
+    },
+    {
+     "name": "EXTI_CODE",
+     "label": "지출세목코드"
+    },
+    {
+     "name": "EXTI_NM",
+     "label": "지출세목명"
+    },
+    {
+     "name": "BGAMT",
+     "label": "예산액",
+     "desc": "예산액(단위:천원)"
+    },
+    {
+     "name": "STDR_DE",
+     "label": "기준일자",
+     "desc": "데이터 개방 기준 일자"
+    }
+   ]
+  },
+  {
+   "id": "T_OPD_PEXTM_SBBGST",
+   "name": "비목별보조금예산현황",
+   "params": [
+    {
+     "name": "bsnsyear",
+     "label": "사업연도",
+     "required": true,
+     "example": "2020"
+    },
+    {
+     "name": "exmk_nm",
+     "label": "지출목명",
+     "required": false,
+     "example": "민간이전"
+    },
+    {
+     "name": "jrsd_nm",
+     "label": "소관명",
+     "required": false,
+     "example": "국회",
+     "desc": "소관명(중앙부처)"
+    },
+    {
+     "name": "realm_nm",
+     "label": "분야명",
+     "required": false,
+     "example": "일반·지방행정"
+    }
+   ],
+   "fields": [
+    {
+     "name": "BSNSYEAR",
+     "label": "사업연도"
+    },
+    {
+     "name": "DTLBZ_NM",
+     "label": "내역사업명"
+    },
+    {
+     "name": "EXMK_CODE",
+     "label": "지출목코드"
+    },
+    {
+     "name": "EXMK_NM",
+     "label": "지출목명"
+    },
+    {
+     "name": "EXTI_CODE",
+     "label": "지출세목코드"
+    },
+    {
+     "name": "EXTI_NM",
+     "label": "지출세목명"
+    },
+    {
+     "name": "JRSD_CODE",
+     "label": "소관코드",
+     "desc": "소관코드(중앙부처)"
+    },
+    {
+     "name": "JRSD_NM",
+     "label": "소관명",
+     "desc": "소관명(중앙부처)"
+    },
+    {
+     "name": "ACCNUT_NM",
+     "label": "회계명"
+    },
+    {
+     "name": "ACNT_NM",
+     "label": "계정명"
+    },
+    {
+     "name": "REALM_CODE",
+     "label": "분야코드"
+    },
+    {
+     "name": "REALM_NM",
+     "label": "분야명"
+    },
+    {
+     "name": "SECT_CODE",
+     "label": "부문코드"
+    },
+    {
+     "name": "SECT_NM",
+     "label": "부문명"
+    },
+    {
+     "name": "PROGRM_CODE",
+     "label": "프로그램코드"
+    },
+    {
+     "name": "PROGRM_NM",
+     "label": "프로그램명"
+    },
+    {
+     "name": "UBZ_CODE",
+     "label": "단위사업코드"
+    },
+    {
+     "name": "UBZ_NM",
+     "label": "단위사업명"
+    },
+    {
+     "name": "DTBZ_CODE",
+     "label": "세부사업코드"
+    },
+    {
+     "name": "DTBZ_NM",
+     "label": "세부사업명"
+    },
+    {
+     "name": "BGAMT",
+     "label": "예산액",
+     "desc": "예산액(단위:천원)"
+    },
+    {
+     "name": "STDR_DE",
+     "label": "기준일자",
+     "desc": "데이터 개방 기준 일자 항목 관리"
+    }
+   ]
+  },
+  {
+   "id": "T_OPD_PRMSCT_ABZMST",
+   "name": "분야부문별보조사업자현황",
+   "params": [
+    {
+     "name": "bsnsyear",
+     "label": "사업연도",
+     "required": false,
+     "example": "2020"
+    }
+   ],
+   "fields": [
+    {
+     "name": "BSNSYEAR",
+     "label": "사업연도"
+    },
+    {
+     "name": "REALM_CODE",
+     "label": "분야코드"
+    },
+    {
+     "name": "REALM_NM",
+     "label": "분야명"
+    },
+    {
+     "name": "SECT_CODE",
+     "label": "부문코드"
+    },
+    {
+     "name": "SECT_NM",
+     "label": "부문명"
+    },
+    {
+     "name": "ABZM_CO",
+     "label": "보조사업자수",
+     "desc": "보조사업자수(수령자수)"
+    },
+    {
+     "name": "STDR_DE",
+     "label": "기준일자",
+     "desc": "데이터 개방 기준 일자 항목 관리"
+    }
+   ]
+  },
+  {
+   "id": "T_OPD_PCMNOF_ABZMST",
+   "name": "중앙부처별보조사업자현황",
+   "params": [
+    {
+     "name": "bsnsyear",
+     "label": "사업연도",
+     "required": true,
+     "example": "2020"
+    }
+   ],
+   "fields": [
+    {
+     "name": "BSNSYEAR",
+     "label": "사업연도"
+    },
+    {
+     "name": "JRSD_CODE",
+     "label": "소관코드",
+     "desc": "소관코드 (중앙부처)"
+    },
+    {
+     "name": "JRSD_NM",
+     "label": "소관명",
+     "desc": "소관명 (중앙부처)"
+    },
+    {
+     "name": "REALM_CODE",
+     "label": "분야코드"
+    },
+    {
+     "name": "REALM_NM",
+     "label": "분야명"
+    },
+    {
+     "name": "SECT_CODE",
+     "label": "부문코드"
+    },
+    {
+     "name": "SECT_NM",
+     "label": "부문명"
+    },
+    {
+     "name": "ABZM_CO",
+     "label": "보조사업자수",
+     "desc": "보조사업자수(수령자수)"
+    },
+    {
+     "name": "STDR_DE",
+     "label": "기준일자",
+     "desc": "데이터 개방 기준 일자"
+    }
+   ]
+  },
+  {
+   "id": "T_OPD_DTLBZ_CSTS",
+   "name": "내역사업현황",
+   "params": [
+    {
+     "name": "bsnsyear",
+     "label": "사업연도",
+     "required": true,
+     "example": "2020"
+    },
+    {
+     "name": "dtlbz_nm",
+     "label": "내역사업명",
+     "required": false,
+     "example": "성인전환기 발달장애인 자녀 진로상담 및 코칭 부모교육지원",
+     "desc": "내역사업기본정보의 내역사업명 관리항목"
+    },
+    {
+     "name": "jrsd_nm",
+     "label": "소관명",
+     "required": false,
+     "example": "보건복지부"
+    },
+    {
+     "name": "exmk_nm",
+     "label": "지출목명",
+     "required": false,
+     "example": "민간이전"
+    }
+   ],
+   "fields": [
+    {
+     "name": "BSNSYEAR",
+     "label": "사업연도"
+    },
+    {
+     "name": "DTLBZ_NM",
+     "label": "내역사업명",
+     "desc": "내역사업기본정보의 내역사업명 관리항목"
+    },
+    {
+     "name": "JRSD_CODE",
+     "label": "소관코드",
+     "desc": "소관코드(중앙부처)"
+    },
+    {
+     "name": "JRSD_NM",
+     "label": "소관명",
+     "desc": "소관명(중앙부처)"
+    },
+    {
+     "name": "EXMK_CODE",
+     "label": "지출목코드"
+    },
+    {
+     "name": "EXMK_NM",
+     "label": "지출목명"
+    },
+    {
+     "name": "EXTI_CODE",
+     "label": "지출세목코드"
+    },
+    {
+     "name": "EXTI_NM",
+     "label": "지출세목명"
+    },
+    {
+     "name": "BUDGET_CRNTAM",
+     "label": "예산현액",
+     "desc": "당해년도와 이월액을 포함한 예산액을 관리하는 항목(단위:천원)"
+    },
+    {
+     "name": "STDR_DE",
+     "label": "기준일자",
+     "desc": "데이터 개방 기준 일자 항목 관리"
+    }
+   ]
+  },
+  {
+   "id": "T_OPD_ASBS_IFPBNT",
+   "name": "보조사업현황",
+   "params": [
+    {
+     "name": "bsnsyear",
+     "label": "사업연도",
+     "required": true,
+     "example": "2017"
+    },
+    {
+     "name": "ddtlbz_nm",
+     "label": "보조사업명",
+     "required": false,
+     "example": "기초연금"
+    },
+    {
+     "name": "jrsd_nm",
+     "label": "소관명",
+     "required": true,
+     "example": "보건복지부",
+     "desc": "소관명항목관리"
+    },
+    {
+     "name": "exc_instt_nm",
+     "label": "수행기관명",
+     "required": false,
+     "example": "제주특별자치도",
+     "desc": "교부처 정보의 교부처명(100자리)"
+    }
+   ],
+   "fields": [
+    {
+     "name": "BSNSYEAR",
+     "label": "사업연도"
+    },
+    {
+     "name": "DDTLBZ_NM",
+     "label": "보조사업명"
+    },
+    {
+     "name": "DDTLBZ_ODR",
+     "label": "보조사업차수",
+     "desc": "보조사업으로 차수관리 1차 ~ N차"
+    },
+    {
+     "name": "JRSD_CODE",
+     "label": "소관코드",
+     "desc": "소관코드 항목관리(중앙부처)"
+    },
+    {
+     "name": "JRSD_NM",
+     "label": "소관명",
+     "desc": "소관명항목관리(중앙부처)"
+    },
+    {
+     "name": "EXC_INSTT_NM",
+     "label": "수행기관명",
+     "desc": "교부처 정보의 교부처명(100자리)"
+    },
+    {
+     "name": "GOVSUBY",
+     "label": "국고보조금",
+     "desc": "국가로 부터 보조되는 금액(단위:천원)"
+    },
+    {
+     "name": "LOCGOV_ALOTM",
+     "label": "지자체보조금",
+     "desc": "지방자치단체(광역, 기초, 교육청)가 부담하는 보조금(단위:천원)"
+    },
+    {
+     "name": "SALM",
+     "label": "자기부담금",
+     "desc": "중앙부처, 지방자치단체를 제외한 공공기관, 민간 등 보조사업자가 부담하는 금액(단위:천원)"
+    },
+    {
+     "name": "ETC_ALOTM",
+     "label": "기타부담금",
+     "desc": "국고보조금, 지자체부담금, 자부담금 외의 보조금 및 부담금(단위:천원)"
+    },
+    {
+     "name": "STDR_DE",
+     "label": "기준일자",
+     "desc": "데이터 개방 기준 일자 항목 관리"
+    }
+   ]
+  },
+  {
+   "id": "T_OPD_ABZM_IFPBNT_LIST",
+   "name": "보조사업자정보공시목록",
+   "params": [
+    {
+     "name": "bsnsyear",
+     "label": "사업연도",
+     "required": true,
+     "example": "2017"
+    },
+    {
+     "name": "fiscal_year",
+     "label": "회계연도",
+     "required": true,
+     "example": "2017"
+    },
+    {
+     "name": "ddtlbz_nm",
+     "label": "보조사업명",
+     "required": false,
+     "example": "2017 공동방제단"
+    },
+    {
+     "name": "jrsd_nm",
+     "label": "소관명",
+     "required": false,
+     "example": "농림축산식품부",
+     "desc": "소관명(중앙부처)"
+    },
+    {
+     "name": "pblntf_atrm_begin_de",
+     "label": "공시일자",
+     "required": false,
+     "example": "20180516",
+     "desc": "보조사업자 정보공시일자"
+    },
+    {
+     "name": "ifpbnt_sys_se_nm",
+     "label": "정보공시시스템구분명",
+     "required": true,
+     "example": "일반보조시설",
+     "desc": "정보공시시스템구분코드 항목관리일반보조사업보육시설사회복지시설창업진흥원"
+    },
+    {
+     "name": "exc_instt_nm",
+     "label": "수행기관명",
+     "required": false,
+     "example": "통영축산농협",
+     "desc": "보조사업자명"
+    }
+   ],
+   "fields": [
+    {
+     "name": "BSNSYEAR",
+     "label": "사업연도"
+    },
+    {
+     "name": "FISCAL_YEAR",
+     "label": "회계연도"
+    },
+    {
+     "name": "DDTLBZ_NM",
+     "label": "보조사업명"
+    },
+    {
+     "name": "JRSD_CODE",
+     "label": "소관코드",
+     "desc": "소관코드(중앙부처)"
+    },
+    {
+     "name": "JRSD_NM",
+     "label": "소관명",
+     "desc": "소관명(중앙부처)"
+    },
+    {
+     "name": "PBLNTF_ATRM_BEGIN_DE",
+     "label": "공시일자",
+     "desc": "보조사업자 정보공시일자"
+    },
+    {
+     "name": "IFPBNT_SYS_SE_NM",
+     "label": "정보공시시스템구분명",
+     "desc": "정보공시시스템구분코드 항목관리"
+    },
+    {
+     "name": "EXC_INSTT_NM",
+     "label": "수행기관명",
+     "desc": "보조사업자명"
+    },
+    {
+     "name": "GNNYAM",
+     "label": "교부금액",
+     "desc": "국고보조금 금액(단위:천원)"
+    },
+    {
+     "name": "STDR_DE",
+     "label": "기준일자",
+     "desc": "데이터 개방 기준 일자 항목 관리"
+    }
+   ]
+  },
+  {
+   "id": "T_OPD_IMPPRP_IFPBNT_LIST",
+   "name": "중요재산정보공시목록",
+   "params": [
+    {
+     "name": "acyr",
+     "label": "취득연도",
+     "required": true,
+     "example": "2017"
+    },
+    {
+     "name": "impprp_ty_nm",
+     "label": "중요재산유형명",
+     "required": false,
+     "example": "기타"
+    },
+    {
+     "name": "prprty_ty_nm",
+     "label": "재산유형명",
+     "required": false,
+     "example": "전기·통신기기",
+     "desc": "중요재산 유형의 상세 유형"
+    },
+    {
+     "name": "ctprvn_nm",
+     "label": "시도명",
+     "required": false,
+     "example": "서울특별시"
+    },
+    {
+     "name": "jrsd_nm",
+     "label": "소관명",
+     "required": false,
+     "example": "해양수산부"
+    }
+   ],
+   "fields": [
+    {
+     "name": "ACYR",
+     "label": "취득연도"
+    },
+    {
+     "name": "IMPPRP_TY_NM",
+     "label": "중요재산유형명"
+    },
+    {
+     "name": "PRPRTY_TY_NM",
+     "label": "재산유형명",
+     "desc": "중요재산 유형의 상세 유형"
+    },
+    {
+     "name": "CTPRVN_NM",
+     "label": "시도명"
+    },
+    {
+     "name": "JRSD_CODE",
+     "label": "소관코드",
+     "desc": "소관코드(중앙부처)"
+    },
+    {
+     "name": "JRSD_NM",
+     "label": "소관명",
+     "desc": "소관명(중앙부처)"
+    },
+    {
+     "name": "EXTI_NM",
+     "label": "지출세목명"
+    },
+    {
+     "name": "DDTLBZ_NM",
+     "label": "보조사업명"
+    },
+    {
+     "name": "EXC_INSTT_NM",
+     "label": "수행기관명",
+     "desc": "보조사업자명"
+    },
+    {
+     "name": "PRPRTY_NM",
+     "label": "재산명",
+     "desc": "중요재산명"
+    },
+    {
+     "name": "ACQPC",
+     "label": "취득가액",
+     "desc": "재산대장_정보공개 엔티티의 계약의 요청금액(단위:원)"
+    },
+    {
+     "name": "PSPR",
+     "label": "현재가액",
+     "desc": "재산대장의 현재가액 정보(단위:원)"
+    },
+    {
+     "name": "REALM_CODE",
+     "label": "분야코드",
+     "desc": "분야코드 항목 관리"
+    },
+    {
+     "name": "REALM_NM",
+     "label": "분야명",
+     "desc": "분야명 항목 관리"
+    },
+    {
+     "name": "SECT_CODE",
+     "label": "부문코드",
+     "desc": "부문코드 항목 관리"
+    },
+    {
+     "name": "SECT_NM",
+     "label": "부문명",
+     "desc": "부문명 항목 관리"
+    },
+    {
+     "name": "OWNER_NM",
+     "label": "소유자명",
+     "desc": "재산대장의 소유자 구분"
+    },
+    {
+     "name": "ADRES_CTPRVN_NM",
+     "label": "주소시도명",
+     "desc": "재산대장_정보공개 엔티티의 주소시도명 항목 관리"
+    },
+    {
+     "name": "STDR_DE",
+     "label": "기준일자",
+     "desc": "데이터 개방 기준 일자 항목 관리"
+    }
+   ]
+  },
+  {
+   "id": "T_OPD_PBNS",
+   "name": "공모사업",
+   "params": [
+    {
+     "name": "bsnsyear",
+     "label": "사업연도",
+     "required": true,
+     "example": "2021"
+    },
+    {
+     "name": "realm_nm",
+     "label": "분야명",
+     "required": false,
+     "example": "문화및관광",
+     "desc": "분야명 항목 관리"
+    },
+    {
+     "name": "pssrp_instt_se",
+     "label": "공모기관구분",
+     "required": false,
+     "example": "중앙부처",
+     "desc": "공모기관구분(중앙부처, 광역자치단체, 개인 등)"
+    },
+    {
+     "name": "pssrp_instt_nm",
+     "label": "공모기관명",
+     "required": false,
+     "example": "문화체육관광부"
+    },
+    {
+     "name": "pblanc_nm",
+     "label": "공고명",
+     "required": false,
+     "example": "2021 신문 우송비 지원 사업 보조사업자 공모(중앙일간지)",
+     "desc": "공고 제목 관리 컬럼"
+    },
+    {
+     "name": "pblanc_begin_de",
+     "label": "공고시작일자",
+     "required": false,
+     "example": "20210118",
+     "desc": "공모내역의 공고 시작일자 관리 컬럼"
+    },
+    {
+     "name": "pblanc_end_de",
+     "label": "공고종료일자",
+     "required": false,
+     "example": "20210125",
+     "desc": "공모내역의 공고 종료일자 관리 컬럼"
+    },
+    {
+     "name": "rcept_begin_de",
+     "label": "접수시작일자",
+     "required": false,
+     "example": "20210118",
+     "desc": "공모사업의 공고 접수 시작일자"
+    },
+    {
+     "name": "rcept_end_de",
+     "label": "접수종료일자",
+     "required": false,
+     "example": "20210125",
+     "desc": "공모사업의 공고 접수 종료일자"
+    }
+   ],
+   "fields": [
+    {
+     "name": "BSNSYEAR",
+     "label": "사업연도"
+    },
+    {
+     "name": "REALM_CODE",
+     "label": "분야코드",
+     "desc": "분야코드 항목 관리"
+    },
+    {
+     "name": "REALM_NM",
+     "label": "분야명",
+     "desc": "분야명 항목 관리"
+    },
+    {
+     "name": "PSSRP_INSTT_SE",
+     "label": "공모기관구분",
+     "desc": "공모기관구분(중앙부처, 광역자치단체, 개인 등)"
+    },
+    {
+     "name": "PSSRP_INSTT_NM",
+     "label": "공모기관명"
+    },
+    {
+     "name": "QUALF_VRIFY_REQUST_TRGET_AT",
+     "label": "자격검증요청 대상여부",
+     "desc": "유사중복부정수급 자격검증 필요 여부 관리 컬럼"
+    },
+    {
+     "name": "DDTLBZ_NM",
+     "label": "보조사업명"
+    },
+    {
+     "name": "PBLANC_NM",
+     "label": "공고명",
+     "desc": "공고 제목 관리 컬럼"
+    },
+    {
+     "name": "BSNS_BEGIN_DE",
+     "label": "사업시작일자",
+     "desc": "사업수행 시작일자 관리 컬럼"
+    },
+    {
+     "name": "BSNS_END_DE",
+     "label": "사업종료일자",
+     "desc": "사업수행 종료일자 관리 컬럼"
+    },
+    {
+     "name": "PBLANC_BEGIN_DE",
+     "label": "공고시작일자",
+     "desc": "공모내역의 공고 시작일자 관리 컬럼"
+    },
+    {
+     "name": "PBLANC_END_DE",
+     "label": "공고종료일자",
+     "desc": "공모내역의 공고 종료일자 관리 컬럼"
+    },
+    {
+     "name": "RCEPT_BEGIN_DE",
+     "label": "접수시작일자",
+     "desc": "사업 지원신청 접수시작일자"
+    },
+    {
+     "name": "RCEPT_END_DE",
+     "label": "접수종료일자",
+     "desc": "사업 지원신청 접수종료일자"
+    },
+    {
+     "name": "RCEPT_END_TM",
+     "label": "접수종료시각",
+     "desc": "공모과제 접수 종료 시각(HHmm)"
+    },
+    {
+     "name": "SPORT_BGAMT",
+     "label": "지원예산액",
+     "desc": "공모사업의 지원예산액 관리 컬럼(단위:원)"
+    },
+    {
+     "name": "CHARGER_NM",
+     "label": "담당자명",
+     "desc": "공고 담당자의 소속 및 이름 관리 컬럼"
+    },
+    {
+     "name": "CHARGER_TELNO",
+     "label": "담당자전화번호",
+     "desc": "공고 담당자의 전화번호 관리 컬럼"
+    },
+    {
+     "name": "CHARGER_EMAIL",
+     "label": "담당자이메일",
+     "desc": "공고 담당자의 이메일 관리 컬럼"
+    },
+    {
+     "name": "BSNS_SMRY",
+     "label": "사업개요",
+     "desc": "사업개요 기술 내용 관리 컬럼"
+    },
+    {
+     "name": "BSNS_PURPS_CN",
+     "label": "사업목적내용",
+     "desc": "사업목적 기술 내용 관리 컬럼"
+    },
+    {
+     "name": "EXPC_EFFECT_CN",
+     "label": "기대효과내용",
+     "desc": "기대효과 기술 내용 관리 컬럼"
+    },
+    {
+     "name": "SPORT_CN",
+     "label": "지원내용"
+    },
+    {
+     "name": "BSNS_DCMTG_CN",
+     "label": "사업설명회내용",
+     "desc": "사업설명회 개최"
+    },
+    {
+     "name": "REQST_RCEPT_MTH_CN",
+     "label": "신청접수방법내용",
+     "desc": "사업 지원신청 접수 방법 기술 내용 관리 컬럼"
+    },
+    {
+     "name": "RCEPT_PD_DC",
+     "label": "접수기간설명",
+     "desc": "접수시작종료일자로 명시가 불가능한 접수기간에 대한 기술 내용 관리 컬럼"
+    },
+    {
+     "name": "PRESENTN_PAPERS_GUIDANCE_CN",
+     "label": "제출서류안내내용",
+     "desc": "공모 신청자들이 공모참여 시 필수로 제출해야 하는서류 안내정보를 관리하는 컬럼"
+    },
+    {
+     "name": "SLCTN_STDR_DC",
+     "label": "선정기준설명",
+     "desc": "사업자 선정 기준 기술 내용 관리 컬럼"
+    },
+    {
+     "name": "SPORT_TRGET_CN",
+     "label": "지원대상내용",
+     "desc": "지원 가능한 대상 기술 내용 관리 컬럼"
+    },
+    {
+     "name": "SLCTN_RESULT_DSPTH_MTH_CN",
+     "label": "선정결과통보방법내용",
+     "desc": "선정결과 통보 방법 기술 내용 관리 컬럼"
+    },
+    {
+     "name": "EXCL_TRGET_CN",
+     "label": "제외대상내용",
+     "desc": "지원 시 제외되는 대상 기술 내용 관리 컬럼"
+    },
+    {
+     "name": "PRTN_PROCSS_CN",
+     "label": "추진절차내용",
+     "desc": "사업의 추진 절차 기술 내용 관리 컬럼"
+    },
+    {
+     "name": "SLCTN_DE",
+     "label": "선정일자",
+     "desc": "사업 추진절차로 공고되는 보조사업자 선정일자"
+    },
+    {
+     "name": "DSPTH_DE",
+     "label": "통보일자",
+     "desc": "사업 추진절차로 공고되는 선정자 개별 통보일자"
+    },
+    {
+     "name": "STDR_DE",
+     "label": "기준일자",
+     "desc": "데이터 개방 기준 일자 항목 관리"
+    }
+   ]
+  }
+ ]
+}

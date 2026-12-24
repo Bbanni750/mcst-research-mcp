@@ -37,7 +37,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-KEY_NAMES = ("MCST_API_KEY", "KOPIS_API_KEY", "KOBIS_API_KEY", "DATA_GO_KR_API_KEY", "OPENFISCAL_API_KEY", "ASSEMBLY_API_KEY")
+KEY_NAMES = ("MCST_API_KEY", "KOPIS_API_KEY", "KOBIS_API_KEY", "DATA_GO_KR_API_KEY", "OPENFISCAL_API_KEY", "ASSEMBLY_API_KEY", "LOFIN365_API_KEY")
 APP_NAME = "mcst-stat-mcp"
 DEFAULT_REGION = "asia-northeast3"  # 서울: 국내 공공 API와 가깝고 국내 IP로 나간다
 DEFAULT_SERVICE = "mcst-stat"
@@ -195,6 +195,9 @@ def assemble(build: Path, db: Path | None, project_dir: Path = PROJECT_DIR) -> N
     (build / "data" / ".keep").write_text("", encoding="utf-8")
     if db is not None:
         shutil.copy2(db, build / "data" / "local.duckdb")
+        book = db.parent / "yearbook.duckdb"  # 문예연감 편람(scripts/load_yearbook.py로 만든다)
+        if book.exists():
+            shutil.copy2(book, build / "data" / "yearbook.duckdb")
 
 
 # ---- gcloud ----

@@ -1,5 +1,20 @@
 # 변경 기록
 
+## 0.6.0 (2026-12-24)
+
+### 추가
+- **지방재정365(146개 데이터셋):** `local_finance_search` → `local_finance_describe` → `local_finance_get_data`. 키는 `LOFIN365_API_KEY`
+- **국고보조금(기획예산처):** `subsidy_budget`, `subsidy_projects`, `subsidy_data`. 원자료에 달마다 겹쳐 쌓인 줄을 겹친 횟수로 나누어 바로잡음. 키는 `DATA_GO_KR_API_KEY`, 활용신청 필요
+- **문예연감 편람(2007~2024년):** `yearbook_info`, `yearbook_stats`, `yearbook_search`. 내려받은 엑셀을 `scripts/load_yearbook.py`로 이 PC의 DB에 적재. 2010~2024년 분야별·장르별 건수가 보고서와 일치함을 확인. 공공누리 제2유형이라 배포본에 자료를 넣지 않음
+
+## 0.5.0 (2026-12-24)
+
+### 추가
+- **행정안전부 지방행정 인허가(195종):** `permit_types`(업종 찾기, 지금 키로 쓸 수 있는지 확인), `permit_stats`(영업 상태·시도·새 인허가 연도·폐업 연도별 건수), `permit_search`(개별 시설 찾기). `DATA_GO_KR_API_KEY`를 같이 쓰고, 업종마다 활용신청하면 프로그램을 고치지 않아도 열림
+  - 자료가 큰 18종은 시도 코드 없이 부르면 오류 없이 0건이 와서, 시도마다 불러 더함
+  - 광주·전남은 원자료가 '전남광주통합특별시' 하나라 나눌 수 없음을 결과에 알림
+- **정책브리핑 정책뉴스:** `policy_news`(기간·부처·낱말). API가 사흘씩만 주어 나눠 부름
+
 ## 문서 (2026-12-23)
 
 - **커스텀 커넥터 안내 추가:** `docs/custom_connector.md`. claude.ai 웹·모바일에서 쓰려는 사람이 자기 인증키와 원천데이터를 넣어 자기 서버를 만들고 등록하는 방법. 프로그램은 0.4.0 그대로

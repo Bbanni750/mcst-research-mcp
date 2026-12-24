@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "mcst-stat",
   "display_name": "문화체육관광 연구자용 MCP",
-  "version": "0.4.0",
+  "version": "0.6.0",
   "description": "문화셈터 통계표 Open API 조회, MDSS 원천데이터 로컬 집계, KOPIS(공연)·KOBIS(영화)·출입국관광통계(관광) Open API 조회. 문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원과 무관한 비공식 도구입니다.",
   "long_description": "문화체육관광부 통계 포털 문화셈터(stat.mcst.go.kr)의 통계표를 찾아 수치와 출처를 함께 돌려주고, MDSS 원천데이터를 PC에서 가중 집계합니다. 원천데이터는 PC 밖으로 보내지 않고, 도구는 집계 결과만 돌려줍니다. 공연예술통합전산망(KOPIS)의 예매상황판·공연/예매 통계·공연/공연시설 정보와 영화관입장권통합전산망(KOBIS)의 박스오피스·영화 정보도 각 기관 키로 조회합니다(키는 선택).\n\n출입국관광통계(한국문화관광연구원, 공공데이터포털): 월별 방한 외래관광객·국민 해외관광객 수, 성별·연령·목적·입출국항별 세부, 평균 체재일, 관광수지(2020년까지)를 tour_* 도구로 조회합니다. 공공데이터포털 일반 인증키가 필요합니다.\n\n[이용 전 확인] 이 도구는 비공식 도구이며, 결과의 정확성·완전성을 보증하지 않습니다. 수치와 내용은 이용자가 원자료에서 직접 확인해야 하며, 이용 결과에 대한 책임은 이용자에게 있습니다. 제작자는 관련 법령이 허용하는 범위에서 책임을 지지 않습니다.\n\n이용조건·업데이트 문의: 강용수 (kys@kcti.re.kr)",
   "author": {
@@ -48,6 +48,7 @@
         "DATA_GO_KR_API_KEY": "${user_config.data_go_kr_api_key}",
         "OPENFISCAL_API_KEY": "${user_config.openfiscal_api_key}",
         "ASSEMBLY_API_KEY": "${user_config.assembly_api_key}",
+        "LOFIN365_API_KEY": "${user_config.lofin365_api_key}",
         "MCST_DB_PATH": "${user_config.data_file}"
       }
     }
@@ -82,8 +83,8 @@
     },
     "data_go_kr_api_key": {
       "type": "string",
-      "title": "공공데이터포털 인증키(출입국관광통계·관세청)",
-      "description": "방한 외래관광객·국민 해외관광객·관광수지 도구(tour_*)와 관세청 수출입 도구(trade_by_country)에 씁니다. data.go.kr에서 '한국문화관광연구원_출입국관광통계서비스_GW'와 '관세청_품목별 국가별 수출입실적(GW)'을 각각 활용신청한 뒤 마이페이지의 일반 인증키. 쓰지 않으면 비워 두세요.",
+      "title": "공공데이터포털 인증키(출입국관광통계·관세청·인허가·정책뉴스)",
+      "description": "방한 외래관광객·국민 해외관광객·관광수지 도구(tour_*)와 관세청 수출입 도구(trade_by_country), 인허가 도구(permit_*), 정책뉴스 도구(policy_news)에 씁니다. data.go.kr에서 '한국문화관광연구원_출입국관광통계서비스_GW'와 '관세청_품목별 국가별 수출입실적(GW)'을 각각 활용신청하고, 인허가는 쓸 업종마다, 정책뉴스는 '문화체육관광부_정책브리핑_정책뉴스_API'를 신청한 뒤 마이페이지의 일반 인증키. 쓰지 않으면 비워 두세요.",
       "sensitive": true,
       "required": false
     },
@@ -98,6 +99,13 @@
       "type": "string",
       "title": "열린국회정보 Open API 인증키",
       "description": "국회 의안(bill_*)·회의록(minutes_*) 도구에 씁니다. 열린국회정보(open.assembly.go.kr) 로그인 → Open API → 인증키 발급. 쓰지 않으면 비워 두세요.",
+      "sensitive": true,
+      "required": false
+    },
+    "lofin365_api_key": {
+      "type": "string",
+      "title": "지방재정365 Open API 인증키",
+      "description": "지방재정365(lofin365.go.kr) 로그인 → 재정 데이터셋 → OpenApi의 인증키 신청. 시도·시군구 예산·결산을 볼 때만 필요합니다.",
       "sensitive": true,
       "required": false
     }
@@ -242,6 +250,58 @@
     {
       "name": "trade_by_country",
       "description": "품목(HS코드)별·국가별 월별 수출입 금액과 중량(관세청)"
+    },
+    {
+      "name": "permit_types",
+      "description": "지방행정 인허가 업종 195종 찾기, 지금 키로 쓸 수 있는지 확인(행정안전부)"
+    },
+    {
+      "name": "permit_stats",
+      "description": "업종별 인허가 건수: 영업 상태, 시도, 새 인허가 연도, 폐업 연도(행정안전부)"
+    },
+    {
+      "name": "permit_search",
+      "description": "공연장·박물관·숙박시설 등 개별 시설·업소 찾기(행정안전부 인허가)"
+    },
+    {
+      "name": "policy_news",
+      "description": "정책브리핑 정책뉴스를 기간·부처·낱말로 찾기(문화체육관광부)"
+    },
+    {
+      "name": "local_finance_search",
+      "description": "지방재정365 데이터셋 146개에서 찾기(예산·결산·축제경비·재정지표)"
+    },
+    {
+      "name": "local_finance_describe",
+      "description": "지방재정365 데이터셋의 요청인자와 항목 보기"
+    },
+    {
+      "name": "local_finance_get_data",
+      "description": "시도·시군구의 예산·결산·재정지표 받기(지방재정365)"
+    },
+    {
+      "name": "subsidy_budget",
+      "description": "국고보조금 예산을 연도·부처·분야별로 합하기(기획예산처)"
+    },
+    {
+      "name": "subsidy_projects",
+      "description": "부처의 국고보조사업과 예산 찾기"
+    },
+    {
+      "name": "subsidy_data",
+      "description": "보조사업 수행기관·공모사업·보조사업자 수 등 조회"
+    },
+    {
+      "name": "yearbook_info",
+      "description": "문예연감 자료의 연도·범위·주의점 보기(한국문화예술위원회)"
+    },
+    {
+      "name": "yearbook_stats",
+      "description": "공연·전시·문학 단행본 건수를 연도·장르·지역 등으로 세기(문예연감)"
+    },
+    {
+      "name": "yearbook_search",
+      "description": "개별 공연·전시·책·상·행사 찾기(문예연감)"
     },
     {
       "name": "list_sources_used",

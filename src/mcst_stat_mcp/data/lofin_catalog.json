@@ -1,0 +1,5852 @@
+{
+"built": "2026-12-24",
+"site": "https://www.lofin365.go.kr",
+"datasets": [
+{
+"id": "RHJDKD",
+"name": "사회보장적 수혜금(현금성복지비) 집행현황",
+"category": "지방재정 통합공시>항목별현황>결산기준>주요예산집행결과",
+"desc": "사회보장적 수혜금(현금성복지비) 집행현황 301-03 사회보장적수혜금(지방재원) 통계목으로 편성된 결산 총액 ※ 자치단체가 법령(조례포함)의 근거에 따라 자체적으로 추진(민간에 지급)하는 사회보장적 현금성 수혜금 및 물품지원비 (전 주민 대상 자체 현금성 복지사업은 모두 301-03으로 편성 됨)",
+"tags": "통합공시, 사회보장적수혜금,현금성복지비",
+"from": "2023",
+"to": "2025",
+"page": "9VANU2VG9CRIY4HJ1RSC1657199",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"rate": "비율(B/A)",
+"smy_cntt_amt1": "세출결산액(A)",
+"smy_cntt_amt2": "사회보장적 수혜금(B)",
+"wa_laf_hg_nm": "지역명"
+}
+},
+{
+"id": "HHRNV",
+"name": "공공시설운영현황(2024년 이후)",
+"category": "결산>공공시설운영현황",
+"desc": "공공시설운영현황(2024년 이후) 지방자치단체가 관리·운영하는 공공시설물의 현황 ※ 공공시설운영현황은 각 자치단체로부터 제공받은 자료입니다. 자료에 대한 문의는 해당 자치단체로 하시기 바랍니다.",
+"tags": "결산, 공공시설운영현황",
+"from": "2024",
+"to": "2025",
+"page": "PJCDVXATE91AXJ74212D1676811",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"fcl_ty_nm": "시설유형",
+"fcl_dv_nm": "시설구분",
+"fcl_epl_cn": "시설명",
+"accnut_se_code": "건립일",
+"acht_tott_area": "건물면적",
+"ldar": "토지면적",
+"oper_mth_nm": "운영방식",
+"cns_inst_nm": "위탁기관명",
+"prod_co": "관리인력",
+"oper_fom_knd_nm": "운영형태종류명",
+"est_yn": "산정여부",
+"ann_utzt_nop": "연간이용인원",
+"tott_amt": "건립비용",
+"dprc_amt": "감가상각액",
+"dprc_aggr_amt": "감가상각누계액",
+"rccst_amt": "장부가액",
+"svlf": "내용연수",
+"oper_epn_amt": "비용",
+"pufc_oper_lbst": "인건비",
+"mtn_mgct_amt": "유지관리비",
+"thy_etc_epn_amt": "기타",
+"ern_amt": "수익",
+"entc_ern_amt": "입장료",
+"gesu_ern_amt": "대관료",
+"ls_ern_amt": "임대료",
+"rvs_ern_amt": "귀속된수익(민간위탁료 등)",
+"etc_ern_amt": "기타수익",
+"thy_nervn_amt": "순수익"
+}
+},
+{
+"id": "DJIELS",
+"name": "일반예비비 및 재해‧재난목적예비비 집행현황",
+"category": "지방재정 통합공시>항목별현황>결산기준>주요예산집행결과",
+"desc": "일반예비비 및 재해‧재난목적예비비 집행현황 「지방재정법」 제43조에 따라 지방자치단체는 예측할 수 없는 예산 외의 지출 또는 예산 초과 지출에 충당하기 위하여 일반회계 예산 총액의 100분의 1 이내의 금액을 예비비로 예산에 계상하여야 합니다.",
+"tags": "통합공시, 일반예비비 ,재해‧재난목적예비비",
+"from": "2023",
+"to": "2025",
+"page": "VRNHT237I1P9867C6NFM1669161",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "세출결산액(A)",
+"smy_cntt_amt2": "일반예비비 집행액(B)",
+"smy_cntt_amt3": "재해‧재난목적예비비 집행액(C)",
+"smy_cntt_amt_rt": "일반예비비 집행비율(B/A)",
+"smy_cntt_amt_rt2": "재해‧재난목적예비비 집행비율(C/A)",
+"wa_laf_hg_nm": "지역명"
+}
+},
+{
+"id": "DIGNE",
+"name": "일반예비비 및 재해‧재난목적예비비",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "일반예비비 및 재해‧재난목적예비비 지방자치단체는 예측할 수 없는 예산 외의 지출 또는 예산 초과 지출에 충당하기 위하여 세입·세출 예산에 예비비를 계상해야 합니다.(지방자치법 제144조, 지방재정법 제43조)",
+"tags": "통합공시, 일반예비비, 재해,재난,목적예비비",
+"from": "2024",
+"to": "2026",
+"page": "8TOEN9U61MUENYA4MXE91654579",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "세출 산출액(A)",
+"smy_cntt_amt2": "일반예비비(B)",
+"smy_cntt_amt3": "재해‧재난목적예비비(C)",
+"smy_cntt_amt_rt": "일반예비비 비율(B/A)",
+"smy_cntt_amt_rt2": "재해‧재난목적예비비 비율(C/A)",
+"wa_laf_hg_nm": "지역명"
+}
+},
+{
+"id": "LIMHJ",
+"name": "사회보장적 수혜금(현금성복지비)",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "사회보장적 수혜금(현금성복지비) 301-03 사회보장적수혜금(지방재원) 통계목으로 편성된 예산 총액 ※ 자치단체가 법령(조례포함)의 근거에 따라 자체적으로 추진(민간에 지급)하는 사회보장적 현금성 수혜금 및 물품지원비 (전 주민 대상 자체 현금성 복지사업은 모두 301-03으로 편성 됨)",
+"tags": "통합공시, 사회보장적수혜금,현금성복지비",
+"from": "2024",
+"to": "2026",
+"page": "07QQYJO7ATGN2JU9QCUL1706494",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt1": "세출예산액(A)",
+"smy_cntt_amt2": "사회보장적 수혜금(B)",
+"smy_cntt_amt_rt": "비율(B/A)"
+}
+},
+{
+"id": "RHDTJF",
+"name": "공공시설운영현황(2022년 제외)",
+"category": "결산>공공시설운영현황",
+"desc": "공공시설운영현황(2022년 제외) 지방자치단체가 관리·운영하는 공공시설물의 현황 ※ 공공시설운영현황은 각 자치단체로부터 제공받은 자료입니다. 자료에 대한 문의는 해당 자치단체로 하시기 바랍니다.",
+"tags": "결산, 공공시설운영현황",
+"from": "2021",
+"to": "2023<br>(2022년 제외)</br>",
+"page": "7PX9FDDYWYEXBMVNOWAI1636685",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"fcl_epl_cn": "시설명",
+"accnut_se_code": "건립일",
+"acht_tott_area": "건물면적",
+"ldar": "토지면적",
+"prod_co": "관리인력",
+"ann_utzt_nop": "연간이용인원",
+"tott_amt": "건립비용",
+"dprc_amt": "감가상각액",
+"dprc_aggr_amt": "감가상각누계액",
+"rccst_amt": "장부가액",
+"svlf": "내용연수",
+"oper_epn_amt": "비용",
+"ern_amt": "수익",
+"thy_nervn_amt": "순수익",
+"pufc_oper_lbst": "인건비",
+"mtn_mgct_amt": "유지관리비",
+"thy_etc_epn_amt": "기타",
+"entc_ern_amt": "입장료",
+"gesu_ern_amt": "대관료",
+"ls_ern_amt": "임대료",
+"rvs_ern_amt": "귀속된수익(민간위탁료 등)",
+"etc_ern_amt": "기타수익"
+}
+},
+{
+"id": "DFGDGG",
+"name": "지방세 징수실적",
+"category": "지방재정 통합공시>항목별현황>결산기준>지방세/세외수입",
+"desc": "지방세 징수실적 지방자치단체의 지방세 징수실적",
+"tags": "지방세, 징수실적",
+"from": "2017",
+"to": "2025",
+"page": "WE237QLYBK991D75ED341623142",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfin_stl_amt2": "회계연도-3",
+"pfin_stl_amt3": "회계연도-2",
+"pfin_stl_amt4": "회계연도-1",
+"pfin_stl_amt5": "회계연도",
+"rate": "최근 3년간 평균 증가율",
+"lup_ord": "정렬순서"
+}
+},
+{
+"id": "UCMZQA",
+"name": "지방보조금(2021년 이후)",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "지방보조금(2021년 이후) 지방보조금 편성현황",
+"tags": "예산규모, 재정운용계획, 지방보조금, 보조사업",
+"from": "2021",
+"to": "2026",
+"page": "PSEWAY5Y7YYYIGWGW8UZ1614127",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "총액한도(A)",
+"smy_cntt_amt2": "예산편성액",
+"smy_cntt_amt3": "한도 내(B)",
+"smy_cntt_amt4": "한도 외",
+"smy_cntt_amt_rt": "총액한도 대비 편성액 비율(B/A)*100"
+}
+},
+{
+"id": "WCEGCF",
+"name": "계약현황",
+"category": "집행",
+"desc": "계약현황 지방자치단체 계약현황(수의, 하도급, 대금지급 포함)",
+"tags": "일일공개,계약현황,수의하도급대금지급",
+"from": "2016",
+"to": "2026",
+"page": "WC98EG72CF8NOXFB93K01589646",
+"args": [
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+},
+{
+"name": "ctrt_mth_nm",
+"type": "STRING",
+"required": false,
+"label": "계약방법"
+},
+{
+"name": "ctrt_knd_nm",
+"type": "STRING",
+"required": false,
+"label": "계약종류"
+},
+{
+"name": "ctrt_trgt_nm",
+"type": "STRING",
+"required": false,
+"label": "계약명"
+},
+{
+"name": "smz_ctrt_ymd",
+"type": "STRING",
+"required": true,
+"label": "계약일자"
+},
+{
+"name": "clt_nm",
+"type": "STRING",
+"required": false,
+"label": "업체명"
+}
+],
+"columns": {
+"laf_cd": "자치단체코드",
+"ctrt_ldgr_mng_no": "계약대장관리번호",
+"data_crt_ymd": "자료생성일자",
+"laf_hg_nm": "자치단체명",
+"wa_laf_hg_nm": "시도명",
+"ctrt_mth_nm": "계약방법",
+"ctrt_knd_nm": "계약종류",
+"ctrt_trgt_nm": "계약명",
+"smz_ctrt_ymd": "계약일자",
+"ctrt_tot_tott_amt": "계약집계금액",
+"clt_nm": "업체명",
+"sbc_yn": "하도급유무"
+}
+},
+{
+"id": "VZATVL",
+"name": "청사면적",
+"category": "결산>청사면적",
+"desc": "청사면적 지방자치단체의 청사, 집무실 면적 현황",
+"tags": "결산, 청사면적",
+"from": "2019",
+"to": "2025",
+"page": "VZATVLUGQFG8XCTWNTWK1576989",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"mnof_gbd_crtr_area": "기준면적(본청청사)(㎡)",
+"mnof_gbd_poss_area": "보유면적(본청청사)(㎡)",
+"mnof_gbd_ovr_area": "초과면적(본청청사)(㎡)",
+"asmb_gbd_crtr_area": "기준면적(의회청사)(㎡)",
+"asmb_gbd_poss_area": "보유면적(의회청사)(㎡)",
+"asmb_gbd_ovr_area": "초과면적(의회청사)(㎡)",
+"hdlg_ofic_crtr_area": "기준면적(단체장집무실)(㎡)",
+"hdlg_ofic_poss_area": "보유면적(단체장집무실)(㎡)",
+"hdlg_ofic_ovr_area": "초과면적(단체장집무실)(㎡)",
+"lup_ord": "정렬순서"
+}
+},
+{
+"id": "DIZFMP",
+"name": "성인지결산현황",
+"category": "지방재정 통합공시>항목별현황>결산기준>재정성과/평가",
+"desc": "성인지결산현황 지방자치단체의 성인지결산현황",
+"tags": "통합공시,재정성과/평가,성인지결산현황,결산기준",
+"from": "2017",
+"to": "2025",
+"page": "47DIZ8FMPXTIJCW2HHKF1568052",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfin_stl_amt1": "예산현액",
+"pfin_stl_amt2": "집행액",
+"rate": "집행률"
+}
+},
+{
+"id": "JKAXRZ",
+"name": "지방의회 국외여비 비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>주요예산집행결과",
+"desc": "지방의회 국외여비 비율 지방자치단체의 지방의회 국외여비 비율",
+"tags": "통합공시,주요예산집행결과,지방의회 국외여비 비율,지방의회",
+"from": "2017",
+"to": "2025",
+"page": "JKAXR49Z8CSMJ5N321NS1552176",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_hg_nm": "자치단체명",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"pfin_stl_amt1": "지방의회 국외여비(A)",
+"pfin_stl_amt2": "세출결산액(B)",
+"rate": "지방의회 국외여비 비율 (A/B)*100"
+}
+},
+{
+"id": "ELIHNG",
+"name": "공무원 일숙직비(2020년 이후)",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "공무원 일숙직비(2020년 이후) 공무원 일직·숙직 경비 1인당 편성현황",
+"tags": "예산규모, 재정운용계획, 숙직비, 일숙직비",
+"from": "2020",
+"to": "2026",
+"page": "ELIHNGBAQC3LC697O8361545728",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"smy_cntt_amt2": "총 예산편성액(B)",
+"smy_cntt_amt_rt": "1인당 편성액(B/A)",
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "대상인원(A)"
+}
+},
+{
+"id": "QCRCX",
+"name": "맞춤형복지제도시행경비(2020년이후)",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "맞춤형복지제도시행경비(2020년이후) 공무원 맞춤형복지제도 시행 경비 1인당 편성현황",
+"tags": "예산규모, 재정운용계획, 활동비, 활동보상금",
+"from": "2020",
+"to": "2026",
+"page": "QCRC7XTA50PLME82ML7Y1524819",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "대상인원(A)",
+"smy_cntt_amt2": "총 예산편성액(B)",
+"smy_cntt_amt_rt": "1인당 편성액(B/A)"
+}
+},
+{
+"id": "XTKTDC",
+"name": "통장이장반장 활동보상금(2020년 이후)",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "통장이장반장 활동보상금(2020년 이후) 통장·이장· 반장 활동에 대한 보상금 예산편성 현황",
+"tags": "예산규모, 재정운용계획, 맞춤형복지",
+"from": "2020",
+"to": "2026",
+"page": "9XTK6T1D7CRUI07LJWR81538681",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "대상인원(A)",
+"smy_cntt_amt2": "총 예산편성액(B)",
+"smy_cntt_amt_rt": "1인당 편성액(B/A)"
+}
+},
+{
+"id": "DFPEEL",
+"name": "지방보조금(2020)",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "지방보조금(2020) 지방보조금 편성현황",
+"tags": "예산규모, 재정운용계획, 지방보조금, 보조사업",
+"from": "2020",
+"to": "2020",
+"page": "D14FPEEL2HMKMD1DQERH1519220",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "총액한도(A)",
+"smy_cntt_amt2": "예산편성액(B)",
+"smy_cntt_amt_rt": "총액한도 대비 편성액 비율(B/A)*100"
+}
+},
+{
+"id": "SXIFNQ",
+"name": "지방의회 관련경비(2020년 이후)",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "지방의회 관련경비(2020년 이후) 지방의회 운영에 필요한 경비 편성현황",
+"tags": "예산규모, 재정운용계획, 지방의회, 지방의회경비",
+"from": "2020",
+"to": "2026",
+"page": "SX88IF1N6Q4GFIMC34WM1505557",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "총액한도(A)",
+"smy_cntt_amt2": "합계(B=C+D+E+F)",
+"smy_cntt_amt3": "의정운영 공통경비(C)",
+"smy_cntt_amt4": "의회운영 업무추진비(D)",
+"smy_cntt_amt5": "의원국외여비(E)",
+"smy_cntt_amt6": "의원역량개발비(민간위탁)(F)",
+"smy_cntt_amt_rt": "총액한도 대비 편성액 비율(B/A)*100"
+}
+},
+{
+"id": "YQMZYF",
+"name": "시책추진 업무추진비(2020년 이후)",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "시책추진 업무추진비(2020년 이후) 정책추진에 필요한 업무추진비 편성현황",
+"tags": "예산규모, 재정운용계획, 업무추진비, 시책추진업무추진비",
+"from": "2020",
+"to": "2026",
+"page": "Y0Q9M38Z79Y0FE98RONI1495583",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "시책업무추진비 기준액(A)",
+"smy_cntt_amt2": "시책업무추진비 예산편성액(B)",
+"smy_cntt_amt_rt": "기준액 대비 편성액 비율(B/A)*100"
+}
+},
+{
+"id": "NBRILV",
+"name": "기관운영업무추진비(2020년 이후)",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "기관운영업무추진비(2020년 이후) 기관운영에 필요한 업무추진비 편성현황, 2021년부터 실국장 및 읍면동장 등 기타 항목 추가",
+"tags": "예산규모, 재정운용계획, 업무추진비, 기관운영업무추진비",
+"from": "2020",
+"to": "2026",
+"page": "0NBRILVNY8XNMW3IU42B1481891",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "편성액(B=C+D+E)",
+"smy_cntt_amt2": "단체장 예산편성액(C)",
+"smy_cntt_amt3": "부단체장 예산편성액(D)",
+"smy_cntt_amt4": "총액한도(A)",
+"smy_cntt_amt_rt": "총액한도 대비 편성액 비율(B/A)*100",
+"lup_ord": "정렬순서",
+"smy_cntt_amt5": "실국장 및 읍면동장 등 기타(E)",
+"fyr": "회계연도"
+}
+},
+{
+"id": "BZKKC",
+"name": "맞춤형복지비 시행경비",
+"category": "지방재정 통합공시>항목별현황>결산기준>주요예산집행결과",
+"desc": "맞춤형복지비 시행경비 지방자치단체의 세출결산액중 맞춤형 복지비가 차지하는 시행경비",
+"tags": "통합공시,행정운영경비,맞춤형복지비 시행경비",
+"from": "2014",
+"to": "2025",
+"page": "BZK1K05CZS8PVJV0AH6D1477828",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "대상인원(A)",
+"pfa_amt2": "지급총액(B)",
+"pfa_amt3": "1인당맞춤형복지제도시행경비(C=B/A)",
+"pfa_amt4": "1인당맞춤형복지제도 시행경비 기준액(D)",
+"rate": "1인당 기준액 대비 시행경비 비율(C/D)(%)",
+"lup_ord": "정렬순서"
+}
+},
+{
+"id": "YCEHF",
+"name": "행사·축제경비편성내역",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "행사·축제경비편성내역 자치단체 주관 행사·축제 경비 편성현황",
+"tags": "예산규모, 재정운용계획, 행사, 축제, 행사축제경비",
+"from": "2015",
+"to": "2026",
+"page": "4GXFFPAQJNAF11K7QDHN1451581",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "세출예산액(A)",
+"smy_cntt_amt2": "행사･축제경비(B)",
+"smy_cntt_amt_rt": "비율(B/A)"
+}
+},
+{
+"id": "XFHHZC",
+"name": "국외여비 편성현황",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "국외여비 편성현황 공무원 국외출장 여비 편성현황",
+"tags": "예산규모, 재정운용계획, 국외여비, 국외출장",
+"from": "2015",
+"to": "2026",
+"page": "9FRIFKUOSMWO3AKEV2OZ1443539",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "세출예산 총계(A)",
+"smy_cntt_amt2": "국외여비 총액 (B=C+D)",
+"smy_cntt_amt3": "국외업무여비 (C)",
+"smy_cntt_amt4": "국제화여비 (D)",
+"smy_cntt_amt_rt": "비율 (B/A)"
+}
+},
+{
+"id": "NQGSSTZ",
+"name": "공무원 일·숙직비",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "공무원 일·숙직비 공무원 일직·숙직 경비 편성현황",
+"tags": "예산규모, 재정운용계획, 숙직비, 일숙직비",
+"from": "2016",
+"to": "2019",
+"page": "EP6MUB3RQ6QGCHIFYDWS1438094",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "세출 총액(A)",
+"smy_cntt_amt2": "편성액 (B)",
+"smy_cntt_amt_rt": "공무원 일·숙직비 비율 (B/A)*100"
+}
+},
+{
+"id": "VNBLIT",
+"name": "맞춤형복지제도시행경비",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "맞춤형복지제도시행경비 공무원 맞춤형복지제도 시행 경비 편성현황",
+"tags": "예산규모, 재정운용계획, 맞춤형복지",
+"from": "2016",
+"to": "2019",
+"page": "8P1QSPR1CVJ5GNV0RSCL1427170",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "세출 총액(A)",
+"smy_cntt_amt2": "편성액 (B)",
+"smy_cntt_amt_rt": "맞춤형복지제도 시행경비 비율 (B/A)*100"
+}
+},
+{
+"id": "BSHTZP",
+"name": "통장이장반장 활동보상금",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "통장이장반장 활동보상금 통장·이장· 반장 활동에 대한 보상금 예산편성 현황",
+"tags": "예산규모, 재정운용계획, 활동비, 활동보상금",
+"from": "2015",
+"to": "2019",
+"page": "NOJKM0KVIWBL6JOVEF5W1415909",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "세출 총액(A)",
+"smy_cntt_amt2": "편성액 (B)",
+"smy_cntt_amt_rt": "통장이장반장 활동보상금 비율 (B/A) * 100"
+}
+},
+{
+"id": "UCMZQK",
+"name": "지방보조금",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "지방보조금 지방보조금 편성현황",
+"tags": "예산규모, 재정운용계획, 지방보조금, 보조사업",
+"from": "2016",
+"to": "2019",
+"page": "54FF1GQZB0K7PXEQ7HVG1404764",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "세출 총액(A)",
+"smy_cntt_amt2": "편성액 (B)",
+"smy_cntt_amt_rt": "지방보조금 비율 (B/A) * 100"
+}
+},
+{
+"id": "NTUVK",
+"name": "지방의회 관련경비",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "지방의회 관련경비 지방의회 운영에 필요한 경비 편성현황",
+"tags": "예산규모, 재정운용계획, 지방의회, 지방의회경비",
+"from": "2016",
+"to": "2019",
+"page": "FG14N70ORL7USW9NSFVS1398137",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"smy_cntt_amt2": "의정운영 공통경비(A)",
+"smy_cntt_amt3": "의회운영 업무추진비(B)",
+"smy_cntt_amt4": "의원국외여비(C)",
+"smy_cntt_amt5": "의원역량개발비(민간위탁)(D)",
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "합계(=A+B+C+D)"
+}
+},
+{
+"id": "AOPUYF",
+"name": "시책추진 업무추진비",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "시책추진 업무추진비 정책추진에 필요한 업무추진비 편성현황",
+"tags": "예산규모, 재정운용계획, 업무추진비, 시책추진업무추진비",
+"from": "2016",
+"to": "2019",
+"page": "UD17M5D97T5K50LJ8B9J1386059",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "기준액 (A)",
+"smy_cntt_amt2": "편성액 (B)",
+"smy_cntt_amt_rt": "시책추진 업무추진비 비율 (B/A) * 100"
+}
+},
+{
+"id": "UCHGA",
+"name": "기관운영 업무추진비",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "기관운영 업무추진비 기관운영에 필요한 업무추진비 편성현황",
+"tags": "예산규모, 재정운용계획, 업무추진비, 기관운영업무추진비",
+"from": "2016",
+"to": "2019",
+"page": "J4S9NAR9L9B4RWSGEDTX1378638",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "합계(=A+B)",
+"smy_cntt_amt2": "단체장 예산편성액(A)",
+"smy_cntt_amt3": "부단체장 예산편성액(B)"
+}
+},
+{
+"id": "MLNXOJ",
+"name": "재정운용상황 개요",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "재정운용상황 개요 재정운용의 주요지표를 한 눈에 나타낸 자료",
+"tags": "예산규모, 재정운용계획, 재정운용상황, 재정자립도, 재정자주도",
+"from": "2016",
+"to": "2026",
+"page": "FOJQAX4RM1R0GYR1AS0O1368451",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt_rt": "재정자립도",
+"smy_cntt_amt_rt2": "재정자주도",
+"smy_cntt_amt_rt3": "사회복지분야 예산비율",
+"smy_cntt_amt_rt4": "자체사업 비율",
+"smy_cntt_amt_rt5": "보조사업 비율",
+"smy_cntt_amt_rt6": "지방세와 세외수입의 총액 중 인건비 비율"
+}
+},
+{
+"id": "BQBRB",
+"name": "성인지예산 비율",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "성인지예산 비율 자치단체 성인지예산 편성현황",
+"tags": "예산규모, 예산비율, 재정운용계획, 성인지",
+"from": "2015",
+"to": "2026",
+"page": "Y0G6Y3OBIFLNGWDD6NOD1359243",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "성인지 예산액 (A)",
+"smy_cntt_amt2": "세입예산액 (B)",
+"smy_cntt_amt_rt": "성인지예산 비율(A/B)*100"
+}
+},
+{
+"id": "KAABBD",
+"name": "지역통합재정통계",
+"category": "지방재정 통합공시>항목별현황>예산기준>예산규모",
+"desc": "지역통합재정통계 자치단체, 교육청, 지방공기업 및 지방출자·출연기관 통합재정통계",
+"tags": "예산규모, 통합재정, 지역통합재정통계",
+"from": "2016",
+"to": "2026",
+"page": "9PSBSHJO33M0RAX1O3NN1345489",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"smy_cntt_amt": "합계 (A=a+b+c+d)",
+"smy_cntt_amt2": "자치단체 (a)",
+"smy_cntt_amt3": "지방교육청 (b)",
+"smy_cntt_amt4": "공사·공단 (c)",
+"smy_cntt_amt5": "출자·출연기관 (d)"
+}
+},
+{
+"id": "KBAAE",
+"name": "재난관리기금전출금확보",
+"category": "성과/평가>재정분석결과",
+"desc": "재난관리기금전출금확보 법정 재난관리기금 전출금의 확보 여부 확인 자료",
+"tags": "성과,평가,재정분석결과,재난관리기금전출금확보",
+"from": "2015",
+"to": "2018",
+"page": "MI7OM1UHGLOAF15VZH2H1331417",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "시도코드",
+"wa_laf_hg_nm": "시도명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"rate": "지표값 (A/B)*100",
+"dmf_amt1": "회계연도 적립재난관리기금 전출액 A",
+"dmf_amt2": "보통세 수입결산액 평균연액 소계 B=(a+b+c)/3",
+"dmf_amt3": "(회계연도-2) 보통세 (a)",
+"dmf_amt4": "(회계연도-3) 보통세 (b)",
+"dmf_amt5": "(회계연도-4) 보통세 (c)"
+}
+},
+{
+"id": "KBAAD",
+"name": "행사축제경비 비율(증감률)",
+"category": "성과/평가>재정분석결과",
+"desc": "행사축제경비 비율(증감률) 행사·축제를 위해 지출한 경비의 절감수준을 측정한 자료",
+"tags": "성과,평가,재정분석결과,행사축제경비비율,증감률",
+"from": "2015",
+"to": "2022",
+"page": "0YQYALPGONE74KUJWLA31321336",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "시도코드",
+"wa_laf_hg_nm": "시도명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"rate2": "전년도 행사축제경비증감률 {(A-B)/B}x100",
+"rate1": "행사축제경비비율 A={(a-b)÷c}×100",
+"event_fstv_amt5": "행사축제경비 소계 a=(1)+(2)+(3)+(4)",
+"event_fstv_amt1": "행사운영비(1)",
+"event_fstv_amt2": "행사실비보상금(2)",
+"event_fstv_amt3": "민간행사사업보조(3)",
+"event_fstv_amt4": "행사관련시설비(4)",
+"event_fstv_amt10": "제외대상행사축제경비 소계 소계 b=⑸+⑹+⑺+⑻",
+"event_fstv_amt6": "기재부 인정(5)",
+"event_fstv_amt7": "문광부 인정(6)",
+"event_fstv_amt8": "전국체전/소년체전/장애인체전(7)",
+"event_fstv_amt9": "행자부인정(8)",
+"event_fstv_amt11": "세출결산액 (c)"
+}
+},
+{
+"id": "KBAAC",
+"name": "업무추진비 절감률",
+"category": "성과/평가>재정분석결과",
+"desc": "업무추진비 절감률 기관운영이나 시책추진에 필요한 추진비용의 기준금액 대비 절감 정도를 측정한 자료",
+"tags": "성과,평가,재정분석결과,업무추진비,절감률",
+"from": "2015",
+"to": "2022",
+"page": "PQNF58GR2UDN2RVS6SA11311409",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "시도코드",
+"wa_laf_hg_nm": "시도명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"rate": "지표값 (A/B)*100",
+"boe_amt0": "업무추진비결산액 소계 A=(a+b)",
+"boe_amt1": "기관운영 업무추진비(a)",
+"boe_amt2": "시책추진 업무추진비(b)",
+"boe_amt3": "업무추진비기준액 소계 B=(c+d)",
+"boe_amt4": "기관운영 업무추진비(c)",
+"boe_amt5": "시책추진 업무추진비(d)"
+}
+},
+{
+"id": "KBAAB",
+"name": "지방의회경비 절감률",
+"category": "성과/평가>재정분석결과",
+"desc": "지방의회경비 절감률 지방의회를 운영하는데 소요되는 경비의 절감 정도를 측정한 자료",
+"tags": "성과,평가,재정분석결과,지방의회경비절감률",
+"from": "2015",
+"to": "2022",
+"page": "79J1YHKQZKI38DJN4MIV1306097",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "시도코드",
+"wa_laf_hg_nm": "시도명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"rate": "지표값 (A/B)*100",
+"lcl_asmb_exps0": "지방의회경비결산액 소계 A=(a+b+c-d)",
+"lcl_asmb_exps1": "국외여비(a)",
+"lcl_asmb_exps2": "의정운영공통경비(b)",
+"lcl_asmb_exps3": "의원운영업무추진비(c)",
+"lcl_asmb_exps4": "예외사항으로 편성되어 집행된 국외여비 금액(d)",
+"lcl_asmb_exps5": "지방의회경비기준액 소계 B=(e+f+g+h)",
+"lcl_asmb_exps6": "국외여비(e)",
+"lcl_asmb_exps7": "의정운영공통경비(f)",
+"lcl_asmb_exps8": "의원운영업무추진비(g)",
+"lcl_asmb_exps9": "변동분(h)"
+}
+},
+{
+"id": "KBAAA",
+"name": "통합유동부채비율",
+"category": "성과/평가>재정분석결과",
+"desc": "통합유동부채비율 유동자산 대비 유동부채를 측정하여 지자체의 유동성 위험을 검증한 자료",
+"tags": "성과,평가,재정분석결과,통합유동부채비율",
+"from": "2015",
+"to": "2022",
+"page": "M1FF1A9KJDCS5ZM8F8OB1296126",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "시도코드",
+"wa_laf_hg_nm": "시도명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"rate": "지표값 (A/B)*100",
+"flux_amt0": "유동부채 소계 A=(a+b+c)",
+"flux_amt1": "지자체(직영기업포함)(a)",
+"flux_amt2": "지방공사공단(b)",
+"flux_amt3": "출자출연기관(c)",
+"flux_amt4": "유동자산 소계 B=(d+e+f)",
+"flux_amt5": "지자체(직영기업포함)(d)",
+"flux_amt6": "지방공사공단(e)",
+"flux_amt7": "출자출연기관(f)"
+}
+},
+{
+"id": "KAAAH",
+"name": "시도별 징수율",
+"category": "결산>지방세",
+"desc": "시도별 징수율 지방세 시도별 징수현황(부과액,징수액,징수율)",
+"tags": "결산,지방세,시도별 징수율",
+"from": "2010",
+"to": "2025",
+"page": "Y0WDBW7HFVSAI527HP8Q1285468",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "시도코드",
+"wa_laf_hg_nm": "시도명",
+"cltn_dcsn_aggr_amt": "부과액",
+"rcvmt_aggr_amt": "징수액",
+"rate": "징수율"
+}
+},
+{
+"id": "KAAAG",
+"name": "세목별 징수율",
+"category": "결산>지방세",
+"desc": "세목별 징수율 지방세 세금항목별 징수현황(부과액,징수액,징수율)",
+"tags": "결산,지방세,세목별 징수율",
+"from": "2010",
+"to": "2025",
+"page": "ZT0VB1AZXFVO31CILLKL1278110",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"dtmk_cd": "세목코드",
+"dtmk_nm": "세목명",
+"cltn_dcsn_aggr_amt": "부과액",
+"rcvmt_aggr_amt": "징수액",
+"rate": "징수율"
+}
+},
+{
+"id": "KAAAE",
+"name": "도시군세 세목별 비중",
+"category": "결산>지방세",
+"desc": "도시군세 세목별 비중 도시군별 지방세 세금항목별 비중 자료",
+"tags": "결산,지방세,도시군세 세목별 비중",
+"from": "2010",
+"to": "2025",
+"page": "XTU0390NZ35N1Q2FFHX11268496",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"cap_dv_cd": "시도군구분코드",
+"cap_dv_nm": "시도군구분명",
+"dtmk_cd": "세목코드",
+"dtmk_nm": "세목명",
+"wa_laf_cd": "시도코드",
+"wa_laf_hg_nm": "시도명",
+"rcvmt_aggr_amt": "금액",
+"rate": "비중"
+}
+},
+{
+"id": "KAAAD",
+"name": "시도별 지방세 구성비율",
+"category": "결산>지방세",
+"desc": "시도별 지방세 구성비율 시도별 지방세 구성 비율 자료",
+"tags": "결산,지방세,시도별 지방세 구성비율",
+"from": "2010",
+"to": "2025",
+"page": "DEI34YL9DRIMIMS5DKT51259734",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "시도코드",
+"wa_laf_hg_nm": "시도명",
+"rcvmt_aggr_amt": "금액",
+"rate": "비중"
+}
+},
+{
+"id": "KAAAC",
+"name": "시도별 세수신장률",
+"category": "결산>지방세",
+"desc": "시도별 세수신장률 지방세 시도별 세수 신장현황(부과액,징수액,신장률)",
+"tags": "결산,지방세,시도별 세수 신장률",
+"from": "2010",
+"to": "2025",
+"page": "IKAFICQTDGIJ7X2LZ7T91246497",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "시도코드",
+"wa_laf_hg_nm": "시도명",
+"rcvmt_aggr_amt": "금액",
+"rate": "신장율"
+}
+},
+{
+"id": "KAAAB",
+"name": "세목별 세수신장률",
+"category": "결산>지방세",
+"desc": "세목별 세수신장률 지방세 세금항목별 신장현황(부과액,징수액,신장률)",
+"tags": "결산,지방세,세목별 세수 신장률",
+"from": "2010",
+"to": "2025",
+"page": "RLKBY083YDDOQKA62BPT1235168",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"dtmk_cd": "세목코드",
+"dtmk_nm": "세목명",
+"rcvmt_aggr_amt": "금액",
+"rate": "신장률"
+}
+},
+{
+"id": "KAAAA",
+"name": "지방세 신장추세",
+"category": "결산>지방세",
+"desc": "지방세 신장추세 전년 대비 지방세 신장추세 자료",
+"tags": "결산,지방세,지방세 신장추세",
+"from": "2010",
+"to": "2025",
+"page": "DGQPI73RAZC6IHY2J0MU1227587",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": false,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"rcvmt_aggr_amt": "금액",
+"rate1": "전년대비 신장률",
+"rate2": "2010년 대비 신장률"
+}
+},
+{
+"id": "PBOPR",
+"name": "공공시설운영현황(2021년 제외)",
+"category": "결산>공공시설운영현황",
+"desc": "공공시설운영현황(2021년 제외) 지방자치단체가 관리.운영하는 공공시설물의 현황 ※ 공공시설운영현황은 각 자치단체로부터 제공받은 자료입니다. 자료에 대한 문의는 해당 자치단체로 하시기 바랍니다.",
+"tags": "결산, 공공시설운영현황",
+"from": "2016",
+"to": "2022<br>(2021년 제외)</br>",
+"page": "9YJWO8ESQV63PIUNS62Q1211398",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"fcl_ty_nm": "시설유형",
+"fcl_dv_nm": "시설구분",
+"fcl_epl_cn": "시설명",
+"accnut_se_code": "건립일",
+"oper_mth_nm": "운영방식",
+"acht_tott_area": "건물면적",
+"ldar": "토지면적",
+"prod_co": "관리인력",
+"ann_utzt_nop": "연간이용인원",
+"tott_amt": "건립비용",
+"ast_amt": "취득가액",
+"dprc_amt": "감가상각액",
+"dprc_aggr_amt": "감가상각누계액",
+"rccst_amt": "장부가액",
+"svlf": "내용연수",
+"oper_epn_amt": "비용",
+"ern_amt": "수익",
+"thy_nervn_amt": "순수익",
+"pufc_ty_cd": "시설유형코드",
+"pufc_dv_cd": "시설구분코드"
+}
+},
+{
+"id": "UFOPR",
+"name": "통합재정운영표",
+"category": "결산>재무제표",
+"desc": "통합재정운영표 지방자치단체의 회계연도 동안 사업원가와 회수된 원가정보를 포함한 재정운영결과를 보여주는 재무제표",
+"tags": "결산, 재무제표, 통합재정운영표",
+"from": "2015",
+"to": "2025",
+"page": "SM4BJPZH71AZP6MCJ0351207579",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"toa_cd": "원가대상과목코드",
+"toa_no": "항목행번",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"toa_nm": "과목",
+"tpd_amt": "당기",
+"fhy_amt": "전기",
+"ast_rtvr": "증감율",
+"rgstr_dt": "등록일자"
+}
+},
+{
+"id": "NSCNG",
+"name": "순자산변동표",
+"category": "결산>재무제표",
+"desc": "순자산변동표 지방자치단체의 회계연도 동안 순자산의 증가와 감소 내역에 관한 정보를 나타내는 재무제표",
+"tags": "결산, 재무제표, 순자산변동표",
+"from": "2015",
+"to": "2025",
+"page": "5E5AWTBVLN82Z3LR3RU81194765",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"toa_cd": "원가대상과목코드",
+"toa_no": "항목행번",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"toa_nm": "과목",
+"tpd_amt": "당기",
+"fhy_amt": "전기",
+"ast_rtvr": "증감율",
+"rgstr_dt": "등록일자"
+}
+},
+{
+"id": "FNSTT",
+"name": "재정상태표",
+"category": "결산>재무제표",
+"desc": "재정상태표 지방자치단체의 회계연도 말 재정상태(자산, 부채, 순자산)를 나타내는 재무제표",
+"tags": "결산, 재무제표, 재정상태표",
+"from": "2015",
+"to": "2025",
+"page": "OGYP9I5W2PLCOIGJ6WBB1187725",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"laf_cd": "자치단체코드",
+"toa_cd": "원가대상과목코드",
+"toa_no": "항목행번",
+"wa_laf_hg_nm": "지역명",
+"laf_hg_nm": "자치단체명",
+"toa_nm": "항목명",
+"tpd_amt": "당기",
+"fhy_amt": "전기",
+"ast_rtvr": "증감율",
+"rgstr_dt": "등록일자"
+}
+},
+{
+"id": "UNIST",
+"name": "통합재정수지비율[결산]",
+"category": "지방재정 통합공시>항목별현황>결산기준>재정여건",
+"desc": "통합재정수지비율[결산] 지방자치단체의 순수한 수입과 지출의 차이를 나타낸 수치(결산 기준)",
+"tags": "통합공시, 재정여건, 통합재정수지비율",
+"from": "2016",
+"to": "2025",
+"page": "BDEMUEKUWE9JQ3S1Z6311177683",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "세입",
+"pfa_amt2": "지출",
+"pfa_amt3": "순융자",
+"pfa_amt4": "통합재정규모",
+"rate": "통합재정수지비율[결산]"
+}
+},
+{
+"id": "FDOST",
+"name": "재정자주도[결산]",
+"category": "지방재정 통합공시>항목별현황>결산기준>재정여건",
+"desc": "재정자주도[결산] 지방자치단체의 세입예산액중 자체재원과 자주재원이 차지하는 비율(결산 기준)",
+"tags": "통합공시, 재정여건, 재정자주도",
+"from": "2016",
+"to": "2025",
+"page": "AS69NZGKR2Z865DCAO1Q1161886",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "자체수입(개편전)",
+"pfa_amt2": "자주재원",
+"pfa_amt3": "자치단체세입결산규모",
+"rate1": "재정자주도[결산](개편전)",
+"pfa_amt4": "자체수입(개편후)",
+"rate2": "재정자주도[결산](개편후)"
+}
+},
+{
+"id": "FNCST",
+"name": "재정자립도[결산]",
+"category": "지방재정 통합공시>항목별현황>결산기준>재정여건",
+"desc": "재정자립도[결산] 지방자치단체의 세입예산액중 자체재원이 차지하는 비율(결산 기준)",
+"tags": "통합공시, 재정여건, 재정자립도",
+"from": "2016",
+"to": "2025",
+"page": "L2H1PNRSDDLCJWU9E31H1155340",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "자체수입(개편전)",
+"pfa_amt2": "자치단체세입결산규모",
+"rate1": "재정자립도[결산](개편전)",
+"pfa_amt3": "자체수입(개편후)",
+"rate2": "재정자립도[결산](개편후)"
+}
+},
+{
+"id": "ELYET",
+"name": "신속(조기)집행실적",
+"category": "지방재정 통합공시>항목별현황>결산기준>재정성과/평가",
+"desc": "신속(조기)집행실적 지방자치단체의 대상액 및 목표액 대비 상반기 예산 집행률",
+"tags": "통합공시,재정성과/평가,조기집행실적,신속집행실적",
+"from": "2015",
+"to": "2025",
+"page": "R58RNB0KCM11J6ACIN3W1145855",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"exe_amt": "집행액",
+"rate1": "대상액대비집행률",
+"rate2": "목표액대비집행률",
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"erex_trgt_amt": "신속(조기)집행대상액",
+"erex_gls_amt": "신속(조기)집행목표액"
+}
+},
+{
+"id": "LLBSI",
+"name": "지방교부세 인센티브현황",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용성과",
+"desc": "지방교부세 인센티브현황 재정분야 평가에서 우수한 성적을 거두어 인센티브를 받은 금액",
+"tags": "통합공시,재정운용계획,지방교부세 인센티브현황",
+"from": "2012",
+"to": "2026",
+"page": "E3QHBS1GCV9YOWLP5G3H1131704",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "인센티브계",
+"pfa_amt2": "지방재정혁신",
+"pfa_amt3": "공기업혁신",
+"pfa_amt4": "재정분석",
+"pfa_amt5": "지방세체납액축소",
+"pfa_amt6": "신속집행이자보전",
+"pfa_amt7": "재정공시",
+"pfa_amt8": "지방재정대상",
+"pfa_amt9": "지방상하수도",
+"pfa_amt10": "지방세외수입"
+}
+},
+{
+"id": "LLBSR",
+"name": "지방교부세감액현황",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용성과",
+"desc": "지방교부세감액현황 법령위반 지출 등으로 감사에 적발되어 당해연도 지방교부세 배정에서 감액된 금액",
+"tags": "통합공시,재정운용계획,지방교부세 감액현황",
+"from": "2012",
+"to": "2026",
+"page": "K2OGI461OM2B4GOUGRNA1127555",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"mamt_amt1": "감액총금액",
+"mamt_amt2": "감액금액",
+"mamt_rson_cn": "감액사유",
+"viol_ep_cn": "위반지출내역"
+}
+},
+{
+"id": "GNLAR",
+"name": "보통교부세자체노력반영현황(세입확충)",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용성과",
+"desc": "보통교부세자체노력반영현황(세입확충) 지방자치단체의 건전재정운영을 위한 징수율 향상 등 세입 확충 자체노력",
+"tags": "통합공시,재정운용계획,보통교부세 자체노력 반영현황(세입확충)",
+"from": "2015",
+"to": "2026",
+"page": "TN7N7CM4YJPJSVY9F0H71118966",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"txrv_rflt_stl_amt": "세입결산액",
+"txrv_rflt_amt": "반영액",
+"txrv_rflt_rt": "비율"
+}
+},
+{
+"id": "GNLAE",
+"name": "보통교부세자체노력반영현황(세출효율화)",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용성과",
+"desc": "보통교부세자체노력반영현황(세출효율화) 지방자치단체의 건전재정운영을 위한 세출 절감 등 세출 효율화 자체노력",
+"tags": "통합공시,재정운용계획,보통교부세 자체노력 반영현황(세출효율화)",
+"from": "2015",
+"to": "2026",
+"page": "ARPPEZVDNFCM67FKQEXD1109321",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"ane_rflt_stl_amt": "세출결산액",
+"ane_rflt_amt": "반영액",
+"ane_rflt_rt": "비율"
+}
+},
+{
+"id": "ARBGT",
+"name": "세입예산",
+"category": "지방재정 통합공시>항목별현황>예산기준>예산규모",
+"desc": "세입예산 지방자치단체의 연간 세입예산 규모",
+"tags": "통합공시,예산규모,세입예산",
+"from": "2012",
+"to": "2026",
+"page": "QS3YB6Z5PPOMXD7F4H681099215",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "세입총계",
+"pfa_amt2": "일반회계",
+"pfa_amt3": "공기업특별회계",
+"pfa_amt4": "기타특별회계",
+"pfa_amt5": "기금"
+}
+},
+{
+"id": "AUYDR",
+"name": "지역통합재정상태(자산대비부채비율)",
+"category": "지방재정 통합공시>항목별현황>결산기준>지역통합재정통계",
+"desc": "지역통합재정상태(자산대비부채비율) 지방자치단체(지방공공기관, 교육재정 포함)의 자산 대비 부채가 차지하는 비율",
+"tags": "통합공시,지역통합재정통계, 지역통합재정상태(자산대비부채비율)",
+"from": "2015",
+"to": "2025",
+"page": "QKPXO5NEIUVSD9UGOO4U1083795",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"stl_amt1": "자산",
+"stl_amt2": "부채",
+"rate": "비율"
+}
+},
+{
+"id": "AUYPL",
+"name": "지역통합재정규모(결산상잉여금)",
+"category": "지방재정 통합공시>항목별현황>결산기준>지역통합재정통계",
+"desc": "지역통합재정규모(결산상잉여금) 지방자치단체(지방공공기관, 교육재정 포함)의 세입에서 세출을 차감한 수치",
+"tags": "통합공시,지역통합재정통계, 지역통합재정규모(결산상잉여금)",
+"from": "2015",
+"to": "2025",
+"page": "2CNJ4XNE5AVHEZQLLDE01071911",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"stl_amt1": "세입",
+"stl_amt2": "세출",
+"stl_amt3": "결산상잉여금"
+}
+},
+{
+"id": "AUEVR",
+"name": "지역통합행사관련경비비율",
+"category": "결산>지역통합재정통계",
+"desc": "지역통합행사관련경비비율 지역통합재정(지방자치단체, 공사공단, 출자·출연기관, 교육청의 재정상황)의 세출결산액 중 행사 관련 경비가 차지하는 비율",
+"tags": "지역통합재정통계,운영경비,행사관련경비비율",
+"from": "2015",
+"to": "2025",
+"page": "LU7U7BKR64DIC04910KJ1067783",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"stl_amt1": "세출결산액",
+"stl_amt2": "행사관련경비지출액",
+"rate": "비율"
+}
+},
+{
+"id": "AULER",
+"name": "지역통합인건비지출비율",
+"category": "결산>지역통합재정통계",
+"desc": "지역통합인건비지출비율 지역통합재정(지방자치단체, 공사공단, 출자·출연기관, 교육청의 재정상황)의 세입결산액 중 인건비가 차지하는 비율",
+"tags": "지역통합재정통계,운영경비,인건비지출비율",
+"from": "2015",
+"to": "2025",
+"page": "PVRN68M0LZ9BVUE5ET2M1054999",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"stl_amt1": "세입결산액",
+"amt2": "인건비지출액",
+"rate1": "비율"
+}
+},
+{
+"id": "AUAES",
+"name": "지역통합세출결산",
+"category": "결산>지역통합재정통계",
+"desc": "지역통합세출결산 지역통합재정(지방자치단체, 공사공단, 출자·출연기관, 교육청의 재정상황)의 세출결산 규모",
+"tags": "지역통합재정통계,결산규모,세출결산",
+"from": "2015",
+"to": "2025",
+"page": "O9HJDDSZJJ7JO0TL3GIA1042556",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"stl_amt0": "계",
+"stl_amt1": "자치단체",
+"stl_amt2": "지방공공기관",
+"stl_amt3": "교육재정",
+"stl_amt4": "내(외)부거래"
+}
+},
+{
+"id": "AUARS",
+"name": "지역통합세입결산",
+"category": "결산>지역통합재정통계",
+"desc": "지역통합세입결산 지역통합재정(지방자치단체, 공사공단, 출자·출연기관, 교육청의 재정상황)의 세입결산 규모",
+"tags": "지역통합재정통계,결산규모,세입결산",
+"from": "2015",
+"to": "2025",
+"page": "54VAQVZ9MGK2VNRS4JOV1034211",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"stl_amt0": "계",
+"stl_amt1": "자치단체",
+"stl_amt2": "지방공공기관",
+"stl_amt3": "교육재정",
+"stl_amt4": "내(외)부거래"
+}
+},
+{
+"id": "AUFDR",
+"name": "지역통합재정자금대비차입부채비율",
+"category": "결산>지역통합재정통계",
+"desc": "지역통합재정자금대비차입부채비율 지역통합재정(지방자치단체, 공사공단, 출자·출연기관, 교육청의 재정상황)의 재정자금 대비 차입부채가 차지하는 비율",
+"tags": "지역통합재정통계,재무결산,재정자금대비차입부채비율",
+"from": "2015",
+"to": "2025",
+"page": "AC2ENWVPF31GWL54SSIP1022732",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"showdepth": "showdepth",
+"stl_amt1": "재정자금",
+"stl_amt2": "차입부채",
+"rate1": "비율"
+}
+},
+{
+"id": "AUEAD",
+"name": "지역통합환금자산대비부채비율",
+"category": "결산>지역통합재정통계",
+"desc": "지역통합환금자산대비부채비율 지역통합재정(지방자치단체, 공사공단, 출자·출연기관, 교육청의 재정상황)의 환금자산 대비 부채가 차지하는 비율",
+"tags": "지역통합재정통계,재무결산,환금자산대비부채비율",
+"from": "2015",
+"to": "2025",
+"page": "RVCC6GRNKP3JBLNS3STW1012298",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"stl_amt1": "환금자산",
+"stl_amt2": "부채",
+"rate": "비율"
+}
+},
+{
+"id": "AUEXR",
+"name": "지역통합업무추진비비율",
+"category": "결산>지역통합재정통계",
+"desc": "지역통합업무추진비비율 지역통합재정(지방자치단체, 공사공단, 출자·출연기관, 교육청의 재정상황)의 세출결산액 중 업무추진비가 차지하는 비율",
+"tags": "지역통합재정통계,운영경비,업무추진비비율",
+"from": "2015",
+"to": "2025",
+"page": "0YLRXHE6Y6KU976Q8A301009411",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"stl_amt1": "세출결산액",
+"stl_amt2": "업무추진비지출액",
+"rate": "비율"
+}
+},
+{
+"id": "FIACRV",
+"name": "재원별 회계별 세입결산",
+"category": "결산>결산현황",
+"desc": "재원별 회계별 세입결산 지방자치단체의 재원별 회계별 세입결산 규모(총계, 순계)",
+"tags": "결산개요,세입결산,재원별",
+"from": "2002",
+"to": "2025",
+"page": "15SPGQV69B8KRTNR8YQH997326",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"armk_cd": "세목코드",
+"armk_nm": "세목명",
+"lvl_no": "레벨번호",
+"tott_sum_amt": "총계합계",
+"gen_acnt_tott_amt": "일반회계총계",
+"pbco_spc_acnt_tott_amt": "공기업특별회계총계",
+"etc_spc_acnt_tott_amt": "기타특별회계총계",
+"prsm_amt": "순계합계",
+"gen_acnt_prsm_amt": "일반회계순계",
+"pbco_spc_acnt_prsm_amt": "공기업특별회계순계",
+"etc_spc_acnt_prsm_amt": "기타특별회계순계"
+}
+},
+{
+"id": "FIRVBG",
+"name": "재원별 단체별 세입예산",
+"category": "예산>예산현황",
+"desc": "재원별 단체별 세입예산 지방자치단체의 재원별 단체별 세입예산(총계, 순계)",
+"tags": "통합재정개요,세입예산,재원별",
+"from": "2001",
+"to": "2026",
+"page": "9A1MVRX3D2YAPYTM6KZQ984473",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"armk_cd": "세목코드",
+"armk_nm": "세목명",
+"pryr_last_bdg_prsm_amt": "예산순계",
+"last_bdg_tott_amt": "예산총계"
+}
+},
+{
+"id": "EUSPBG",
+"name": "교육관련지원 예산현황",
+"category": "예산>주요경비 예산편성",
+"desc": "교육관련지원 예산현황 지방자치단체의 교육관련지원 예산편성 현황",
+"tags": "통합재정개요,주요경비,교육관련지원",
+"from": "2011",
+"to": "2026",
+"page": "1IWKDL2UH6U5A4C6C8DI971257",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"ref_mttr_cn": "구분",
+"edu_bdg_dts_cd": "상세코드",
+"edu_bdg_dts_nm": "상세코드명",
+"bdg_amt": "예산액"
+}
+},
+{
+"id": "FUMPEX",
+"name": "상근인력 관련경비",
+"category": "예산>주요경비 예산편성",
+"desc": "상근인력 관련경비 지방자치단체의 상근인력 관련경비 예산편성 현황",
+"tags": "통합재정개요,주요경비,상근인력",
+"from": "2009",
+"to": "2026",
+"page": "1B1R34FLD8XSYJFHAT49964388",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"outl_cls_cd": "분류코드",
+"itg_outl_cls_nm": "분류명",
+"exps_cntt_dts_atc_cd": "세부항목코드",
+"exps_cntt_dts_atc_nm": "세부항목명",
+"sum_nop": "인원합계",
+"gen_acnt_nop": "일반회계인원",
+"etc_spc_acnt_nop": "기타특별회계인원",
+"pbco_spc_acnt_nop": "공기업특별회계인원",
+"bdg_sum_amt": "예산액합계",
+"gen_acnt_bdg_amt": "일반회계예산액",
+"etc_spc_acnt_bdg_amt": "기타특별회계예산액",
+"pbco_spc_acnt_bdg_amt": "공기업특별회계예산액"
+}
+},
+{
+"id": "NTASEX",
+"name": "지방의회 관련경비",
+"category": "예산>주요경비 예산편성",
+"desc": "지방의회 관련경비 지방자치단체의 지방의회 관련경비 예산편성 현황",
+"tags": "통합재정개요,주요경비,지방의회",
+"from": "2009",
+"to": "2026",
+"page": "3BR4BQZMLO9FIO6XD9ZJ953590",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"aemk_grp_cd": "세목코드",
+"aemk_nm": "세목명",
+"atc_val_num": "지방의회인원",
+"bdty_tott_amt": "당해년도예산총계액(천원)",
+"psby_exps": "1인당경비(천원)"
+}
+},
+{
+"id": "GVBDAC",
+"name": "청사신축원가회계정보",
+"category": "지방재정 통합공시>항목별현황>결산기준>재정성과/평가",
+"desc": "청사신축원가회계정보 지방자치단체의 청사신축원가회계정보",
+"tags": "통합공시,청사신축,원가회계",
+"from": "2014",
+"to": "2025",
+"page": "ZGV6VRE219YSMHXV4JQN946250",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"dts_snum": "순번",
+"gbd_nct_biz_nm": "청사신축사업명",
+"gbd_ty_nm": "청사유형명",
+"nct_amt": "신축비용",
+"puar_amt": "면적당비용",
+"rst_psby_amt": "주민1인당비용",
+"goem_psby_amt": "공무원1인당비용"
+}
+},
+{
+"id": "EVFTCT",
+"name": "행사축제원가회계정보",
+"category": "지방재정 통합공시>항목별현황>결산기준>재정성과/평가",
+"desc": "행사축제원가회계정보 지방자치단체의 행사축제원가회계정보(광역단체 5억, 기초단체 3억 이상)",
+"tags": "통합공시,행사축제,원가회계",
+"from": "2012",
+"to": "2025",
+"page": "DY0VO3AMKXCLGZYEM3X9933183",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pdct_acnt_info_cd": "원가회계정보코드",
+"event_fstv_nm": "행사축제명",
+"biz_cn": "사업내용",
+"tott_amt": "총비용",
+"biz_ern_amt": "사업수익",
+"nc_amt": "순원가",
+"hdmt_bgng_ymd": "개최시작일자",
+"hdmt_end_ymd": "개최종료일자"
+}
+},
+{
+"id": "ACEXBG",
+"name": "세출예산",
+"category": "지방재정 통합공시>항목별현황>예산기준>예산규모",
+"desc": "세출예산 지방자치단체의 연간 세출예산 규모(일반회계, 공기업특별회계, 기타특별회계, 기금)",
+"tags": "통합공시,예산규모,세출예산",
+"from": "2012",
+"to": "2026",
+"page": "Q4TLVPMKD4Q8YJMQR0HC923491",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"ane_tott_amt": "세출총계",
+"gen_acnt_amt": "일반회계",
+"pbco_spc_acnt_amt": "공기업특별회계",
+"etc_spc_acnt_amt": "기타특별회계",
+"fnd_amt": "기금"
+}
+},
+{
+"id": "SDSIF",
+"name": "성질별 단체별 세입결산",
+"category": "결산>결산현황",
+"desc": "성질별 단체별 세입결산 지방자치단체의 성질별 단체별 세입결산(순계)",
+"tags": "결산개요,세입결산,성질별",
+"from": "2002",
+"to": "2025",
+"page": "88R4QJFQDPDV7D8X8VAE916854",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"armk_cd": "세목코드",
+"armk_nm": "세목명",
+"txrv_amt": "세입금액"
+}
+},
+{
+"id": "FDHHH",
+"name": "중기지방재정계획",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정운용계획",
+"desc": "중기지방재정계획 지방자치단체별 중기지방재정계획",
+"tags": "중기지방재정계획,중기",
+"from": "2010",
+"to": "2026",
+"page": "5XL88SKGWLEEPT9GHXU8489473",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"lnnc_plan_dts_dv_cd": "세입세출구분코드",
+"lnnc_plan_dts_dv_cd_nm": "세입세출구분",
+"tpd_plan_amt": "1차년도",
+"prm_yr_plan_amt": "2차년도",
+"scnd_yr_plan_amt": "3차년도",
+"trds_yr_plan_amt": "4차년도",
+"ftsq_yr_plan_amt": "5차년도",
+"rate": "연평균증가율(%)"
+}
+},
+{
+"id": "JAIDB",
+"name": "교육비특별회계 세입세출결산",
+"category": "결산>결산현황",
+"desc": "교육비특별회계 세입세출결산 지방자치단체별 교육비특별회계 세입세출결산",
+"tags": "결산개요,교육비특별회계,세입세출",
+"from": "2010",
+"to": "2025",
+"page": "OIWIM054QWLJBV3UFSMD26135",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "지역명"
+},
+{
+"name": "laf_hg_nm",
+"type": "STRING",
+"required": false,
+"label": "자치단체명"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"gbn_cd": "구분코드",
+"gbn_nm": "구분명",
+"armk_cd": "세목코드",
+"armk_nm": "세목명",
+"ep_amt": "금액"
+}
+},
+{
+"id": "GJSCS",
+"name": "기능별 재원별 세출예산",
+"category": "예산>예산현황",
+"desc": "기능별 재원별 세출예산 지방자체단체의 기능별 재원별 세출예산(총계)",
+"tags": "통합재정개요,예산,기능별 재원별",
+"from": "2008",
+"to": "2026",
+"page": "CUSILXHAH9BLDOB909LH904978",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+},
+{
+"name": "fld_cd",
+"type": "STRING",
+"required": false,
+"label": "분야코드"
+}
+],
+"columns": {
+"laf_hg_nm": "자치단체명",
+"fld_cd": "분야코드",
+"fld_nm": "분야명",
+"gsa_amt": "국고보조금",
+"zon_dvlp_spc_acnt_sbat_amt": "지특보조금",
+"fnd_sbat_amt": "기금보조금",
+"spc_grsb_txam_amt": "특별교부세",
+"ftg_safe_grsb_txam_amt": "소방안전교부세",
+"capep": "시도비",
+"spc_grsb_amt": "특별교부금",
+"sggep": "시군구비",
+"lgfd_amt": "지방채",
+"pvcp_amt": "민자",
+"etc_amt": "기타",
+"rgstr_dt": "생성날짜",
+"rgstr_usr_id": "생성아이디",
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"lcl_dspr_cntrm_fnd_amt": "지방대응소멸기금"
+}
+},
+{
+"id": "GMWKB",
+"name": "공무원 관련경비",
+"category": "예산>주요경비 예산편성",
+"desc": "공무원 관련경비 지방자체단체의 공무원 관련경비",
+"tags": "통합재정개요,예산,공문원 관련경비",
+"from": "2008",
+"to": "2026",
+"page": "HGQP4EZKRTJ92SJ5MQH1897188",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+},
+{
+"name": "aemk_grp_cd",
+"type": "STRING",
+"required": false,
+"label": "공무원관련경비코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"aemk_grp_cd": "공무원관련경비코드",
+"itst_indc_nm": "공무원관련경비명",
+"gen_acnt_amt": "일반회계(천원)",
+"etc_spc_acnt_amt": "기타특별회계(천원)",
+"pbco_spc_acnt_amt": "공기업특별회계(천원)",
+"rgstr_dt": "생성날짜",
+"rgstr_usr_id": "생성아이디"
+}
+},
+{
+"id": "SIHHC",
+"name": "세입현황",
+"category": "집행",
+"desc": "세입현황 지방자치단체별 일일 세입현황 ※ 세입현황은 각 자치단체 지정금고로부터 제공받은 자료입니다. 자료에 대한 문의는 해당 자치단체로 하시기 바랍니다.",
+"tags": "일일공개,세입예산,세입현황",
+"from": "2016",
+"to": "2026",
+"page": "QDCQIGN8HXXMOR9Q2TB6888022",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+},
+{
+"name": "txrv_ymd",
+"type": "STRING",
+"required": true,
+"label": "세입일자"
+}
+],
+"columns": {
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"txrv_com_cls_cd_nm": "회계구분명",
+"txrv_ymd": "세입일자",
+"armk_cd": "세입코드",
+"armk_nm": "세입코드명",
+"ldy_aggr_amt": "전일누계",
+"tsd_rv_amt": "당일수입액",
+"tsd_erpd_gbk_amt": "당일과오납반환액",
+"tsd_sbj_rvsn_amt": "당일과목경정액",
+"data_crt_ymd": "생성날짜",
+"rgstr_usr_id": "생성아이디",
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명"
+}
+},
+{
+"id": "SDSCF",
+"name": "성질별 단체별 세출결산",
+"category": "결산>결산현황",
+"desc": "성질별 단체별 세출결산 지방자치단체의 성질별 단체별 세출결산(순계)",
+"tags": "결산개요,세출결산,성질별 단체별",
+"from": "2002",
+"to": "2025",
+"page": "YE00KZQ2PBX92I41N76Y874451",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"aemk_grp_cd": "세목코드",
+"aemk_nm": "세목명",
+"bdg_prsm_cash_amt": "세출결산액",
+"creat_dt": "생성날짜",
+"crtr_id": "생성아이디"
+}
+},
+{
+"id": "GGNSE",
+"name": "구조별 기능별 세출결산",
+"category": "결산>결산현황",
+"desc": "구조별 기능별 세출결산 지방자치단체의 구조별 기능별 세출결산(총계)",
+"tags": "결산개요,세출결산,구조별 기능별",
+"from": "2010",
+"to": "2025",
+"page": "OJS0J1DFCIUQBQU9RV1O866823",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"fld_cd": "분야코드",
+"fld_nm": "분야명",
+"pol_bizct": "정책사업",
+"fin_acv_amt": "재무활동",
+"padm_oper_exps": "행정운영경비",
+"rgstr_dt": "생성날짜",
+"rgstr_usr_id": "생성아이디"
+}
+},
+{
+"id": "EECCC",
+"name": "투자적경비 순계분석",
+"category": "결산>결산현황",
+"desc": "투자적경비 순계분석 지방자치단체의 투자적경비 순계분석 자료",
+"tags": "결산개요,세출결산,투자적경비 순계분석",
+"from": "2010",
+"to": "2025",
+"page": "N6DMGIU29C0ECOO2ZGVQ859142",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"fld_nm": "분야명",
+"sum_amt": "합계",
+"capt_ep_amt": "자본지출",
+"fl_iv_amt": "융자및출자",
+"byqt_psv_frsc_amt": "보전재원",
+"itrd_amt": "내부거래"
+}
+},
+{
+"id": "CDDFA",
+"name": "회계별 단체별 세출결산",
+"category": "결산>결산현황",
+"desc": "회계별 단체별 세출결산 지방자치단체의 회계별 단체별 세출결산(총계)",
+"tags": "결산개요,세출결산,회계별 단체별",
+"from": "2010",
+"to": "2025",
+"page": "2OWWFCZ8L0358A0LYDYD847736",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"gen_ane_stl_amt": "일반회계",
+"etc_ane_stl_amt": "기타특별회계",
+"pbco_ane_stl_amt": "공기업특별회계"
+}
+},
+{
+"id": "ABIFB",
+"name": "기능별 단체별 세출결산",
+"category": "결산>결산현황",
+"desc": "기능별 단체별 세출결산 지방자치단체의 기능별 단체별 세출결산(순계)",
+"tags": "결산개요,세출결산,기능별 단체별",
+"from": "2010",
+"to": "2025",
+"page": "CKJQQ8RW0FL1E1UJ1IRX839865",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"fld_cd": "분야코드",
+"fld_nm": "분야명",
+"sect_cd": "부문코드",
+"sect_nm": "부문명",
+"ep_amt": "세출결산액",
+"rgstr_dt": "생성일",
+"rgstr_usr_id": "생성아이디"
+}
+},
+{
+"id": "HCFDA",
+"name": "분야별 세출현황",
+"category": "집행",
+"desc": "분야별 세출현황 지방자치단체별 일일 분야별 세출현황",
+"tags": "일일공개,세출예산,분야별 세출현황",
+"from": "2016",
+"to": "2026",
+"page": "TBO7892I7838PVNBQQ65824950",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": true,
+"label": "자치단체코드"
+},
+{
+"name": "exe_ymd",
+"type": "STRING",
+"required": true,
+"label": "집행일자"
+}
+],
+"columns": {
+"bdg_camt_amt": "예산현액",
+"bdg_ntep": "국비",
+"city_amt": "시도비",
+"sggep": "시군구비",
+"ep_amt": "지출액",
+"cpl_amt": "편성액",
+"rgstr_dt": "생성일시",
+"acnt_dv_nm": "회계구분명",
+"fld_cd": "분야코드",
+"fld_nm": "분야명",
+"exe_ymd": "집행일자",
+"fyr": "회계연도",
+"wa_laf_cd": "광역자치단체코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명_한글",
+"acnt_dv_cd": "회계구분코드",
+"rgstr_usr_id": "생성자ID"
+}
+},
+{
+"id": "QWGJK",
+"name": "세부사업별 세출현황",
+"category": "집행",
+"desc": "세부사업별 세출현황 지방자치단체 일일 세부사업별 세출현황 ※ 지출액 및 집행잔액은 조회일 기준이며 출납폐쇄기간 이후 정리자료(1.1~1.20.)은 12.31.에 반영됩니다. ※ 세부사업별 세출현황은 각 자치단체로부터 제공받은 자료입니다. 자료에 대한 문의는 해당 자치단체로 하시기 바랍니다.",
+"tags": "일일공개,세출예산,세부사업별 세출현황",
+"from": "2016",
+"to": "2026",
+"page": "0GAR4HBB8LWEBSL4NIHZ817053",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+},
+{
+"name": "dbiz_nm",
+"type": "STRING",
+"required": false,
+"label": "세부사업명"
+},
+{
+"name": "exe_ymd",
+"type": "STRING",
+"required": true,
+"label": "집행일자"
+}
+],
+"columns": {
+"acnt_dv_nm": "회계구분명",
+"dept_cd": "부서코드",
+"dbiz_cd": "세부사업코드",
+"dbiz_nm": "세부사업명",
+"exe_ymd": "집행일자",
+"bdg_cash_amt": "예산현액",
+"bdg_ntep": "국비",
+"capep": "시도비",
+"sggep": "시군구비",
+"etc_amt": "기타",
+"ep_amt": "지출액",
+"cpl_amt": "편성액",
+"fld_cd": "분야코드",
+"fld_nm": "분야명",
+"ane_part_cd": "부문코드",
+"part_nm": "부문명",
+"acnt_dv_cd": "회계구분코드",
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"padm_laf_cd": "행정자치단체코드",
+"lup_ord": "정렬순서",
+"dept_nm": "부서명",
+"zon_cd": "광역지역코드"
+}
+},
+{
+"id": "ACCAM",
+"name": "회계별 지방채 잔액",
+"category": "결산>채무현황",
+"desc": "회계별 지방채 잔액 지방자치단체의 회계별 지방채 잔액입니다.",
+"tags": "회계별 지방채 잔액",
+"from": "2000",
+"to": "2025",
+"page": "HU7MEC2KM2D70ISJLV5T785073",
+"args": [
+{
+"name": "fyr",
+"type": "INTEGER",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "laf_cd",
+"type": "INTEGER",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"lgfd_ramt_amt1": "일반회계",
+"lgfd_ramt_amt2": "기타특별회계",
+"lgfd_ramt_amt3": "공기업특별회계",
+"lgfd_ramt_amt4": "기금회계"
+}
+},
+{
+"id": "CONLK",
+"name": "우리 지자체 계약현황",
+"category": "집행",
+"desc": "우리 지자체 계약현황 지방자치단체별 계약현황 링크",
+"tags": "계약현황 링크정보",
+"from": "2016",
+"to": "2025",
+"page": "H6G5CY76R1VMDPW8580T772470",
+"args": [
+{
+"name": "fyr",
+"type": "INTEGER",
+"required": true,
+"label": "기준년도"
+},
+{
+"name": "laf_cd",
+"type": "INTEGER",
+"required": true,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "기준년도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"lnk_nm": "링크명",
+"lnk_url_nm": "URL"
+}
+},
+{
+"id": "REVLK",
+"name": "우리 지자체 세입세출현황",
+"category": "집행",
+"desc": "우리 지자체 세입세출현황 지방자치단체별 세입세출현황 링크",
+"tags": "세입현황 링크정보",
+"from": "2016",
+"to": "2025",
+"page": "0VL829Q8THX7CMZ02CX2767211",
+"args": [
+{
+"name": "fyr",
+"type": "INTEGER",
+"required": true,
+"label": "기준년도"
+},
+{
+"name": "laf_cd",
+"type": "INTEGER",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "기준년도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"lnk_nm": "링크명",
+"lnk_url_nm": "URL"
+}
+},
+{
+"id": "SETLK",
+"name": "우리 지자체 결산서",
+"category": "결산",
+"desc": "우리 지자체 결산서 지방자치단체별 결산서 링크",
+"tags": "결산서 링크정보",
+"from": "2014",
+"to": "2025",
+"page": "C0Z49G941X80SJDV71P3756509",
+"args": [
+{
+"name": "fyr",
+"type": "INTEGER",
+"required": true,
+"label": "기준년도"
+},
+{
+"name": "laf_cd",
+"type": "INTEGER",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "기준년도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"lnk_nm": "링크명",
+"lnk_url_nm": "URL"
+}
+},
+{
+"id": "BUDLK",
+"name": "우리 지자체 예산서",
+"category": "예산",
+"desc": "우리 지자체 예산서 지방자치단체별 예산서 링크",
+"tags": "예산서 링크정보",
+"from": "2016",
+"to": "2025",
+"page": "1XOSAOBZ0PXQLICHDNEJ743790",
+"args": [
+{
+"name": "fyr",
+"type": "INTEGER",
+"required": true,
+"label": "기준년도"
+},
+{
+"name": "laf_cd",
+"type": "INTEGER",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "기준년도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"lnk_nm": "링크명",
+"lnk_url_nm": "URL"
+}
+},
+{
+"id": "FINLK",
+"name": "우리 지자체 재정공시",
+"category": "지방재정 통합공시",
+"desc": "우리 지자체 재정공시 지방자치단체별 재정공시 링크",
+"tags": "재정공시 링크정보",
+"from": "2013",
+"to": "2025",
+"page": "CM96IG7BN344ZRNRYS08737702",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "기준년도"
+},
+{
+"name": "laf_cd",
+"type": "INTEGER",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "기준년도",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pba_dv_nm": "구분",
+"lnk_nm": "링크명",
+"lnk_url_nm": "URL"
+}
+},
+{
+"id": "FIPROF",
+"name": "복식부기재무현황(수익)",
+"category": "지방재정 통합공시>항목별현황>결산기준>재정성과/평가",
+"desc": "복식부기재무현황(수익) 지방자치단체의 복식부기 재무제표(수익)의 요약정보",
+"tags": "통합공시,결산규모,복식부기재무현황(수익)",
+"from": "2010",
+"to": "2025",
+"page": "46U2YYBERTXO9KQ4BF6Q724716",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "수익총계"
+}
+},
+{
+"id": "PRCOS",
+"name": "복식부기재무현황(비용)",
+"category": "지방재정 통합공시>항목별현황>결산기준>재정성과/평가",
+"desc": "복식부기재무현황(비용) 지방자치단체의 복식부기 재무제표(비용)의 요약정보",
+"tags": "통합공시,결산규모,복식부기재무현황(비용)",
+"from": "2010",
+"to": "2025",
+"page": "GHYJ4MWFO979CGEXVCAV718515",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "비용총계"
+}
+},
+{
+"id": "PRDET",
+"name": "복식부기재무현황(부채)",
+"category": "지방재정 통합공시>항목별현황>결산기준>재정성과/평가",
+"desc": "복식부기재무현황(부채) 지방자치단체의 복식부기 재무제표(부채)의 요약정보",
+"tags": "통합공시,결산규모,복식부기재무(부채)현황",
+"from": "2010",
+"to": "2025",
+"page": "MCIHSMW0VULU6BJ304XC709348",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "부채총계"
+}
+},
+{
+"id": "PRPRF",
+"name": "복식부기재무현황(자산)",
+"category": "지방재정 통합공시>항목별현황>결산기준>재정성과/평가",
+"desc": "복식부기재무현황(자산) 지방자치단체의 복식부기 재무제표(자산)의 요약정보",
+"tags": "통합공시,결산규모,복식부기재무현황(자산)",
+"from": "2010",
+"to": "2025",
+"page": "FRJTILZU20SVGENY55X8692610",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "자산총계",
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드"
+}
+},
+{
+"id": "CHABG",
+"name": "지방세 지출현황",
+"category": "지방재정 통합공시>항목별현황>결산기준>지방세/세외수입",
+"desc": "지방세 지출현황 지방자치단체의 지방세 전체 과세액(비과세액 + 감면액 + 지방세 징수액) 중 비과세와 감면액이 차지하는 비율",
+"tags": "통합공시,재정성과평가,지방세 비과세감면율,지방세 지출현황",
+"from": "2012",
+"to": "2025",
+"page": "9HD88V9NCSKL2WA3HE1H522766",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "비과세액",
+"pfa_amt2": "감면액",
+"pfa_amt3": "지방세 징수액",
+"rate": "지방세 비과세 감면율(%)"
+}
+},
+{
+"id": "DIJGH",
+"name": "지방보조금비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>복지/민간지원",
+"desc": "지방보조금비율 지방자치단체의 세출결산액중 지방보조금이 차지하는 비율",
+"tags": "통합공시,민간지원경비,지방보조금비율",
+"from": "2010",
+"to": "2025",
+"page": "VRDPFJCB98889FBJ40K1514859",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"lsa_amt": "교부액",
+"ane_stl_amt": "세출결산액",
+"lsa_rt": "교부액비율(%)"
+}
+},
+{
+"id": "JEDHI",
+"name": "지방공기업부채비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>부채/채무/채권",
+"desc": "지방공기업부채비율 지방공기업의 자본대비 부채가 차지하는 비율",
+"tags": "통합공시,부채채무채권,지방공기업부채비율",
+"from": "2012",
+"to": "2025",
+"page": "MIPPJADI6MAPZ3LEDLO6504049",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "지방공기업 부채",
+"pfa_amt2": "지방공기업 자산",
+"rate": "자본대비 부채비율(%)",
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드"
+}
+},
+{
+"id": "JGFCE",
+"name": "지방공기업별부채비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>부채/채무/채권",
+"desc": "지방공기업별부채비율 지방공기업별 자본대비 부채가 차지하는 비율",
+"tags": "통합공시,부채채무채권,지방공기업별부채비율",
+"from": "2012",
+"to": "2019",
+"page": "J6NN5HK7CW27F70BVHCO491096",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pbco_acnt_nm": "공기업명",
+"com_dts_cd_nm": "구분",
+"lat_amt": "부채",
+"ast_amt": "자산",
+"rate": "자본대비 부채비율(%)"
+}
+},
+{
+"id": "EJAEE",
+"name": "재정자주도[최종]",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정여건",
+"desc": "재정자주도[최종] 지방자치단체의 세입중 자체재원과 자주재원이 차지하는 비율(최종예산 기준)",
+"tags": "통합공시,재정여건,재정자주도",
+"from": "2010",
+"to": "2025",
+"page": "82GUKCTAP196G3GBPPG5475688",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "자체수입(개편전)",
+"pfa_amt2": "자주재원",
+"pfa_amt3": "자치단체 예산규모",
+"rate1": "재정자주도[최종](개편전)(%)",
+"pfa_amt4": "자체수입(개편후)",
+"rate2": "재정자주도[최종](개편후)"
+}
+},
+{
+"id": "FIFGB",
+"name": "재정자주도[당초]",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정여건",
+"desc": "재정자주도[당초] 지방자치단체의 세입중 자체재원과 자주재원이 차지하는 비율(당초예산 기준)",
+"tags": "통합공시,재정여건,재정자주도",
+"from": "2012",
+"to": "2026",
+"page": "2I6ZFCAX2TQC7YRB0XL4469502",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "자체수입(개편전)",
+"pfa_amt2": "자주재원",
+"pfa_amt3": "자치단체 예산규모",
+"rate1": "재정자주도(개편전)(%)",
+"pfa_amt4": "자체수입(개편후)",
+"rate2": "재정자주도(개편후)"
+}
+},
+{
+"id": "JFIED",
+"name": "재정자립도[최종]",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정여건",
+"desc": "재정자립도[최종] 지방자치단체의 세입중 자체재원이 차지하는 비율(최종예산 기준)",
+"tags": "통합공시,재정여건,재정자립도",
+"from": "2010",
+"to": "2025",
+"page": "G8HHJMAEPI2Z3DG5332Y457985",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "자체수입(개편전)",
+"pfa_amt2": "자치단체 예산규모",
+"rate1": "재정자립도[최종](개편전)(%)",
+"pfa_amt3": "자체수입(개편후)",
+"rate2": "재정자립도[최종](개편후)(%)"
+}
+},
+{
+"id": "DCFCE",
+"name": "재정자립도[당초]",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정여건",
+"desc": "재정자립도[당초] 지방자치단체의 세입중 자체재원이 차지하는 비율(당초예산 기준)",
+"tags": "통합공시,재정여건,재정자립도",
+"from": "2012",
+"to": "2026",
+"page": "1D2M7AA8N4AZX4V7K4LJ449150",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "자체수입(개편전)",
+"pfa_amt2": "자치단체 예산규모",
+"rate1": "재정자립도(개편전)(%)",
+"pfa_amt3": "자체수입(개편후)",
+"rate2": "재정자립도(개편후)(%)"
+}
+},
+{
+"id": "HEDFC",
+"name": "예산대비채무비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>부채/채무/채권",
+"desc": "예산대비채무비율 지방자치단체의 예산액 대비 채무잔액이 차지하는 비율",
+"tags": "통합공시,부채채무채권,예산대비채무비율",
+"from": "2009",
+"to": "2025",
+"page": "AQ1PTH5E3I4CK89VE729438382",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "채무잔액",
+"pfa_amt2": "최종예산액",
+"rate": "예산대비채무비율(%)",
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명"
+}
+},
+{
+"id": "EJIEH",
+"name": "연말지출비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>주요예산집행결과",
+"desc": "연말지출비율 지방자치단체의 세출결산액 중 연말(11~12월)에 지출한 금액이 차지하는 비율",
+"tags": "통합공시,행정운영경비,연말지출비율",
+"from": "2009",
+"to": "2025",
+"page": "YH0XLBMKMCLISC6MQOE4426913",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"ynd_amt": "연말지출 원인행위액",
+"ane_stl_amt": "세출결산액",
+"ynd_ep_rt": "연말지출비율(%)"
+}
+},
+{
+"id": "DDJAB",
+"name": "업무추진비비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>주요예산집행결과",
+"desc": "업무추진비비율 지방자치단체의 세출결산액중 업무추진비가 차지하는 비율",
+"tags": "통합공시,행정운영경비,업무추진비비율",
+"from": "2009",
+"to": "2025",
+"page": "84474KEKQQDWO3LE7DGZ411505",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"boe": "업무추진비",
+"ane_stl_amt": "세출결산액",
+"boe_rt": "업무추진비비율(%)"
+}
+},
+{
+"id": "GAEJG",
+"name": "수의계약비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>재정성과/평가",
+"desc": "수의계약비율 지방자치단체의 1,000만원 이상 계약 실적 중 수의계약이 차지하는 비율",
+"tags": "통합공시,재정성과평가,수의계약비율",
+"from": "2009",
+"to": "2025",
+"page": "UEFG3NU7DRVTA05Z0P0F401774",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "수의계약실적금액",
+"pfa_amt2": "총계약실적금액",
+"rate": "수의계약비율(%)"
+}
+},
+{
+"id": "AJGCF",
+"name": "세출결산",
+"category": "지방재정 통합공시>항목별현황>결산기준>결산규모",
+"desc": "세출결산 지방자치단체의 연간 세출 규모(일반회계, 공기업특별회계, 기타특별회계, 기금)",
+"tags": "통합공시,결산규모,세출결산",
+"from": "2009",
+"to": "2025",
+"page": "UYOLBXKP4T9E3ABUMUO1389588",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"tot_pfa_amt": "세출결산 총계",
+"pfa_amt1": "일반회계",
+"pfa_amt2": "공기업특별회계",
+"pfa_amt3": "기타특별회계",
+"pfa_amt4": "기금"
+}
+},
+{
+"id": "CEIGF",
+"name": "정책사업비중",
+"category": "예산>재정지표",
+"desc": "정책사업비중 지방자치단체의 총 예산액 중 정책사업예산(행정운영경비, 재무활동을 제외한 사업 추진을 위해 소요되는 예산)의 비중",
+"tags": "통합재정개요,재정지표,정책사업비중",
+"from": "2008",
+"to": "2026",
+"page": "MVE9BS27CJXFYK90K1T8208860",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"bdg_tott_amt": "정책사업예산액",
+"self_biz_bdg_tott_amt": "자체사업",
+"aid_biz_bdg_tott_amt": "보조사업",
+"bfae_totl_amt": "일반회계예산액",
+"rate": "정책사업비중(%)"
+}
+},
+{
+"id": "ABIBA",
+"name": "자체수입대인건비비교",
+"category": "예산>재정지표",
+"desc": "자체수입대인건비비교 지방자치단체의 자체수입과 인건비 비교(자체수입으로 인건비 해결/미해결 자치단체 현황)",
+"tags": "통합재정개요,재정지표,자체수입대인건비비교",
+"from": "2001",
+"to": "2026",
+"page": "163ZZAZ4CAY8JHRBODSO197489",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"efir_trbd_tott_amt": "예산액",
+"sum_ltax_nni_rv_efir_tott_amt": "자체수입",
+"ltax_efir_tott_amt": "지방세",
+"bdg_lbst": "인건비",
+"rate1": "총예산 대비 인건비 비율(%)",
+"rate2": "자체수입 대비 인건비 비율(%)",
+"rate3": "지방세수입 대비 인건비 비율(%)"
+}
+},
+{
+"id": "FBHIF",
+"name": "자체사업비중",
+"category": "예산>재정지표",
+"desc": "자체사업비중 지방자치단체의 총 예산액 중 자체사업예산(지역개발을 위하여 자율적으로 추진하는 예산)의 비중",
+"tags": "통합재정개요,재정지표,자체사업비중",
+"from": "2008",
+"to": "2026",
+"page": "MBOEZCL48HXMGFMC2201188958",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"self_biz_bdg_tott_amt": "자체사업예산액",
+"bfae_totl_amt": "일반회계예산액",
+"rate": "자체사업비중(%)"
+}
+},
+{
+"id": "GHDIE",
+"name": "의회비비중",
+"category": "예산>재정지표",
+"desc": "의회비비중 지방자치단체의 총 예산액 중 의회비와 의회사무과(처)가 지출하는 예산의 비중",
+"tags": "통합재정개요,재정지표,의회비비중",
+"from": "2001",
+"to": "2026",
+"page": "F2TRV35L5CMKRBOJE4UE173378",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"rate": "의회비비중(%)",
+"asmb_bdg_amt": "의회비",
+"asmb_sct_exps": "의회사무처경비",
+"bfae_totl_amt": "일반회계예산액"
+}
+},
+{
+"id": "GGAED",
+"name": "예비비확보율",
+"category": "예산>재정지표",
+"desc": "예비비확보율 지방자치단체의 총 예산액 중 예비비예산의 비중",
+"tags": "통합재정개요,재정지표,예비비확보율",
+"from": "2008",
+"to": "2026",
+"page": "D4ZT04Y2SU7EMCTDTWBF165003",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"rate": "예비비확보율(%)",
+"bfae_totl_amt1": "예비비",
+"bfae_totl_amt2": "자치단체예산규모"
+}
+},
+{
+"id": "EAGGD",
+"name": "사회복지비중",
+"category": "예산>재정지표",
+"desc": "사회복지비중 지방자치단체의 총 예산액 중 사회복지비 분야로 지출하는 예산의 비중",
+"tags": "통합재정개요,재정지표,사회복지비중",
+"from": "2008",
+"to": "2026",
+"page": "GPDLGPKZ4DFOPD1B77XA157412",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"rate": "사회복지비중(%)",
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"sum_bfae_totl_amt": "자치단체예산규모",
+"sum_social_bfae_totl_amt": "사회복지분야예산"
+}
+},
+{
+"id": "IAFHI",
+"name": "보조사업비중",
+"category": "예산>재정지표",
+"desc": "보조사업비중 지방자치단체의 총 예산액 중 보조사업예산(상급기관으로부터 재원을 보조받아 추진하는 예산)의 비중",
+"tags": "통합재정개요,재정지표,보조사업비중",
+"from": "2008",
+"to": "2026",
+"page": "6UDQGVD9KKZ1PI3EIEIY142170",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"aid_biz_bdg_tott_amt": "보조사업예산액",
+"bfae_totl_amt": "일반회계예산액",
+"rate": "보조사업비중(%)"
+}
+},
+{
+"id": "AIDFA",
+"name": "구조별 기능별 세출예산",
+"category": "예산>예산현황",
+"desc": "구조별 기능별 세출예산 지방자치단체의 구조별 기능별 세출예산(총계, 순계)",
+"tags": "통합재정개요,예산,구조별 기능별",
+"from": "2008",
+"to": "2026",
+"page": "RL5CZ30XLWDXZAKXS5LP134169",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"fld_cd": "분야코드",
+"fld_nm": "분야명",
+"sect_cd": "부문코드",
+"sect_nm": "부문명",
+"biz_bdg_tott_amt": "정책사업예산총계",
+"fin_acv_tott_amt": "행정운영경비총계",
+"padm_oper_exps_tott_amt": "재무활동총계",
+"biz_bdg_prsm_amt": "정책사업예산순계",
+"fin_acv_prsm_amt": "재무활동순계",
+"padm_oper_prsm_exps": "행정운영경비순계",
+"acnt_dv_nm": "회계구분명"
+}
+},
+{
+"id": "FDDDI",
+"name": "기능별 회계별 세출예산",
+"category": "예산>예산현황",
+"desc": "기능별 회계별 세출예산 지방자치단체의 기능별 회계별 세출예산(총계, 순계)",
+"tags": "통합재정개요,세출예산,기능별 회계별",
+"from": "2008",
+"to": "2026",
+"page": "LCOX3MRMBRJIE4IJRFYJ127613",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"acnt_dv_nm": "회계구분명",
+"fld_cd": "분야코드",
+"fld_nm": "분야명",
+"bfae_totl_amt": "세출예산총계액",
+"bfae_prsm_amt": "세출예산순계액"
+}
+},
+{
+"id": "BEDDH",
+"name": "기능별 단체별 세출예산",
+"category": "예산>예산현황",
+"desc": "기능별 단체별 세출예산 지방자치단체의 기능별 단체별 세출예산(총계, 순계)",
+"tags": "통합재정개요,세출예산,기능별 단체별",
+"from": "2008",
+"to": "2026",
+"page": "QOJNQ1Q41DZARPQI4809117662",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "fld_cd",
+"type": "STRING",
+"required": false,
+"label": "분야코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"fld_cd": "분야코드",
+"fld_nm": "분야명",
+"bfae_totl_amt": "세출예산총계액",
+"bfae_prsm_amt": "세출예산순계액"
+}
+},
+{
+"id": "HHBJG",
+"name": "지역통합자산현황",
+"category": "결산>지역통합재정통계",
+"desc": "지역통합자산현황 지역통합재정(지방자치단체, 공사공단, 지방출자·출연기관, 교육청의 재정상황)의 자산현황",
+"tags": "지역통합재정통계,재무결산,자산현황",
+"from": "2015",
+"to": "2025",
+"page": "YF9KD35O5TXU8MD9HKLU97463",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+}
+],
+"columns": {
+"laf_cd": "자치단체코드",
+"tot_stl_amt": "계(A+B+C-D)(원)",
+"stl_amt1": "자치단체(A)(원)",
+"stl_amt2": "지방공공기관(B)(원)",
+"stl_amt3": "교육재정(C)(원)",
+"stl_amt4": "내(외)부거래(D)(원)",
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역",
+"laf_hg_nm": "자치단체명"
+}
+},
+{
+"id": "JFCCJ",
+"name": "지역통합부채현황",
+"category": "결산>지역통합재정통계",
+"desc": "지역통합부채현황 지역통합재정(지방자치단체, 공사공단, 지방출자·출연기관, 교육청의 재정상황)의 부채현황",
+"tags": "지역통합재정통계,재무결산,부채현황",
+"from": "2015",
+"to": "2025",
+"page": "DM2XEPWXLHHVFDSXX5LR84596",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_hg_nm": "지역",
+"laf_hg_nm": "자치단체명",
+"laf_cd": "자치단체코드",
+"tot_stl_amt": "계(A+B+C-D)(원)",
+"stl_amt1": "자치단체(A)(원)",
+"stl_amt2": "지방공공기관(B)(원)",
+"stl_amt3": "교육재정(C)(원)",
+"stl_amt4": "내(외)부거래(D)(원)"
+}
+},
+{
+"id": "BGGCD",
+"name": "기금결산",
+"category": "결산>결산현황",
+"desc": "기금결산 지방자치단체의 기금결산현황",
+"tags": "결산개요,세출결산,기금결산",
+"from": "2002",
+"to": "2025",
+"page": "N1B2F8ZQMUHDOGYEZO8034147",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"bdg_amt1": "수입 예산액",
+"rcvmt_amt": "수입 결산액",
+"bdg_amt2": "지출 예산액",
+"ep_amt": "지출 결산액"
+}
+},
+{
+"id": "GAECF",
+"name": "행사축제경비비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>복지/민간지원",
+"desc": "행사축제경비비율 지방자치단체의 세출결산액중 행사·축제경비가 차지하는 비율",
+"tags": "통합공시,민간지원경비,행사축제경비비율",
+"from": "2009",
+"to": "2025",
+"page": "BO8F9B78UAM05N6D4V0M645250",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"laf_hg_nm": "자치단체명",
+"total": "행사축제경비",
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"pfa_amt1": "세출결산액",
+"rate": "행사축제경비비율(%)"
+}
+},
+{
+"id": "HFJGE",
+"name": "통합재정수지비율[최종]",
+"category": "지방재정 통합공시>항목별현황>결산기준>재정여건",
+"desc": "통합재정수지비율[최종] 지방자치단체의 순수한 수입과 지출의 차이를 나타낸 수치(결산 기준)",
+"tags": "통합공시,재정여건,통합재정수지",
+"from": "2009",
+"to": "2025",
+"page": "1K7I483TWDHF1M2IR6PL632443",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "세입",
+"pfa_amt2": "지출",
+"pfa_amt3": "순융자",
+"pfa_amt4": "통합재정규모",
+"rate": "통합재정수지비율(%)"
+}
+},
+{
+"id": "IIBBH",
+"name": "세입결산",
+"category": "지방재정 통합공시>항목별현황>결산기준>결산규모",
+"desc": "세입결산 지방자치단체의 연간 세입 규모(일반회계, 공기업특별회계, 기타특별회계, 기금)",
+"tags": "통합공시,결산규모,세입결산",
+"from": "2009",
+"to": "2025",
+"page": "AA0OGVUU0F1BL5EE9TWU362412",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"pfa_amt4": "기금",
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"total": "세입결산 총계",
+"pfa_amt1": "일반회계",
+"pfa_amt2": "공기업 특별회계",
+"pfa_amt3": "기타 특별회계"
+}
+},
+{
+"id": "GJHCD",
+"name": "사회복지비비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>복지/민간지원",
+"desc": "사회복지비비율 지방자치단체의 세출결산액중 사회복지분야 결산액이 차지하는 비율",
+"tags": "통합공시,민간지원경비,사회복지비비율",
+"from": "2011",
+"to": "2025",
+"page": "MY12XU9N0F8TGCVP0DNS352917",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "사회복지분야 결산액",
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"pfa_amt9": "세출결산액",
+"rate": "사회복지비비율(%)"
+}
+},
+{
+"id": "CHEDJ",
+"name": "보증채무비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>부채/채무/채권",
+"desc": "보증채무비율 지방자치단체의 세출결산액중 공익을 위해 지방의회 의결을 받아 지급을 보증한 금액이 차지하는 비율",
+"tags": "통합공시,부채채무채권,보증채무비율",
+"from": "2010",
+"to": "2025",
+"page": "D7DDOD10CX279REAEORP331716",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "보증채무현재액",
+"pfa_amt2": "세출결산액",
+"rate": "보증채무비율(%)"
+}
+},
+{
+"id": "FBHFE",
+"name": "민자사업재정부담액",
+"category": "지방재정 통합공시>항목별현황>결산기준>부채/채무/채권",
+"desc": "민자사업재정부담액 민간투자사업(BTL, BTO 등)으로 인하여 지방자치단체가 민간사업자에게 지급하는 임대료와 재정지원금",
+"tags": "통합공시,부채채무채권,민자사업재정부담액",
+"from": "2011",
+"to": "2025",
+"page": "C7XD21WJHGDGGDTJ7RAD325454",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"tot_pfa_amt": "민자사업재정부담액",
+"pfa_amt1": "BTL 임대료 및 운영비",
+"pfa_amt2": "BTO 재정지원금"
+}
+},
+{
+"id": "ACJDF",
+"name": "물품현재액",
+"category": "지방재정 통합공시>항목별현황>결산기준>재산및물품/지방공공기관",
+"desc": "물품현재액 지방자치단체가 보유하고 있는 물품의 현재총액",
+"tags": "통합공시,기금재산공공기관,물품현재액",
+"from": "2014",
+"to": "2025",
+"page": "SWZP41PSU0S8JUUZUYAB319262",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "물품수량",
+"pfa_amt2": "물품 현재액"
+}
+},
+{
+"id": "AECFB",
+"name": "맞춤형복지비비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>주요예산집행결과",
+"desc": "맞춤형복지비비율 지방자치단체의 세출결산액중 맞춤형 복지비가 차지하는 비율",
+"tags": "통합공시,행정운영경비,맞춤형복지비비율",
+"from": "2010",
+"to": "2017",
+"page": "CGLDKBFUADCH5FEUUB0Q301972",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt2": "맞춤형복지비",
+"pfa_amt3": "세출결산액",
+"rate": "맞춤형복지비비율(%)"
+}
+},
+{
+"id": "DJAIH",
+"name": "기금현재액",
+"category": "지방재정 통합공시>항목별현황>결산기준>결산규모",
+"desc": "기금현재액 지방자치단체의 기금에 대한 현재총액",
+"tags": "통합공시,기금재산공공기관,기금현재액",
+"from": "2014",
+"to": "2025",
+"page": "AF84ZXMMIHYELC984Q72295031",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "전년도 현재액",
+"pfa_amt2": "증감액 총계",
+"pfa_amt3": "조성액",
+"pfa_amt4": "사용액",
+"pfa_amt5": "당해년도 현재액"
+}
+},
+{
+"id": "JGIBF",
+"name": "기본경비비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>주요예산집행결과",
+"desc": "기본경비비율 지방자치단체의 세출결산액중 기본경비가 차지하는 비율",
+"tags": "통합공시,행정운영경비,기관운영기본경비비율,기본경비비율",
+"from": "2010",
+"to": "2025",
+"page": "U7STRPE7G9X3ITXVR5JP288174",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "세출결산액",
+"pfa_amt2": "기본경비",
+"rate": "기본경비비율(%)"
+}
+},
+{
+"id": "CHFJJ",
+"name": "공유재산현재액",
+"category": "지방재정 통합공시>항목별현황>결산기준>재산및물품/지방공공기관",
+"desc": "공유재산현재액 지방자치단체가 보유하고 있는 공유재산의 현재총액",
+"tags": "통합공시,기금재산공공기관,공유재산현재액",
+"from": "2014",
+"to": "2025",
+"page": "1CJKT96513PK01AYG2J1273603",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "공유재산 수량",
+"pfa_amt2": "공유재산 현재액"
+}
+},
+{
+"id": "GJFHC",
+"name": "공무원인건비비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>주요예산집행결과",
+"desc": "공무원인건비비율 지방자치단체의 세출결산액중 공무원인건비가 차지하는 비율",
+"tags": "통합공시,행정운영경비,공무원인건비비율",
+"from": "2009",
+"to": "2025",
+"page": "NK0YYVDOZ9SLANG7UT9D264765",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"goem_lbst": "공무원인건비",
+"ane_stl_amt": "세출결산액",
+"goem_lbst_rt": "공무원인건비비율(%)"
+}
+},
+{
+"id": "FFHCB",
+"name": "행정운영경비비중",
+"category": "예산>재정지표",
+"desc": "행정운영경비비중 지방자치단체의 총 예산액 중 행정운영경비로 지출하는 예산의 비중",
+"tags": "통합재정개요,재정지표,행정운영경비비중",
+"from": "2008",
+"to": "2026",
+"page": "EMGOPWNO3UL4E8PZTIDB253387",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"rate": "행정운영경비비중(%)",
+"padm_oper_exps_tott_amt": "행정운영경비",
+"bfae_totl_amt": "일반회계예산액"
+}
+},
+{
+"id": "BJHJB",
+"name": "주민1인당지방세부담액",
+"category": "예산>재정지표",
+"desc": "주민1인당지방세부담액 지방자치단체의 지방세 예산액을 자치단체별 인구수로 나눈 주민1인당 지방세예산액",
+"tags": "통합재정개요,재정지표,주민1인당지방세부담액",
+"from": "2001",
+"to": "2026",
+"page": "MQOWRNHF97LZGL278RU1241933",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"one_llx_smam": "주민1인당 지방세부담액(천원)",
+"ltax_efir_tott_amt": "지방세액(천원)",
+"pptn_num": "인구수(명)"
+}
+},
+{
+"id": "AAJCH",
+"name": "주민1인당자체수입액",
+"category": "예산>재정지표",
+"desc": "주민1인당자체수입액 지방자치단체의 자체수입 예산액을 자치단체별 인구수로 나눈 주민1인당 자체수입 예산액",
+"tags": "통합재정개요,재정지표,주민1인당자체수입액",
+"from": "2001",
+"to": "2026",
+"page": "47BT7LRCA3YV6R7RJ143237172",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"self_ltax_efir": "주민1인당 자체수입액(천원)",
+"ltax_efir": "지방세(천원)",
+"nni_rv_efir": "세외수입(천원)",
+"pptn_num": "인구수(명)"
+}
+},
+{
+"id": "HCDIB",
+"name": "주민1인당세출예산액",
+"category": "예산>재정지표",
+"desc": "주민1인당세출예산액 지방자치단체의 총 세출예산액을 자치단체별 인구수로 나눈 주민 1인당 예산액",
+"tags": "통합재정개요,재정지표,주민1인당세출예산액",
+"from": "2001",
+"to": "2026",
+"page": "E8CLIL7H1FHQ3F38ON5W225441",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"rate": "주민1인당 세출예산액(천원)",
+"bfae_totl_amt": "일반회계 세출예산액(천원)",
+"pptn_num": "인구수(명)"
+}
+},
+{
+"id": "JHDAC",
+"name": "주민1인당세외수입액",
+"category": "예산>재정지표",
+"desc": "주민1인당세외수입액 지방자치단체의 세외수입 예산액을 자치단체별 인구수로 나눈 주민1인당 세외수입예산액",
+"tags": "통합재정개요,재정지표,주민1인당세외수입액",
+"from": "2001",
+"to": "2026",
+"page": "XZ9JHX1K9K0T7UN78XMY216445",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"nni_rv_efir_tot": "주민1인당 세외수입액(천원)",
+"nni_rv_efir": "일반회계 세외수입액(천원)",
+"pptn_num": "인구수(명)"
+}
+},
+{
+"id": "EEHIA",
+"name": "통합재정수지비율[당초]",
+"category": "지방재정 통합공시>항목별현황>예산기준>재정여건",
+"desc": "통합재정수지비율[당초] 지방자치단체의 순수한 수입과 지출의 차이를 나타낸 수치(당초예산 기준)",
+"tags": "통합공시,재정여건,통합재정수지",
+"from": "2011",
+"to": "2026",
+"page": "QXM66GGO129VUUY95TNA629451",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "세입",
+"pfa_amt2": "지출",
+"pfa_amt3": "순융자",
+"pfa_amt4": "통합재정규모",
+"rate": "통합재정수지비율(%)"
+}
+},
+{
+"id": "HFBFE",
+"name": "출자출연금비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>재산및물품/지방공공기관",
+"desc": "출자출연금비율 지방자치단체의 세출결산액중 출자금과 출연금이 차지하는 비율",
+"tags": "통합공시,기금재산공공기관,출자출연금비율",
+"from": "2009",
+"to": "2025",
+"page": "20VUEVJSGVGBJQ3Z7BQM616100",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "출자금",
+"pfa_amt2": "출연금",
+"pfa_amt3": "세출결산액",
+"rate": "출자출연금비율(%)"
+}
+},
+{
+"id": "CCJBA",
+"name": "채권현황",
+"category": "지방재정 통합공시>항목별현황>결산기준>부채/채무/채권",
+"desc": "채권현황 지방자치단체의 사업계획에 따라 채무자로부터 회수되거나 사법적 계약에 의한 증권의 총액",
+"tags": "통합공시,부채채무채권,채권현재액,채권현황",
+"from": "2010",
+"to": "2025",
+"page": "TCS1GN2NDJMDHSOGLGBF604017",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "전년도말 현재액",
+"pfa_amt2": "증감액",
+"pfa_amt3": "발생액",
+"pfa_amt4": "소멸액",
+"pfa_amt5": "당해년도 현재액"
+}
+},
+{
+"id": "ACCBI",
+"name": "지자체 자산대비 부채비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>부채/채무/채권",
+"desc": "지자체 자산대비 부채비율 지방자치단체의 자산대비 부채가 차지하는 비율",
+"tags": "통합공시,부채채무채권,지자체 자산대비 부채비율",
+"from": "2012",
+"to": "2025",
+"page": "0DYZWOOWIF61RGQJ1R2P596060",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"laf_lat_rt": "지자체 자산대비 부채비율(%)",
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"lat_amt": "부채",
+"ast_amt": "자산"
+}
+},
+{
+"id": "DADBC",
+"name": "지방의회경비비율",
+"category": "지방재정 통합공시>항목별현황>결산기준>주요예산집행결과",
+"desc": "지방의회경비비율 지방자치단체의 세출결산액중 지방의회경비가 차지하는 비율",
+"tags": "통합공시,행정운영경비,지방의회경비비율",
+"from": "2009",
+"to": "2025",
+"page": "354KKVA8VJD207PSJJJG548247",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"lcl_asmb_exps": "지방의회경비",
+"ane_stl_amt": "세출결산액",
+"lcl_asmb_exps_rt": "지방의회경비비율(%)"
+}
+},
+{
+"id": "ABDBC",
+"name": "지방세 및 세외수입 체납 누계액",
+"category": "지방재정 통합공시>항목별현황>결산기준>지방세/세외수입",
+"desc": "지방세 및 세외수입 체납 누계액 지방자치단체의 지방세 및 세외수입 체납 누계액",
+"tags": "통합공시,행정운영경비,지방세및세외수입체납누계액",
+"from": "2014",
+"to": "2025",
+"page": "W1RIXP55MTTLC8C8VXOA539239",
+"args": [
+{
+"name": "fyr",
+"type": "STRING",
+"required": true,
+"label": "회계연도"
+},
+{
+"name": "wa_laf_cd",
+"type": "STRING",
+"required": false,
+"label": "지역코드"
+},
+{
+"name": "laf_cd",
+"type": "STRING",
+"required": false,
+"label": "자치단체코드"
+}
+],
+"columns": {
+"fyr": "회계연도",
+"wa_laf_cd": "지역코드",
+"wa_laf_hg_nm": "지역명",
+"laf_cd": "자치단체코드",
+"laf_hg_nm": "자치단체명",
+"pfa_amt1": "체납 누계액",
+"pfa_amt2": "지방세체납액",
+"pfa_amt3": "세외수입체납액"
+}
+}
+]
+}

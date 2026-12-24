@@ -17,7 +17,9 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from . import assembly_tools, citations, customs_tools, emp_tools, ext_tools, fiscal_tools, minutes_tools, tour_tools
+from . import (
+    assembly_tools, citations, customs_tools, emp_tools, ext_tools, fiscal_tools, lofin_tools, minutes_tools, permit_tools, policynews_tools, subsidy_tools, tour_tools, yearbook_tools,
+)
 from .citations import CitedServer, SourceLog
 from .client import McstApiError, McstClient
 from .config import ConfigError, key_source, key_status, load_local_settings, load_settings
@@ -78,8 +80,16 @@ mcp = CitedServer(
         "국회 위원회 회의록은 minutes_search(안건·위원회·날짜), 공청회·국정감사 회의록은 minutes_hearing_audit으로 찾는다. "
         "회의록 도구는 목록과 PDF 링크만 주므로 발언 내용을 추측해 답하지 않는다. "
         "품목(HS코드)별·국가별 수출입 금액은 관세청 trade_by_country로 조회한다. 물품만 센 통계라 콘텐츠산업 수출액으로 쓰지 않는다. "
+        "공연장·박물관·관광숙박·여행업·게임·영화·출판·체육시설 등 업종별 인허가 건수와 개별 시설은 행정안전부 인허가 자료로 조회한다: "
+        "permit_types(업종 찾기) → permit_stats(상태·시도·연도별 건수), permit_search(시설 찾기). 인허가 건수는 사업체 수와 다르다는 cautions를 함께 알린다. "
+        "시도·시군구의 예산·결산·재정지표(축제경비, 문화및관광 분야 예산, 재정자립도 등)는 지방재정365로 조회한다: "
+        "local_finance_search → local_finance_describe → local_finance_get_data. 국가 재정은 fiscal_*를 쓴다. "
+        "국고보조금 예산은 subsidy_budget(합계)·subsidy_projects(사업별), 수행기관·공모사업은 subsidy_data로 조회한다. 보조금 예산은 부처 전체 예산이 아니다. "
+        "공연·전시·문학 단행본의 연도별·장르별·지역별 건수와 개별 기록은 문예연감 yearbook_stats, yearbook_search로 조회한다. "
+        "2014년까지와 2015년부터는 조사 방식이 달라 이어서 비교하지 않으며, cautions를 함께 알린다. "
+        "정부 정책 소식은 policy_news(정책브리핑)로 찾고 부처·날짜·링크를 밝힌다. "
         "KOPIS·KOBIS·공공데이터포털·열린재정·열린국회정보 키가 없다는 오류가 나면 get_api_key_guide의 other_apis로 안내한다. "
-        "문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원·기획재정부·한국재정정보원·고용노동부·한국고용정보원·국회사무처·관세청과 무관한 비공식 도구이다."
+        "문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원·기획재정부·한국재정정보원·고용노동부·한국고용정보원·국회사무처·관세청·행정안전부·한국문화예술위원회와 무관한 비공식 도구이다."
     ),
     lifespan=_lifespan,
     source_log=SourceLog(),
@@ -679,6 +689,11 @@ emp_tools.register(mcp)
 assembly_tools.register(mcp)
 minutes_tools.register(mcp)
 customs_tools.register(mcp)
+permit_tools.register(mcp)
+policynews_tools.register(mcp)
+lofin_tools.register(mcp)
+subsidy_tools.register(mcp)
+yearbook_tools.register(mcp, LOCAL_READ_ONLY)
 citations.register(mcp, LOCAL_READ_ONLY)
 
 

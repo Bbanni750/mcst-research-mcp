@@ -19,7 +19,7 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from . import assembly, customs, fiscal, kobis, kopis, tourstat
+from . import assembly, customs, fiscal, kobis, kopis, lofin, permits, policynews, subsidy, tourstat
 from .config import EXTERNAL_APIS, ConfigError, external_key, external_key_status
 from .extbase import ExternalApiError, ExternalClient, numberize
 
@@ -81,6 +81,38 @@ KEY_GUIDES = {
         ],
         "link": customs.SITE_URL,
     },
+    "permits": {
+        "steps": [
+            "공공데이터포털(https://www.data.go.kr)에 로그인합니다.",
+            "쓸 업종의 '행정안전부_분야_업종 조회서비스' 화면에서 '활용신청'을 누릅니다(개발단계 자동승인, 무료). "
+            "195종을 모두 신청할 필요는 없고 쓸 업종만 하나씩 신청합니다. 업종별 신청 화면은 permit_types의 apply_link에 있습니다.",
+            "키는 출입국관광통계와 같은 일반 인증키를 씁니다. 이미 DATA_GO_KR_API_KEY에 넣었다면 다시 넣을 필요가 없습니다.",
+        ],
+        "link": permits.SITE_URL,
+    },
+    "policynews": {
+        "steps": [
+            "공공데이터포털(https://www.data.go.kr)에 로그인합니다.",
+            "'문화체육관광부_정책브리핑_정책뉴스_API' 화면에서 '활용신청'을 누릅니다(무료).",
+            "키는 출입국관광통계와 같은 일반 인증키를 씁니다. 이미 DATA_GO_KR_API_KEY에 넣었다면 다시 넣을 필요가 없습니다.",
+        ],
+        "link": policynews.SITE_URL,
+    },
+    "subsidy": {
+        "steps": [
+            "출입국관광통계와 같은 공공데이터포털 인증키(DATA_GO_KR_API_KEY)를 씁니다.",
+            "'기획예산처_국고보조금 정보'를 활용신청합니다(무료, 자동승인). 바로 안 되면 1시간쯤 뒤에 다시 해 봅니다.",
+        ],
+        "link": subsidy.SITE_URL,
+    },
+    "lofin": {
+        "steps": [
+            "지방재정365(https://www.lofin365.go.kr)에 로그인합니다.",
+            "재정데이터 개방 → 재정 데이터셋에서 아무 데이터셋이나 열어 OpenApi의 '인증키 신청'을 누릅니다(무료). 키 하나로 146개 데이터셋을 모두 씁니다.",
+            "받은 키를 아래 where_to_put 위치의 LOFIN365_API_KEY에 넣고 Claude를 다시 시작합니다.",
+        ],
+        "link": lofin.SITE_URL,
+    },
     "openfiscal": {
         "steps": [
             "열린재정(https://www.openfiscaldata.go.kr)에 로그인합니다(회원가입 필요).",
@@ -106,9 +138,10 @@ KEY_GUIDES = {
 API_BOX = {
     "KOPIS_API_KEY": "KOPIS(공연예술통합전산망) Open API 키",
     "KOBIS_API_KEY": "KOBIS(영화관입장권통합전산망) Open API 키",
-    "DATA_GO_KR_API_KEY": "공공데이터포털 인증키(출입국관광통계·관세청)",
+    "DATA_GO_KR_API_KEY": "공공데이터포털 인증키(출입국관광통계·관세청·인허가·정책뉴스)",
     "OPENFISCAL_API_KEY": "열린재정 Open API 인증키",
     "ASSEMBLY_API_KEY": "열린국회정보 Open API 인증키",
+    "LOFIN365_API_KEY": "지방재정365 Open API 인증키",
 }
 
 
@@ -135,7 +168,7 @@ class _State:
 _state = _State()
 _CLASSES: dict[str, type[ExternalClient]] = {
     "kopis": kopis.KopisClient, "kobis": kobis.KobisClient, "datagokr": tourstat.TourStatClient,
-    "customs": customs.CustomsClient,
+    "customs": customs.CustomsClient, "permits": permits.PermitClient, "policynews": policynews.PolicyNewsClient, "lofin": lofin.LofinClient, "subsidy": subsidy.SubsidyClient,
     "openfiscal": fiscal.FiscalClient, "assembly": assembly.AssemblyClient,
 }
 

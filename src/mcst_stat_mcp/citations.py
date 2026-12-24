@@ -39,7 +39,7 @@ INSTRUCTIONS = (
 CATALOG_TOOLS = frozenset({
     "list_stat_categories", "browse_stat_tree", "search_stat_tables", "get_table_structure", "get_api_key_guide",
     "load_local_files", "list_local_datasets", "describe_local_dataset", "fiscal_search", "fiscal_describe", "kobis_codes",
-    "list_remote_datasets", "describe_remote_dataset", "list_sources_used",
+    "list_remote_datasets", "describe_remote_dataset", "permit_types", "local_finance_search", "local_finance_describe", "yearbook_info", "list_sources_used",
 })
 DETAIL_KEYS = ("term", "stat_name", "table_name", "table_id", "survey", "part", "year", "years", "dataset", "statistic", "service",
                "period", "months", "show_range")
