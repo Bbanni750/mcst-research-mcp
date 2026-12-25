@@ -19,7 +19,7 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from . import assembly, customs, fiscal, kobis, kopis, lofin, permits, policynews, subsidy, tourstat
+from . import assembly, company, customs, fiscal, kobis, kopis, lofin, permits, policydocs, policynews, subsidy, tourstat, transit
 from .config import EXTERNAL_APIS, ConfigError, external_key, external_key_status
 from .extbase import ExternalApiError, ExternalClient, numberize
 
@@ -105,6 +105,27 @@ KEY_GUIDES = {
         ],
         "link": subsidy.SITE_URL,
     },
+    "policydocs": {
+        "steps": [
+            "출입국관광통계와 같은 공공데이터포털 인증키(DATA_GO_KR_API_KEY)를 씁니다.",
+            "'문화체육관광부 국립중앙도서관_국립세종도서관_국내외 정책정보 데이터'를 활용신청합니다(무료). 바로 안 되면 1시간쯤 뒤에 다시 해 봅니다.",
+        ],
+        "link": policydocs.SITE_URL,
+    },
+    "company": {
+        "steps": [
+            "출입국관광통계와 같은 공공데이터포털 인증키(DATA_GO_KR_API_KEY)를 씁니다.",
+            f"'금융위원회_기업 재무정보'와 '금융위원회_기업기본정보'({company.INFO_URL})를 둘 다 활용신청합니다(무료, 자동승인).",
+        ],
+        "link": company.SITE_URL,
+    },
+    "transit": {
+        "steps": [
+            "출입국관광통계와 같은 공공데이터포털 인증키(DATA_GO_KR_API_KEY)를 씁니다.",
+            f"'국토교통부_최빈교통이용경로데이터'와 '국토교통부_대중교통 이용인원수'({transit.COUNT_URL})를 둘 다 활용신청합니다(무료).",
+        ],
+        "link": transit.ROUTE_URL,
+    },
     "lofin": {
         "steps": [
             "지방재정365(https://www.lofin365.go.kr)에 로그인합니다.",
@@ -169,6 +190,7 @@ _state = _State()
 _CLASSES: dict[str, type[ExternalClient]] = {
     "kopis": kopis.KopisClient, "kobis": kobis.KobisClient, "datagokr": tourstat.TourStatClient,
     "customs": customs.CustomsClient, "permits": permits.PermitClient, "policynews": policynews.PolicyNewsClient, "lofin": lofin.LofinClient, "subsidy": subsidy.SubsidyClient,
+    "policydocs": policydocs.PolicyDocsClient, "company": company.CompanyClient, "transit": transit.TransitClient,
     "openfiscal": fiscal.FiscalClient, "assembly": assembly.AssemblyClient,
 }
 

@@ -18,7 +18,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
 from . import (
-    assembly_tools, citations, customs_tools, emp_tools, ext_tools, fiscal_tools, lofin_tools, minutes_tools, permit_tools, policynews_tools, subsidy_tools, tour_tools, yearbook_tools,
+    assembly_tools, citations, company_tools, customs_tools, emp_tools, ext_tools, fiscal_tools, lofin_tools, minutes_tools, permit_tools, policydocs_tools, policynews_tools, subsidy_tools, tour_tools, transit_tools, yearbook_tools,
 )
 from .citations import CitedServer, SourceLog
 from .client import McstApiError, McstClient
@@ -88,8 +88,11 @@ mcp = CitedServer(
         "공연·전시·문학 단행본의 연도별·장르별·지역별 건수와 개별 기록은 문예연감 yearbook_stats, yearbook_search로 조회한다. "
         "2014년까지와 2015년부터는 조사 방식이 달라 이어서 비교하지 않으며, cautions를 함께 알린다. "
         "정부 정책 소식은 policy_news(정책브리핑)로 찾고 부처·날짜·링크를 밝힌다. "
+        "국내외 정책보고서는 policy_docs(국립세종도서관)로 찾는다. 목록만 있으므로 보고서 내용을 추측하지 않고 원문 링크를 준다. "
+        "기업의 매출·이익·부채는 company_search(회사 찾기) → company_finance(연도별 비교)로 조회한다. 산업 전체 규모나 투자 조언에 쓰지 않는다. "
+        "시군구 사이의 대중교통 이동은 transit_routes, 읍면동별 이용 인원은 transit_passengers로 조회한다. 교통카드 기록이라 관광객·관람객 수로 해석하지 않는다. "
         "KOPIS·KOBIS·공공데이터포털·열린재정·열린국회정보 키가 없다는 오류가 나면 get_api_key_guide의 other_apis로 안내한다. "
-        "문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원·기획재정부·한국재정정보원·고용노동부·한국고용정보원·국회사무처·관세청·행정안전부·한국문화예술위원회와 무관한 비공식 도구이다."
+        "문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원·기획재정부·한국재정정보원·고용노동부·한국고용정보원·국회사무처·관세청·행정안전부·한국문화예술위원회·국립세종도서관·금융위원회·국토교통부와 무관한 비공식 도구이다."
     ),
     lifespan=_lifespan,
     source_log=SourceLog(),
@@ -693,6 +696,9 @@ permit_tools.register(mcp)
 policynews_tools.register(mcp)
 lofin_tools.register(mcp)
 subsidy_tools.register(mcp)
+policydocs_tools.register(mcp)
+company_tools.register(mcp)
+transit_tools.register(mcp)
 yearbook_tools.register(mcp, LOCAL_READ_ONLY)
 citations.register(mcp, LOCAL_READ_ONLY)
 

@@ -230,6 +230,9 @@ EXTERNAL_APIS: dict[str, ExternalApi] = {
     "policynews": ExternalApi("policynews", "DATA_GO_KR_API_KEY", "serviceKey", "공공데이터포털(정책브리핑 정책뉴스)"),
     "openfiscal": ExternalApi("openfiscal", "OPENFISCAL_API_KEY", "Key", "열린재정(재정정보공개시스템)"),
     "subsidy": ExternalApi("subsidy", "DATA_GO_KR_API_KEY", "serviceKey", "공공데이터포털(기획예산처 국고보조금)"),
+    "policydocs": ExternalApi("policydocs", "DATA_GO_KR_API_KEY", "serviceKey", "공공데이터포털(국립세종도서관 정책정보)"),
+    "company": ExternalApi("company", "DATA_GO_KR_API_KEY", "serviceKey", "공공데이터포털(금융위원회 기업정보)"),
+    "transit": ExternalApi("transit", "DATA_GO_KR_API_KEY", "serviceKey", "공공데이터포털(국토교통부 교통카드)"),
     "lofin": ExternalApi("lofin", "LOFIN365_API_KEY", "Key", "지방재정365(지방재정통합공개시스템)"),
     "assembly": ExternalApi("assembly", "ASSEMBLY_API_KEY", "KEY", "열린국회정보(국회 의안·회의록)"),
 }
