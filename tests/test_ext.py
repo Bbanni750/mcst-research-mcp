@@ -340,6 +340,18 @@ async def test_kopis_range_over_31_days_rejected(fakes):
     assert r.is_error and "장르" in r.content[0].text
 
 
+def test_kopis_genre_codes_match_live_labels():
+    """2026-12-25 실제 응답: shcate=EEEA는 '복합', EEEB는 '서커스/마술'만 돌려준다. 전에 둘이 바뀌어 있었다."""
+    from mcst_stat_mcp.kopis import GENRES, GENRE_ALIASES
+
+    assert GENRES["EEEA"] == "복합" and GENRES["EEEB"] == "서커스/마술"
+    assert GENRE_ALIASES["복합"] == "EEEA" and GENRE_ALIASES["서커스"] == GENRE_ALIASES["마술"] == "EEEB"
+    assert set(GENRE_ALIASES.values()) == set(GENRES)
+    for alias, code in GENRE_ALIASES.items():  # 이름에 든 별명은 그 장르의 코드를 가리킨다
+        named = [c for c, label in GENRES.items() if alias in label]
+        assert not named or code in named, alias
+
+
 @pytest.mark.anyio
 async def test_kopis_stats_genre_numbers_and_ignored_filters(fakes):
     _, kp = fakes

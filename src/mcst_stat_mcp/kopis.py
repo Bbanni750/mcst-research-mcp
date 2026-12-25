@@ -33,7 +33,7 @@ ERROR_MESSAGES = {
     "06": "한 번에 최대 100건까지 조회할 수 있습니다.",
 }
 
-# 장르 코드(공연목록 shcate, 예매상황판 catecode). KOPIS 공통코드 기준.
+# 장르 코드(공연목록 shcate, 예매상황판 catecode). 2026-12-25 실제 응답의 장르명(genrenm·cate)과 맞춰 확인함.
 GENRES = {
     "AAAA": "연극",
     "GGGA": "뮤지컬",
@@ -42,13 +42,13 @@ GENRES = {
     "CCCD": "대중음악",
     "BBBC": "무용(서양/한국무용)",
     "BBBE": "대중무용",
-    "EEEA": "서커스/마술",
-    "EEEB": "복합",
+    "EEEA": "복합",
+    "EEEB": "서커스/마술",
 }
 GENRE_ALIASES = {
     "연극": "AAAA", "뮤지컬": "GGGA", "클래식": "CCCA", "서양음악": "CCCA", "오페라": "CCCA",
     "국악": "CCCC", "한국음악": "CCCC", "대중음악": "CCCD", "콘서트": "CCCD", "무용": "BBBC",
-    "한국무용": "BBBC", "서양무용": "BBBC", "대중무용": "BBBE", "서커스": "EEEA", "마술": "EEEA", "복합": "EEEB",
+    "한국무용": "BBBC", "서양무용": "BBBC", "대중무용": "BBBE", "서커스": "EEEB", "마술": "EEEB", "복합": "EEEA",
 }
 # 지역(시도) 코드. 2026-12 KOPIS 화면 기준(전남·광주 통합 12 등 행정구역 개편이 반영되어 있음).
 AREAS = {
