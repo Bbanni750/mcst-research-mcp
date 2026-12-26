@@ -161,7 +161,7 @@ Requires your own API key from the portal (not needed for the microdata tools). 
    }
    ```
    - `MCST_DATA_DIR`은 원천데이터를 쓸 때만 필요합니다(비우면 `문서\mcst-data`).
-   - 특정 버전에 고정하려면 주소 끝에 `@v0.4.0`처럼 버전을 붙입니다.
+   - 특정 버전에 고정하려면 주소 끝에 `@v0.11.0`처럼 버전을 붙입니다.
    - Windows에서 Claude Desktop이 `uvx`를 찾지 못하면 `command`에 전체 경로를 넣으세요. 경로는 PowerShell에서 `(Get-Command uvx).Source`로 확인할 수 있습니다(JSON 안에서는 `\`를 `\\`로 씁니다).
 3. Claude Desktop을 **완전히 종료**(트레이 아이콘까지)했다가 다시 켭니다. 새 대화의 도구 목록에 `mcst-stat`이 보이면 연결된 것입니다.
 4. "문화셈터 키 상태 확인해 줘"라고 물어 키가 정상인지 확인할 수 있습니다.
