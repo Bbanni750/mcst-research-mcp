@@ -81,6 +81,12 @@ class KobisClient(ExternalClient):
     async def movies(self, params: dict[str, str]) -> dict[str, Any]:
         return await self._request("movie/searchMovieList.json", params, "영화목록")
 
+    async def people(self, params: dict[str, str]) -> dict[str, Any]:
+        return await self._request("people/searchPeopleList.json", params, "영화인목록")
+
+    async def companies(self, params: dict[str, str]) -> dict[str, Any]:
+        return await self._request("company/searchCompanyList.json", params, "영화사목록")
+
     async def movie_info(self, movie_cd: str) -> dict[str, Any]:
         return await self._request("movie/searchMovieInfo.json", {"movieCd": movie_cd}, "영화 상세정보")
 

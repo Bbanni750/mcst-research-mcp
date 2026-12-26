@@ -155,6 +155,9 @@ class KopisClient(ExternalClient):
     async def performances(self, params: dict[str, str]) -> list[dict[str, Any]]:
         return await self._request("pblprfr", params, "공연목록")
 
+    async def festivals(self, params: dict[str, str]) -> list[dict[str, Any]]:
+        return await self._request("prffest", params, "축제목록")
+
     async def performance_detail(self, mt20id: str) -> list[dict[str, Any]]:
         return await self._request(f"pblprfr/{mt20id}", {}, "공연상세")
 

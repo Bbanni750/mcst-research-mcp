@@ -19,7 +19,7 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from . import assembly, company, customs, ecos, fiscal, kobis, kopis, lofin, permits, policydocs, policynews, subsidy, tourstat, transit
+from . import assembly, company, customs, ecos, fiscal, kobis, kopis, lofin, opendata, permits, policydocs, policynews, subsidy, tourstat, transit
 from .config import EXTERNAL_APIS, ConfigError, external_key, external_key_status
 from .extbase import ExternalApiError, ExternalClient, numberize
 
@@ -126,6 +126,13 @@ KEY_GUIDES = {
         ],
         "link": transit.ROUTE_URL,
     },
+    "opendata": {
+        "steps": [
+            "출입국관광통계와 같은 공공데이터포털 인증키(DATA_GO_KR_API_KEY)를 씁니다.",
+            "쓰려는 자료마다 활용신청합니다(무료, 자동승인): " + ", ".join(f"{t}({opendata.PORTAL.format(n)})" for n, t in opendata.DATASETS.values()),
+        ],
+        "link": opendata.page_url("지역별 방문자 수"),
+    },
     "ecos": {
         "steps": [
             "한국은행 경제통계시스템 Open API(https://ecos.bok.or.kr/api/)에서 '인증키 신청'을 누르고 약관에 동의한 뒤 필수 항목을 적습니다(무료).",
@@ -197,7 +204,7 @@ _state = _State()
 _CLASSES: dict[str, type[ExternalClient]] = {
     "kopis": kopis.KopisClient, "kobis": kobis.KobisClient, "datagokr": tourstat.TourStatClient,
     "customs": customs.CustomsClient, "permits": permits.PermitClient, "policynews": policynews.PolicyNewsClient, "lofin": lofin.LofinClient, "subsidy": subsidy.SubsidyClient,
-    "policydocs": policydocs.PolicyDocsClient, "company": company.CompanyClient, "transit": transit.TransitClient, "ecos": ecos.EcosClient,
+    "policydocs": policydocs.PolicyDocsClient, "company": company.CompanyClient, "transit": transit.TransitClient, "opendata": opendata.OpenDataClient, "ecos": ecos.EcosClient,
     "openfiscal": fiscal.FiscalClient, "assembly": assembly.AssemblyClient,
 }
 
@@ -518,6 +525,44 @@ def register(mcp: MCPServer) -> None:  # noqa: C901 - 도구 정의 모음
         return await _guard(run)
 
     @mcp.tool(annotations=READ_ONLY)
+    async def kobis_search_people(name: str | None = None, movie_name: str | None = None, page: int = 1, limit: int = 20) -> dict[str, Any]:
+        """KOBIS에서 영화인(감독·배우·제작진)을 이름이나 참여한 영화로 찾아 대표 분야와 작품 목록을 본다.
+
+        - name: 영화인 이름, movie_name: 참여한 영화 이름 일부. 하나 이상 적는다
+        - page, limit: 쪽 번호와 쪽당 개수(최대 100)
+        이름이 같은 사람이 있으므로 작품을 보고 구분한다.
+        """
+
+        async def run() -> dict[str, Any]:
+            if not any(x and x.strip() for x in (name, movie_name)):
+                raise ToolError("name, movie_name 중 하나 이상을 넣어 주세요.")
+            result = await get_ext_client("kobis").people({"peopleNm": (name or "").strip(), "filmoNames": (movie_name or "").strip(), "curPage": str(max(1, int(page))), "itemPerPage": str(_clamp(limit, 1, 100))})
+            return {"total": result.get("totCnt"), "page": max(1, int(page)), "people": [
+                {"people_code": p.get("peopleCd"), "name": p.get("peopleNm"), "name_en": p.get("peopleNmEn"), "role": p.get("repRoleNm"), "films": [f for f in str(p.get("filmoNames") or "").split("|") if f]}
+                for p in result.get("peopleList") or []], "source": kobis_source("영화인목록")}
+
+        return await _guard(run)
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def kobis_search_companies(name: str | None = None, ceo_name: str | None = None, page: int = 1, limit: int = 20) -> dict[str, Any]:
+        """KOBIS에서 영화사(제작·배급·수입사 등)를 찾아 분류, 대표자, 작품 목록을 본다.
+
+        - name: 영화사 이름 일부, ceo_name: 대표자 이름. 하나 이상 적는다
+        - page, limit: 쪽 번호와 쪽당 개수(최대 100)
+        매출 같은 재무 정보는 company_search와 company_finance로 본다.
+        """
+
+        async def run() -> dict[str, Any]:
+            if not any(x and x.strip() for x in (name, ceo_name)):
+                raise ToolError("name, ceo_name 중 하나 이상을 넣어 주세요.")
+            result = await get_ext_client("kobis").companies({"companyNm": (name or "").strip(), "ceoNm": (ceo_name or "").strip(), "curPage": str(max(1, int(page))), "itemPerPage": str(_clamp(limit, 1, 100))})
+            return {"total": result.get("totCnt"), "page": max(1, int(page)), "companies": [
+                {"company_code": c.get("companyCd"), "name": c.get("companyNm"), "name_en": c.get("companyNmEn"), "types": c.get("companyPartNames"), "ceo": c.get("ceoNm"), "films": [f for f in str(c.get("filmoNames") or "").split(",") if f][:50]}
+                for c in result.get("companyList") or []], "source": kobis_source("영화사목록")}
+
+        return await _guard(run)
+
+    @mcp.tool(annotations=READ_ONLY)
     async def kobis_movie_info(movie_code: str) -> dict[str, Any]:
         """KOBIS 영화 상세정보(상영시간·제작국가·장르·감독·주요 배우·영화사·관람등급)를 가져온다.
 
@@ -634,6 +679,31 @@ def register(mcp: MCPServer) -> None:  # noqa: C901 - 도구 정의 모음
             if len(items) >= n:
                 out["note"] = f"한 쪽({n}건)이 가득 찼습니다. page를 늘려 다음 쪽을 보거나 조건을 좁히세요."
             if not items:
+                out["note"] = "조건에 맞는 공연이 없습니다."
+            return out
+
+        return await _guard(run)
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def kopis_search_festivals(start_date: str | None = None, end_date: str | None = None, title: str | None = None, genre: str | None = None, area: str | None = None, page: int = 1, rows: int = 50) -> dict[str, Any]:
+        """KOPIS에서 기간 안에 열리는 공연 축제에 속한 공연 목록을 찾는다. 지역 축제(먹거리·꽃 축제 등) 목록은 아니다.
+
+        - start_date, end_date: 기간(최대 31일). 비우면 오늘부터 30일 뒤까지
+        - title: 이름 일부, genre: 장르 이름(연극·뮤지컬 등), area: 시도 이름
+        - page, rows: 쪽 번호와 쪽당 개수(최대 100)
+        한 축제에 공연이 여러 개이면 공연마다 한 줄이다. 축제 수라고 쓰지 않는다. performance_id를 kopis_performance_detail에 넣으면 상세 정보를 본다.
+        """
+
+        async def run() -> dict[str, Any]:
+            today = date.today()
+            s, e = date_range(start_date, end_date, default_start=today, default_end=today + timedelta(days=30))
+            n = _clamp(rows, 1, kopis.MAX_ROWS)
+            result = await get_ext_client("kopis").festivals({"stdate": ymd(s), "eddate": ymd(e), "cpage": str(max(1, int(page))), "rows": str(n), "shprfnm": (title or "").strip() or None, "shcate": resolve_genre(genre), "signgucode": resolve_area(area)})
+            items = [dict(r, performance_id=r.get("mt20id")) for r in result]
+            out: dict[str, Any] = {"period": f"{dotted(s)}~{dotted(e)}", "page": max(1, int(page)), "count": len(items), "performances": items, "fields": _labels(items, kopis.FIELD_LABELS), "source": kopis_source("축제목록", s, e)}
+            if len(items) >= n:
+                out["note"] = f"한 쪽({n}건)이 가득 찼습니다. page를 늘려 다음 쪽을 보거나 조건을 좁히세요."
+            elif not items:
                 out["note"] = "조건에 맞는 공연이 없습니다."
             return out
 

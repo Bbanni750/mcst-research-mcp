@@ -1,5 +1,17 @@
 # 변경 기록
 
+## 0.10.0 (2026-12-26)
+
+### 추가
+- **지역 관광(한국관광공사):** `tour_region_visitors`(시도·시군구 방문자 수, 2018년부터 날짜별), `tour_region_index`(관광 수요 지표 7가지), `tour_spot_crowding`(관광지 집중률 30일 예측), `tour_related_spots`(연관 관광지)
+- **문화시설:** `culture_facilities`. 전국문화기반시설총람의 시설 10종을 목록, 시도별, 시군구별, 설립주체별, 연도별로 봄
+- **체육기금:** `sports_fund`. 국민체육진흥기금의 기관별·사업별 지원액과 예산
+- **공항:** `airport_passengers`. 공항별 시간대별 탑승객(인천공항 제외)
+- **공연 축제, 영화인, 영화사, 게임 등급분류:** `kopis_search_festivals`, `kobis_search_people`, `kobis_search_companies`, `game_ratings`. 새로 신청할 것 없음
+- `find_datasets`가 아직 연결하지 않은 자료도 이름과 활용신청 주소를 알려 줌
+
+공공데이터포털 자료는 `DATA_GO_KR_API_KEY`를 쓰며 자료마다 활용신청이 필요함(무료, 자동승인)
+
 ## 0.9.0 (2026-12-26)
 
 ### 추가

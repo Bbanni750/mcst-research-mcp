@@ -45,6 +45,7 @@ def register(mcp: MCPServer, annotations: ToolAnnotations, local_store: Callable
                 return want in "".join(name.split()).lower()
 
             names = list(dict.fromkeys(e["provider"] for e in every)) + [LOCAL]
+            names += [e["provider"] for e in catalogs.waiting() if e["provider"] not in names]
             if want and not any(mine(n) for n in names):
                 raise ToolError(f"'{provider}' 기관이 없습니다. 있는 기관: {', '.join(names)}")
             if not split_keywords(keyword or ""):
@@ -60,6 +61,7 @@ def register(mcp: MCPServer, annotations: ToolAnnotations, local_store: Callable
                 groups.setdefault(e["provider"], []).append(e)
             results = [{"provider": p, "matched": len(g), "datasets": [_item(e) for e in g[:most]]} for p, g in groups.items()]
             notes = []
+            wait = [e for e in catalogs.rank(keyword or "", catalogs.waiting()) if mine(e["provider"])]
             if mine(LOCAL):
                 try:
                     local = await asyncio.to_thread(lambda: local_store().find_variables(words, most))
@@ -74,6 +76,9 @@ def register(mcp: MCPServer, annotations: ToolAnnotations, local_store: Callable
                 notes.append(f"낱말 {asked}개가 모두 들어 있는 자료는 없어 {found}개가 맞는 것을 보였습니다. 성별·연령별·지역별 같은 나눔은 이름에 없어도 통계표나 원천데이터 안에 있을 수 있습니다.")
             if old and not include_old:
                 notes.append(f"지난 분류의 통계표 {old}개는 뺐습니다. include_old=true로 볼 수 있습니다.")
+            if wait:
+                out["not_connected_yet"] = [{"provider": e["provider"], "name": e["name"], "apply_at": e["apply"]} for e in wait]
+                notes.append("not_connected_yet의 자료는 아직 조회할 수 없습니다. 공공데이터포털에서 활용신청한 뒤 프로그램에 연결해야 합니다.")
             if not results:
                 notes.append("이름과 설명에 맞는 자료가 없습니다. 더 짧은 말이나 비슷한 말로 찾아보세요(예 '관람률' → '관람').")
             if any(p == "행정안전부 인허가" for p in groups):
