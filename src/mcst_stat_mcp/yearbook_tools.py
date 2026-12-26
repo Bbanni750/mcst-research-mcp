@@ -12,6 +12,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from . import yearbook as yb
 from .ext_tools import _clamp, _guard
+from .yearbook_scan_tools import scan_years
 
 BY = {"year": "year", "genre": "genre", "region": "region", "category": "category", "month": "month", "venue": "venue", "operator": "operator", "district": "district", "host": "host", "subgenre": "sub"}
 COUNT_NOTE = "문예연감 편람에 실린 건수입니다. 조사에서 찾은 공연·전시·책만 들어 있어 실제 전체와 다를 수 있습니다. KOPIS(티켓 발권 집계)와도 세는 방법이 다릅니다."
@@ -62,7 +63,8 @@ def check(kind: str, start: int | None, end: int | None) -> tuple[int, int]:
     b = int(end or start or hi)
     a = int(start or b)
     if not lo <= a <= b <= hi:
-        raise ToolError(f"{kind} 자료는 {lo}~{hi}년에 있습니다.")
+        old = [y for y in scan_years() if a <= y <= b]
+        raise ToolError(f"{kind} 자료는 {lo}~{hi}년에 있습니다." + (f" {', '.join(map(str, old))}년은 스캔한 책을 옮긴 자료가 따로 있으니 yearbook_scan_search로 찾으세요." if old else ""))
     return a, b
 
 
@@ -86,7 +88,7 @@ def register(mcp: MCPServer, read_only: Any) -> None:
             c = await asyncio.to_thread(query, "SELECT DISTINCT kind, category FROM items WHERE year >= 2020 AND category IS NOT NULL ORDER BY 1, 2", [])
             return {"kinds": [{"kind": a, "from": x, "to": y, "items": n} for a, x, y, n in k], "genres": {a: [z[1] for z in g if z[0] == a] for a in ("공연", "전시", "단행본")},
                     "categories": {a: [z[1] for z in c if z[0] == a] for a in ("공연", "전시", "단행본")}, "official_check": "2010~2024년의 분야별·공연 장르별 건수가 보고서의 공식 건수와 일치합니다.",
-                    "breaks": yb.BREAKS, "cautions": [COUNT_NOTE, EARLY], "source": source()}
+                    "breaks": yb.BREAKS, "scanned": {"years": await asyncio.to_thread(scan_years), "tool": "yearbook_scan_search", "note": "스캔한 옛 문예연감을 글자 인식으로 옮긴 자료. 위 건수에는 들어 있지 않음"}, "cautions": [COUNT_NOTE, EARLY], "source": source()}
 
         return await _guard(run)
 

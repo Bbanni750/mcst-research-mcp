@@ -195,9 +195,9 @@ def assemble(build: Path, db: Path | None, project_dir: Path = PROJECT_DIR) -> N
     (build / "data" / ".keep").write_text("", encoding="utf-8")
     if db is not None:
         shutil.copy2(db, build / "data" / "local.duckdb")
-        book = db.parent / "yearbook.duckdb"  # 문예연감 편람(scripts/load_yearbook.py로 만든다)
-        if book.exists():
-            shutil.copy2(book, build / "data" / "yearbook.duckdb")
+        for name in ("yearbook.duckdb", "yearbook_scan.duckdb"):  # 문예연감 편람(scripts/load_yearbook.py), 스캔본을 옮긴 것(load_yearbook_scan.py)
+            if (db.parent / name).exists():
+                shutil.copy2(db.parent / name, build / "data" / name)
 
 
 # ---- gcloud ----

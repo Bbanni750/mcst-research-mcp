@@ -18,7 +18,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
 from . import (
-    assembly_open_tools, assembly_tools, citations, company_tools, content_tools, customs_tools, dataset_tools, econ_tools, emp_tools, ext_tools, facility_tools, fiscal_tools, game, lofin_tools, minutes_tools, permit_tools, policydocs_tools, policynews_tools, region_tools, subsidy_tools, tour_tools, transit_tools, yearbook_tools,
+    assembly_open_tools, assembly_tools, citations, company_tools, content_tools, customs_tools, dataset_tools, econ_tools, emp_tools, ext_tools, facility_tools, fiscal_tools, game, lofin_tools, minutes_tools, permit_tools, policydocs_tools, policynews_tools, region_tools, subsidy_tools, tour_tools, transit_tools, yearbook_scan_tools, yearbook_tools,
 )
 from .citations import CitedServer, SourceLog
 from .client import McstApiError, McstClient
@@ -93,6 +93,7 @@ mcp = CitedServer(
         "local_finance_search → local_finance_describe → local_finance_get_data. 국가 재정은 fiscal_*를 쓴다. "
         "국고보조금 예산은 subsidy_budget(합계)·subsidy_projects(사업별), 수행기관·공모사업은 subsidy_data로 조회한다. 보조금 예산은 부처 전체 예산이 아니다. "
         "공연·전시·문학 단행본의 연도별·장르별·지역별 건수와 개별 기록은 문예연감 yearbook_stats, yearbook_search로 조회한다. "
+        "2005년 등 옛 문예연감(스캔본)의 공연·전시·책 기록은 yearbook_scan_search로 찾고, 글자 인식 자료라 틀린 글자가 있을 수 있음을 반드시 알린다. "
         "2014년까지와 2015년부터는 조사 방식이 달라 이어서 비교하지 않으며, cautions를 함께 알린다. "
         "정부 정책 소식은 policy_news(정책브리핑)로 찾고 부처·날짜·링크를 밝힌다. "
         "국내외 정책보고서는 policy_docs(국립세종도서관)로 찾는다. 목록만 있으므로 보고서 내용을 추측하지 않고 원문 링크를 준다. "
@@ -713,6 +714,7 @@ region_tools.register(mcp)
 facility_tools.register(mcp)
 game.register(mcp)
 yearbook_tools.register(mcp, LOCAL_READ_ONLY)
+yearbook_scan_tools.register(mcp, LOCAL_READ_ONLY)
 dataset_tools.register(mcp, LOCAL_READ_ONLY, lambda: get_local_store())
 citations.register(mcp, LOCAL_READ_ONLY)
 

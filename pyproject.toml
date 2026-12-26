@@ -1,6 +1,6 @@
 [project]
 name = "mcst-stat-mcp"
-version = "0.10.1"
+version = "0.11.0"
 description = "문화셈터(stat.mcst.go.kr) 통계표 Open API 조회와 MDSS 원천데이터 로컬 집계를 하는 비공식 MCP 서버"
 readme = "README.md"
 license = "MIT"
