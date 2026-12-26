@@ -19,7 +19,7 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from . import assembly, company, customs, fiscal, kobis, kopis, lofin, permits, policydocs, policynews, subsidy, tourstat, transit
+from . import assembly, company, customs, ecos, fiscal, kobis, kopis, lofin, permits, policydocs, policynews, subsidy, tourstat, transit
 from .config import EXTERNAL_APIS, ConfigError, external_key, external_key_status
 from .extbase import ExternalApiError, ExternalClient, numberize
 
@@ -126,6 +126,13 @@ KEY_GUIDES = {
         ],
         "link": transit.ROUTE_URL,
     },
+    "ecos": {
+        "steps": [
+            "한국은행 경제통계시스템 Open API(https://ecos.bok.or.kr/api/)에서 '인증키 신청'을 누르고 약관에 동의한 뒤 필수 항목을 적습니다(무료).",
+            "받은 키를 아래 where_to_put 위치의 ECOS_API_KEY에 넣고 Claude를 다시 시작합니다.",
+        ],
+        "link": ecos.KEY_URL,
+    },
     "lofin": {
         "steps": [
             "지방재정365(https://www.lofin365.go.kr)에 로그인합니다.",
@@ -190,7 +197,7 @@ _state = _State()
 _CLASSES: dict[str, type[ExternalClient]] = {
     "kopis": kopis.KopisClient, "kobis": kobis.KobisClient, "datagokr": tourstat.TourStatClient,
     "customs": customs.CustomsClient, "permits": permits.PermitClient, "policynews": policynews.PolicyNewsClient, "lofin": lofin.LofinClient, "subsidy": subsidy.SubsidyClient,
-    "policydocs": policydocs.PolicyDocsClient, "company": company.CompanyClient, "transit": transit.TransitClient,
+    "policydocs": policydocs.PolicyDocsClient, "company": company.CompanyClient, "transit": transit.TransitClient, "ecos": ecos.EcosClient,
     "openfiscal": fiscal.FiscalClient, "assembly": assembly.AssemblyClient,
 }
 

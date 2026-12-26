@@ -37,7 +37,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-KEY_NAMES = ("MCST_API_KEY", "KOPIS_API_KEY", "KOBIS_API_KEY", "DATA_GO_KR_API_KEY", "OPENFISCAL_API_KEY", "ASSEMBLY_API_KEY", "LOFIN365_API_KEY")
+KEY_NAMES = ("MCST_API_KEY", "KOPIS_API_KEY", "KOBIS_API_KEY", "DATA_GO_KR_API_KEY", "OPENFISCAL_API_KEY", "ASSEMBLY_API_KEY", "LOFIN365_API_KEY", "ECOS_API_KEY")
 APP_NAME = "mcst-stat-mcp"
 DEFAULT_REGION = "asia-northeast3"  # 서울: 국내 공공 API와 가깝고 국내 IP로 나간다
 DEFAULT_SERVICE = "mcst-stat"

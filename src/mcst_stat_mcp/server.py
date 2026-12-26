@@ -18,7 +18,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
 from . import (
-    assembly_tools, citations, company_tools, customs_tools, emp_tools, ext_tools, fiscal_tools, lofin_tools, minutes_tools, permit_tools, policydocs_tools, policynews_tools, subsidy_tools, tour_tools, transit_tools, yearbook_tools,
+    assembly_tools, citations, company_tools, content_tools, customs_tools, emp_tools, ext_tools, fiscal_tools, lofin_tools, minutes_tools, permit_tools, policydocs_tools, policynews_tools, subsidy_tools, tour_tools, transit_tools, yearbook_tools,
 )
 from .citations import CitedServer, SourceLog
 from .client import McstApiError, McstClient
@@ -80,6 +80,8 @@ mcp = CitedServer(
         "국회 위원회 회의록은 minutes_search(안건·위원회·날짜), 공청회·국정감사 회의록은 minutes_hearing_audit으로 찾는다. "
         "회의록 도구는 목록과 PDF 링크만 주므로 발언 내용을 추측해 답하지 않는다. "
         "품목(HS코드)별·국가별 수출입 금액은 관세청 trade_by_country로 조회한다. 물품만 센 통계라 콘텐츠산업 수출액으로 쓰지 않는다. "
+        "음반·응원도구·포토카드·영상물·책·잡지·게임용품처럼 콘텐츠 분야 상품의 품목번호는 content_trade_codes(코드북), 분류별 수출입은 content_goods_trade로 조회한다. "
+        "게임·음악·방송·저작권 같은 콘텐츠 분야 서비스 무역은 content_service_trade(한국은행 지식서비스 무역통계)로 조회한다. 상품과 서비스 금액을 더하지 않고, 콘텐츠산업별 값은 수출만 쓴다. "
         "공연장·박물관·관광숙박·여행업·게임·영화·출판·체육시설 등 업종별 인허가 건수와 개별 시설은 행정안전부 인허가 자료로 조회한다: "
         "permit_types(업종 찾기) → permit_stats(상태·시도·연도별 건수), permit_search(시설 찾기). 인허가 건수는 사업체 수와 다르다는 cautions를 함께 알린다. "
         "시도·시군구의 예산·결산·재정지표(축제경비, 문화및관광 분야 예산, 재정자립도 등)는 지방재정365로 조회한다: "
@@ -91,8 +93,8 @@ mcp = CitedServer(
         "국내외 정책보고서는 policy_docs(국립세종도서관)로 찾는다. 목록만 있으므로 보고서 내용을 추측하지 않고 원문 링크를 준다. "
         "기업의 매출·이익·부채는 company_search(회사 찾기) → company_finance(연도별 비교)로 조회한다. 산업 전체 규모나 투자 조언에 쓰지 않는다. "
         "시군구 사이의 대중교통 이동은 transit_routes, 읍면동별 이용 인원은 transit_passengers로 조회한다. 교통카드 기록이라 관광객·관람객 수로 해석하지 않는다. "
-        "KOPIS·KOBIS·공공데이터포털·열린재정·열린국회정보 키가 없다는 오류가 나면 get_api_key_guide의 other_apis로 안내한다. "
-        "문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원·기획재정부·한국재정정보원·고용노동부·한국고용정보원·국회사무처·관세청·행정안전부·한국문화예술위원회·국립세종도서관·금융위원회·국토교통부와 무관한 비공식 도구이다."
+        "KOPIS·KOBIS·공공데이터포털·열린재정·열린국회정보·한국은행 키가 없다는 오류가 나면 get_api_key_guide의 other_apis로 안내한다. "
+        "문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원·기획재정부·한국재정정보원·고용노동부·한국고용정보원·국회사무처·관세청·행정안전부·한국문화예술위원회·국립세종도서관·금융위원회·국토교통부·한국은행과 무관한 비공식 도구이다."
     ),
     lifespan=_lifespan,
     source_log=SourceLog(),
@@ -692,6 +694,7 @@ emp_tools.register(mcp)
 assembly_tools.register(mcp)
 minutes_tools.register(mcp)
 customs_tools.register(mcp)
+content_tools.register(mcp)
 permit_tools.register(mcp)
 policynews_tools.register(mcp)
 lofin_tools.register(mcp)

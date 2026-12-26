@@ -63,6 +63,8 @@ Requires your own API key from the portal (not needed for the microdata tools). 
 - "2015년부터 연극 공연 건수가 어떻게 변했어?" (문예연감)
 - "관광 분야 일본 정책보고서 찾아줘" (국립세종도서관)
 - "하이브, JYP, SM의 최근 5년 매출과 영업이익 비교해 줘" (금융위원회)
+- "콘텐츠 분야 품목 코드북 보여줘", "2026년 상반기 음반물 수출을 나라별로 알려줘" (관세청)
+- "게임산업과 음악산업의 서비스 수출이 어떻게 변했어?" (한국은행)
 - "서울에서 춘천으로 대중교통 이동이 얼마나 돼?" (국토교통부 교통카드)
 - (원천데이터) "원천데이터 적재해 줘" → "공연시설 2024 데이터에서 시설유형별 운영주체 비율 보여줘"
 
@@ -102,6 +104,8 @@ Requires your own API key from the portal (not needed for the microdata tools). 
 | 영화 박스오피스·영화 정보 | [KOBIS Open API](https://www.kobis.or.kr/kobisopenapi/homepg/main/main.do) → 키 발급/관리 |
 | 외래관광객·국민 해외관광객·관광수지 | [공공데이터포털](https://www.data.go.kr)에서 '한국문화관광연구원_출입국관광통계서비스_GW' 활용신청 |
 | 품목별·국가별 수출입 | 공공데이터포털에서 [관세청_품목별 국가별 수출입실적(GW)](https://www.data.go.kr/data/15100475/openapi.do) 활용신청(키는 위와 같음, 신청은 따로. 이름이 비슷한 '국가별 수출입실적'이 아님) |
+| 콘텐츠 분야 상품 수출입 | 위와 같은 신청 하나로 됨. 품목 코드북은 키 없이 봄 |
+| 콘텐츠 분야 서비스 무역 | [한국은행 Open API](https://ecos.bok.or.kr/api/) → 인증키 신청 |
 | 예산·결산 등 재정 | [열린재정](https://www.openfiscaldata.go.kr) → OPEN API → 인증키 발급 |
 | 시도·시군구 재정 | [지방재정365](https://www.lofin365.go.kr) 로그인 → 재정 데이터셋 → OpenApi의 인증키 신청 |
 | 국고보조금 | 공공데이터포털에서 [기획예산처_국고보조금 정보](https://www.data.go.kr/data/15097584/openapi.do) 활용신청(키는 출입국관광통계와 같음) |
