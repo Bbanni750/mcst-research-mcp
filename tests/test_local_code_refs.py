@@ -294,3 +294,20 @@ def test_mean_of_amounts_with_bracket_codes(tmp_path):
     store = _fake_store(tmp_path, [("Q1", "소득", "코드형")], SCALE, lines)
     store.load()
     assert store.query("가짜조사-2024", "Q1", stat="mean")["results"][0]["mean"] == 300
+
+
+def test_known_label_error_fixed_only_when_wrong():
+    """예술인실태조사 2024 권역: 틀린 정의서일 때만 바로잡고, 고쳐진 정의서나 다른 연도는 그대로 둔다."""
+    wrong, right = codebook.KNOWN_LABEL_ERRORS[("예술인실태조사-2024조사", "BAN02")]
+
+    def var(codes):
+        return codebook.Variable(name="BAN02", label="[통계]권역", codes=dict(codes))
+
+    v = var(wrong)
+    notes = codebook.fix_known_labels("예술인실태조사-2024조사", [v])
+    assert v.codes == right and v.codes["2"] == "경상권" and len(notes) == 1
+    v = var(right)
+    assert codebook.fix_known_labels("예술인실태조사-2024조사", [v]) == [] and v.codes == right
+    v = var(wrong)
+    assert codebook.fix_known_labels("예술인실태조사-2021조사", [v]) == [] and v.codes == wrong
+    assert codebook.label_fix_mark("예술인실태조사-2024조사") and codebook.label_fix_mark("예술인실태조사-2021조사") == ""

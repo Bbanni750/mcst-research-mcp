@@ -8,6 +8,7 @@ MDSS Open API 항목조회 응답(항목ID·항목명·변수명·코드값·코
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections import Counter
 from dataclasses import dataclass, field
@@ -662,6 +663,35 @@ def align_question_numbers(variables: list[Variable], columns: list[str]) -> lis
         if name.casefold() in have and name.casefold() not in known:
             notes.append(f"항목정의서의 {v.name}('{v.label}')은 문항 번호에 맞춰 데이터의 {name}에 붙였습니다.")
             v.name = name
+    return notes
+
+
+# 항목정의서의 코드명이 데이터와 다른 것으로 확인된 곳: (데이터셋, 변수) → (정의서의 틀린 이름, 바른 이름)
+# 예술인실태조사 2024 권역: 거주 시도(DQ2_1_1)와 맞대어 보고, 문화셈터 공표값(STBL-1028115 권역별)과도 맞춰 확인(2026-12-26).
+# 2021년 조사는 정의서와 데이터가 같으므로 손대지 않는다.
+KNOWN_LABEL_ERRORS: dict[tuple[str, str], tuple[dict[str, str], dict[str, str]]] = {
+    ("예술인실태조사-2024조사", "BAN02"): (
+        {"1": "서울", "2": "인천/경기", "3": "경상권", "4": "강원/충청권", "5": "광주/전라권"},
+        {"1": "서울", "2": "경상권", "3": "광주/전라/제주", "4": "인천/경기", "5": "강원/충청권"},
+    ),
+}
+
+
+def label_fix_mark(dataset_id: str) -> str:
+    """바로잡은 데이터셋의 지문에 붙이는 표시. 이미 적재한 사람도 이 데이터셋만 다시 읽게 한다."""
+    fixes = sorted((v, sorted(right.items())) for (d, v), (_, right) in KNOWN_LABEL_ERRORS.items() if d == dataset_id)
+    return "f" + hashlib.sha1(repr(fixes).encode("utf-8")).hexdigest()[:6] if fixes else ""
+
+
+def fix_known_labels(dataset_id: str, variables: list[Variable]) -> list[str]:
+    """확인된 코드명 오류를 바로잡는다. 정의서가 나중에 고쳐졌을 수 있어, 틀린 이름과 똑같을 때만 바꾼다."""
+    notes = []
+    for v in variables:
+        wrong, right = KNOWN_LABEL_ERRORS.get((dataset_id, v.name.upper()), ({}, {}))
+        if wrong and v.codes == wrong:
+            v.codes = dict(right)
+            notes.append(f"항목정의서의 {v.name}('{v.label}') 코드명이 데이터와 달라 바로잡았습니다: "
+                         + ", ".join(f"{k}={n}" for k, n in right.items()) + ". 원본 항목정의서와 이름이 다릅니다.")
     return notes
 
 

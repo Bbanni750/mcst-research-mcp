@@ -27,7 +27,7 @@ import duckdb
 from ..config import INSTALL_MARKER, LocalSettings, installed_as_extension
 from ..source import CONTACT
 from .cautions import CAUTION_FILE, Caution, CautionError, read_cautions, split_variables
-from .codebook import CodebookError, Variable, align_question_numbers, norm_code, read_codebook
+from .codebook import CodebookError, Variable, align_question_numbers, fix_known_labels, label_fix_mark, norm_code, read_codebook
 from .datafile import DataFileError, duckdb_delimiter, sniff, transcode
 from .files import FilePair, fingerprint, pair_files, scan_folder
 
@@ -391,7 +391,7 @@ class LocalStore:
             return entry
         assert pair.codebook and pair.data
         try:
-            fps = (f"p{PARSER_VERSION}:{fingerprint(pair.codebook.path)}", fingerprint(pair.data.path))
+            fps = (f"p{PARSER_VERSION}{label_fix_mark(pair.dataset_id)}:{fingerprint(pair.codebook.path)}", fingerprint(pair.data.path))
         except OSError as e:
             entry.update(status="failed", message=f"파일을 읽지 못했습니다({type(e).__name__}).")
             return entry
@@ -472,6 +472,7 @@ class LocalStore:
                 row_count = con.execute(f"SELECT count(*) FROM {qi(table)}").fetchone()[0]
                 col_map = {c.casefold(): c for c in columns}
                 cb.warnings.extend(align_question_numbers(cb.variables, columns))
+                cb.warnings.extend(fix_known_labels(pair.dataset_id, cb.variables))
                 weight = detect_weight(cb.variables, set(col_map))
                 mismatched = self._check_codes(con, table, cb.variables, col_map)
                 if mismatched:
