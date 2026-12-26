@@ -59,6 +59,12 @@ class EcosClient(ExternalClient):
     PROVIDER = "한국은행 ECOS"
     BASE_URL = "https://ecos.bok.or.kr/api/"
     PAGE = 1000
+    TIMEOUT = 90.0  # 기업경영분석(503Y001 등)은 몇 줄만 받아도 응답에 30~50초가 걸린다(2026-12-26 확인)
+    DATA_BUDGET = 60.0  # 수치를 여러 쪽 받을 때 이 시간이 지나면 더 받지 않는다
+
+    def __init__(self, api_key: str, **options: Any) -> None:
+        options.setdefault("timeout", self.TIMEOUT)
+        super().__init__(api_key, **options)
 
     async def _fetch(self, path: str, params: dict[str, str], operation: str) -> httpx2.Response:
         # 인증키는 부르기 직전에만 주소에 넣는다(캐시 이름과 기록에는 {key} 그대로 남는다)
@@ -93,13 +99,15 @@ class EcosClient(ExternalClient):
         num = lambda v: v if isinstance(v, (int, float)) else None  # noqa: E731
         return [{"code": r["ITEM_CODE2"], "name": r["ITEM_NAME2"].strip(), "period": r["TIME"], "value": num(to_number(r["DATA_VALUE"])), "unit": r["UNIT_NAME"]} for r in rows]
 
-    async def _all(self, head: str, tail: str, operation: str, most: int) -> dict[str, Any]:
+    async def _all(self, head: str, tail: str, operation: str, most: int, budget: float | None = None) -> dict[str, Any]:
+        """여러 쪽을 이어 받는다. budget(초)을 넘기면 받은 데까지만 돌려준다"""
         rows: list[dict[str, Any]] = []
+        began = self._monotonic()
         while True:
             a = len(rows) + 1
             got = await self._request(f"{head}/{{key}}/json/kr/{a}/{a + self.PAGE - 1}/{tail}", {}, operation)
             rows += got["rows"]
-            if len(rows) >= min(got["total"], most) or not got["rows"]:
+            if len(rows) >= min(got["total"], most) or not got["rows"] or (budget is not None and self._monotonic() - began > budget):
                 return {"rows": rows, "total": got["total"]}
 
     async def items(self, table: str) -> list[dict[str, Any]]:
@@ -110,9 +118,9 @@ class EcosClient(ExternalClient):
         return got["rows"]
 
     async def data(self, table: str, cycle: str, start: str, end: str, path: list[str]) -> dict[str, Any]:
-        """수치 {rows, total}. path는 나눔 기준 순서의 항목 코드('?'는 모두)이고 많으면 MAX_ROWS까지만 읽는다."""
+        """수치 {rows, total}. path는 나눔 기준 순서의 항목 코드('?'는 모두)이고 많으면 MAX_ROWS까지만, 느리면 DATA_BUDGET까지만 읽는다."""
         tail = "/".join([table, cycle, start, end, *("?" if p == "?" else quote(p, safe="") for p in path)])
-        return await self._all("StatisticSearch", tail.replace("?", "%3F"), table, MAX_ROWS)
+        return await self._all("StatisticSearch", tail.replace("?", "%3F"), table, MAX_ROWS, self.DATA_BUDGET)
 
     async def verify_key(self) -> None:
         self._parse("키 확인", await self._fetch("StatisticSearch/{key}/json/kr/1/1/304Y106/A/2024/2024/AA0200/ISF0100", {}, "키 확인"))

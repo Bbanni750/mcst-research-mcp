@@ -63,6 +63,10 @@ def groups_of(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [out[k] for k in sorted(out, key=lambda k: (len(k), k))]
 
 
+def empty_note(t: dict[str, Any]) -> str:
+    return f"한국은행이 {t['id']} '{t['name']}'의 자료를 주지 않습니다(통계표 목록에는 있으나 항목이 비어 있음). econ_search로 비슷한 통계표를 찾아보세요."
+
+
 def cycles_of(groups: list[dict[str, Any]]) -> dict[str, tuple[str, str]]:
     span: dict[str, tuple[str, str]] = {}
     for i in (groups[0]["items"].values() if groups else ()):
@@ -134,7 +138,7 @@ def register(mcp: MCPServer) -> None:
                 hit = [{"code": c, "name": i["name"], "parent": i["parent"] or None, "unit": i["unit"] or None} for c, i in g["items"].items() if k in re.sub(r"\s", "", i["name"]).lower()]
                 shown.append({"group": g["name"], "total": len(g["items"]), "matched": len(hit), "items": hit[:n]})
             return {"table": t["id"], "name": t["name"], "path": t["path"], "cycles": [{"cycle": c, "name": CYCLES.get(c, c), "from": a, "to": b} for c, (a, b) in cycles_of(groups).items()], "groups": shown,
-                    "unit_note": UNIT_NOTE, "source": econ_source(t), "next_step": "econ_get_data(table, items=[항목 이름이나 코드], cycle, start, end)로 수치를 받습니다."}
+                    "unit_note": UNIT_NOTE, "source": econ_source(t), "next_step": "econ_get_data(table, items=[항목 이름이나 코드], cycle, start, end)로 수치를 받습니다." if groups else empty_note(t)}
 
         return await _guard(run)
 
@@ -155,7 +159,7 @@ def register(mcp: MCPServer) -> None:
             groups = groups_of(await client.items(t["id"]))
             span = cycles_of(groups)
             if not span:
-                raise ToolError(f"{t['id']} {t['name']}에는 지금 조회할 수 있는 항목이 없습니다.")
+                raise ToolError(empty_note(t))
             c = {v: k for k, v in CYCLES.items()}.get(str(cycle or "").strip(), str(cycle or "").strip().upper()) or next(iter(span))
             if c not in span or c not in CYCLES:
                 raise ToolError(f"{t['id']}에는 '{cycle}' 자료가 없습니다. 있는 주기: " + ", ".join(CYCLES.get(x, x) for x in span))

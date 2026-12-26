@@ -110,6 +110,33 @@ async def test_econ_errors_help():
         assert r.is_error and text in r.content[0].text, args
 
 
+@pytest.mark.anyio
+async def test_econ_empty_table_is_explained():
+    def empty(request):
+        return httpx2.Response(200, json={"RESULT": {"CODE": "INFO-200", "MESSAGE": "해당하는 데이터가 없습니다."}})
+
+    r = (await call("econ_describe", {"table": "903Y205"}, "ecos", empty)).structured_content
+    assert r["groups"] == [] and "자료를 주지 않습니다" in r["next_step"]
+    e = await call("econ_get_data", {"table": "903Y205"}, "ecos", empty)
+    assert e.is_error and "자료를 주지 않습니다" in e.content[0].text
+
+
+@pytest.mark.anyio
+async def test_ecos_waits_longer_and_stops_in_time():
+    clock = [0.0]
+
+    def slow(request):  # 한 쪽에 40초 걸리는 큰 표
+        clock[0] += 40
+        first = int(request.url.path.split("/")[6])
+        return httpx2.Response(200, json={"StatisticSearch": {"list_total_count": 5000, "row": [{"TIME": str(first + n)} for n in range(1000)]}})
+
+    c = ecos.EcosClient(KEY, transport=httpx2.MockTransport(slow), min_interval=0, monotonic=lambda: clock[0])
+    assert c._http.timeout.read == 90
+    got = await c.data("503Y001", "A", "2024", "2025", [])
+    assert len(got["rows"]) == 2000 and got["total"] == 5000  # 60초를 넘긴 둘째 쪽에서 멈춤
+    await c.aclose()
+
+
 def test_period():
     p = econ_tools.period
     assert [p("2024", "Q"), p("2024", "Q", True), p("2024년 3분기", "Q"), p("2024-02-03", "D"), p("2024 하반기", "S"), p("2024-02", "D", True), p("2024", "M", True)] == ["2024Q1", "2024Q4", "2024Q3", "20240203", "2024S2", "20240231", "202412"]
