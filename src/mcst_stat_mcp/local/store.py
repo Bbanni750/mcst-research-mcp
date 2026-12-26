@@ -653,6 +653,38 @@ class LocalStore:
             ),
         }
 
+    def find_variables(self, words: list[str], limit: int = 5) -> dict[str, Any]:
+        """항목명에 낱말이 모두 들어 있는 문항. 같은 조사·같은 이름은 하나로 묶고 있는 연도를 함께 준다."""
+        with _DB_LOCK:
+            if not self.settings.db_path.is_file():
+                return {"matched": 0, "datasets": []}
+            con = self._connect(write=False)
+            try:
+                rows = con.execute(
+                    "SELECT d.dataset_id, d.survey, d.part, d.year, v.var_name, v.label FROM _variables v JOIN _datasets d USING (dataset_id) "
+                    "WHERE v.column_name IS NOT NULL ORDER BY d.dataset_id DESC, v.ord"
+                ).fetchall()
+            finally:
+                con.close()
+        want = [w for w in (_squash(x) for x in words) if w]
+        found: dict[tuple[str, str], dict[str, Any]] = {}
+        for ds, survey, part, _, var, label in rows:
+            text = _squash(f"{survey} {part or ''} {label or ''}")
+            if not all(w in text for w in want) or not any(w in _squash(label or "") for w in want):
+                continue
+            hit = found.setdefault((f"{survey} {part or ''}".strip(), _squash(label or "")), {
+                "name": label, "path": f"{survey}{' > ' + part if part else ''}", "tool": "query_local_dataset", "args": {"dataset_id": ds, "target": var}, "in_datasets": []})
+            if ds not in hit["in_datasets"]:
+                hit["in_datasets"].append(ds)
+
+        def apart(h: dict[str, Any]) -> bool:
+            """낱말이 다른 말 속에 우연히 들어간 것('연가저축제'의 '축제')은 뒤로 보낸다."""
+            parts = re.split(r"[\W_]+", f"{h['name'] or ''} {h['path']}")
+            return all(any(p.lower().startswith(w) for p in parts) for w in want)
+
+        hits = sorted(found.values(), key=lambda h: (not apart(h), -len(h["in_datasets"]), len(h["name"] or "")))
+        return {"matched": len(hits), "datasets": [{**h, "in_datasets": h["in_datasets"][:10]} for h in hits[:limit]]}
+
     # ---- 집계 ----
 
     def query(

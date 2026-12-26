@@ -18,7 +18,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
 from . import (
-    assembly_tools, citations, company_tools, content_tools, customs_tools, emp_tools, ext_tools, fiscal_tools, lofin_tools, minutes_tools, permit_tools, policydocs_tools, policynews_tools, subsidy_tools, tour_tools, transit_tools, yearbook_tools,
+    assembly_open_tools, assembly_tools, citations, company_tools, content_tools, customs_tools, dataset_tools, econ_tools, emp_tools, ext_tools, fiscal_tools, lofin_tools, minutes_tools, permit_tools, policydocs_tools, policynews_tools, subsidy_tools, tour_tools, transit_tools, yearbook_tools,
 )
 from .citations import CitedServer, SourceLog
 from .client import McstApiError, McstClient
@@ -58,6 +58,7 @@ mcp = CitedServer(
     ),
     instructions=(
         citations.INSTRUCTIONS +
+        "[자료 찾기] 어느 기관에 자료가 있는지 모르거나 여러 기관의 자료가 필요하면 find_datasets로 먼저 찾고, 결과의 tool과 args로 이어서 조회한다. "
         "문화체육관광부 문화셈터의 승인통계 통계표를 찾아보고 수치를 조회한다. "
         "처음에는 list_stat_categories로 분야·통계 목록을 보고, browse_stat_tree로 분류를 내려가며 통계표를 찾는다. "
         "수치를 답할 때는 도구가 돌려준 출처(통계명, 통계표 ID, 기준연도, 링크)를 함께 밝힌다. "
@@ -82,6 +83,8 @@ mcp = CitedServer(
         "품목(HS코드)별·국가별 수출입 금액은 관세청 trade_by_country로 조회한다. 물품만 센 통계라 콘텐츠산업 수출액으로 쓰지 않는다. "
         "음반·응원도구·포토카드·영상물·책·잡지·게임용품처럼 콘텐츠 분야 상품의 품목번호는 content_trade_codes(코드북), 분류별 수출입은 content_goods_trade로 조회한다. "
         "게임·음악·방송·저작권 같은 콘텐츠 분야 서비스 무역은 content_service_trade(한국은행 지식서비스 무역통계)로 조회한다. 상품과 서비스 금액을 더하지 않고, 콘텐츠산업별 값은 수출만 쓴다. "
+        "물가·소비자동향·서비스업 생산·국민계정·환율 같은 경제 배경 자료는 한국은행 econ_search → econ_describe → econ_get_data로 조회한다. "
+        "의안·회의록이 아닌 국회 자료(의원, 표결, 제안이유, 국회 소속기관 보고서)는 assembly_search → assembly_describe → assembly_get_data로 조회한다. "
         "공연장·박물관·관광숙박·여행업·게임·영화·출판·체육시설 등 업종별 인허가 건수와 개별 시설은 행정안전부 인허가 자료로 조회한다: "
         "permit_types(업종 찾기) → permit_stats(상태·시도·연도별 건수), permit_search(시설 찾기). 인허가 건수는 사업체 수와 다르다는 cautions를 함께 알린다. "
         "시도·시군구의 예산·결산·재정지표(축제경비, 문화및관광 분야 예산, 재정자립도 등)는 지방재정365로 조회한다: "
@@ -692,9 +695,11 @@ tour_tools.register(mcp)
 fiscal_tools.register(mcp)
 emp_tools.register(mcp)
 assembly_tools.register(mcp)
+assembly_open_tools.register(mcp)
 minutes_tools.register(mcp)
 customs_tools.register(mcp)
 content_tools.register(mcp)
+econ_tools.register(mcp)
 permit_tools.register(mcp)
 policynews_tools.register(mcp)
 lofin_tools.register(mcp)
@@ -703,6 +708,7 @@ policydocs_tools.register(mcp)
 company_tools.register(mcp)
 transit_tools.register(mcp)
 yearbook_tools.register(mcp, LOCAL_READ_ONLY)
+dataset_tools.register(mcp, LOCAL_READ_ONLY, lambda: get_local_store())
 citations.register(mcp, LOCAL_READ_ONLY)
 
 

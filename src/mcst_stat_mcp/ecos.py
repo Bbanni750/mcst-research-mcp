@@ -1,4 +1,4 @@
-"""한국은행 경제통계시스템(ECOS) Open API: 지식서비스 무역통계.
+"""한국은행 경제통계시스템(ECOS) Open API. 지식서비스 무역통계(series)와 모든 통계표(items, data)를 부른다.
 
 명세: https://ecos.bok.or.kr/api/#/DevGuide/StatisticalCodeSearch (2026-12-26 실제 호출로 확인)
 - 요청: https://ecos.bok.or.kr/api/StatisticSearch/{인증키}/json/kr/{시작 줄}/{끝 줄}/{통계표}/{주기 A·S·Q}/{시작}/{끝}/{수지·수출·수입}/{항목}
@@ -11,7 +11,10 @@
 from __future__ import annotations
 
 import json
+from functools import lru_cache
+from importlib import resources
 from typing import Any
+from urllib.parse import quote
 
 import httpx2
 
@@ -34,6 +37,24 @@ MESSAGES = {
 }
 
 
+MAX_ROWS = 10000  # 한 번 조회에서 읽는 가장 많은 줄
+
+
+@lru_cache(maxsize=1)
+def catalog() -> dict[str, Any]:
+    return json.loads(resources.files("mcst_stat_mcp").joinpath("data/ecos_catalog.json").read_text("utf-8"))
+
+
+def find(table: str) -> dict[str, Any] | None:
+    k = str(table or "").strip().upper()
+    return next((t for t in catalog()["tables"] if t["id"] == k), None)
+
+
+def number(v: Any) -> int | float | None:
+    n = to_number(v)
+    return n if isinstance(n, (int, float)) else None
+
+
 class EcosClient(ExternalClient):
     PROVIDER = "한국은행 ECOS"
     BASE_URL = "https://ecos.bok.or.kr/api/"
@@ -51,7 +72,7 @@ class EcosClient(ExternalClient):
                 if code == "INFO-200":
                     return {"rows": [], "total": 0}
                 raise self._error(code, MESSAGES.get(code) or "한국은행이 요청을 받지 않았습니다. 기간과 항목을 확인해 주세요.", operation)
-            d = data["StatisticSearch"]
+            d = data.get("StatisticSearch") or data["StatisticItemList"]
             return {"rows": d["row"], "total": int(d["list_total_count"])}
         except ExternalApiError:
             raise
@@ -71,6 +92,27 @@ class EcosClient(ExternalClient):
             raise self._error("COUNT", "한국은행 자료를 끝까지 받지 못했습니다. 다시 시도해 주세요.", table)
         num = lambda v: v if isinstance(v, (int, float)) else None  # noqa: E731
         return [{"code": r["ITEM_CODE2"], "name": r["ITEM_NAME2"].strip(), "period": r["TIME"], "value": num(to_number(r["DATA_VALUE"])), "unit": r["UNIT_NAME"]} for r in rows]
+
+    async def _all(self, head: str, tail: str, operation: str, most: int) -> dict[str, Any]:
+        rows: list[dict[str, Any]] = []
+        while True:
+            a = len(rows) + 1
+            got = await self._request(f"{head}/{{key}}/json/kr/{a}/{a + self.PAGE - 1}/{tail}", {}, operation)
+            rows += got["rows"]
+            if len(rows) >= min(got["total"], most) or not got["rows"]:
+                return {"rows": rows, "total": got["total"]}
+
+    async def items(self, table: str) -> list[dict[str, Any]]:
+        """통계표의 항목 목록. 끝까지 받지 못하면 오류"""
+        got = await self._all("StatisticItemList", table, table, 100_000)
+        if len(got["rows"]) != got["total"]:
+            raise self._error("COUNT", "한국은행 항목 목록을 끝까지 받지 못했습니다. 다시 시도해 주세요.", table)
+        return got["rows"]
+
+    async def data(self, table: str, cycle: str, start: str, end: str, path: list[str]) -> dict[str, Any]:
+        """수치 {rows, total}. path는 나눔 기준 순서의 항목 코드('?'는 모두)이고 많으면 MAX_ROWS까지만 읽는다."""
+        tail = "/".join([table, cycle, start, end, *("?" if p == "?" else quote(p, safe="") for p in path)])
+        return await self._all("StatisticSearch", tail.replace("?", "%3F"), table, MAX_ROWS)
 
     async def verify_key(self) -> None:
         self._parse("키 확인", await self._fetch("StatisticSearch/{key}/json/kr/1/1/304Y106/A/2024/2024/AA0200/ISF0100", {}, "키 확인"))
