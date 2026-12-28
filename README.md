@@ -42,6 +42,10 @@ Requires your own API key from the portal (not needed for the microdata tools). 
 | `culture_facilities` | 박물관·미술관·도서관·문예회관 등 문화시설 (전국문화기반시설총람) |
 | `sports_fund` | 국민체육진흥기금 지원실적과 예산 |
 | `airport_passengers` | 공항 시간대별 탑승객 (한국공항공사) |
+| `holidays` | 공휴일, 달마다 쉬는 날 수, 연휴 (한국천문연구원, 2004~2028년). 활용신청 필요 |
+| `weather_history` | 지난 날씨를 날·달·해마다 (기상청 관측소 97곳). 활용신청 필요 |
+| `population_by_age` | 시도·시군구·읍면동의 성별·나이별 주민등록 인구 (행정안전부, 2022년 10월부터). 활용신청 필요 |
+| `pension_workplaces` | 회사의 국민연금 가입자 수와 최근 12개월 흐름 (국민연금공단). 업종 전체는 볼 수 없음. 활용신청 필요 |
 | `game_ratings` | 게임 등급분류 (게임물관리위원회, 인증키 없음) |
 | `find_datasets` | **통합 찾기:** 어느 기관에 자료가 있는지 모를 때 한 번에 찾기 |
 | `econ_*` (3개) | 한국은행 통계표 636개 찾기와 조회 (소비자물가, 소비자동향, 서비스업 생산 등) |
@@ -164,7 +168,7 @@ Requires your own API key from the portal (not needed for the microdata tools). 
    }
    ```
    - `MCST_DATA_DIR`은 원천데이터를 쓸 때만 필요합니다(비우면 `문서\mcst-data`).
-   - 특정 버전에 고정하려면 주소 끝에 `@v0.13.0`처럼 버전을 붙입니다.
+   - 특정 버전에 고정하려면 주소 끝에 `@v0.14.0`처럼 버전을 붙입니다.
    - Windows에서 Claude Desktop이 `uvx`를 찾지 못하면 `command`에 전체 경로를 넣으세요. 경로는 PowerShell에서 `(Get-Command uvx).Source`로 확인할 수 있습니다(JSON 안에서는 `\`를 `\\`로 씁니다).
 3. Claude Desktop을 **완전히 종료**(트레이 아이콘까지)했다가 다시 켭니다. 새 대화의 도구 목록에 `mcst-stat`이 보이면 연결된 것입니다.
 4. "문화셈터 키 상태 확인해 줘"라고 물어 키가 정상인지 확인할 수 있습니다.

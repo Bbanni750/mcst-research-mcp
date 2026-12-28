@@ -183,6 +183,7 @@ def speaker(label: str) -> dict[str, Any] | None:
 
 
 def plain(s: str) -> str:
+    s = re.sub(r"<(script|style)\b.*?</\1>", "", s, flags=re.S | re.I)
     s = re.sub(r"<(?:br|/p|/div|/li|/tr|hr)\b[^>]*>", "\n", s, flags=re.I)
     s = html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")
     return "\n".join(x for x in (re.sub(r"\s+", " ", y).strip() for y in s.split("\n")) if x)
@@ -262,6 +263,8 @@ def speeches(raw: str) -> list[dict[str, Any]]:
         pairs = [(a, "\n".join(x for x in (re.sub(r"[ \t\r]+", " ", y).strip() for y in b.split("\n")) if x)) for a, b in p.out]
     out: list[dict[str, Any]] = []
     for label, text in pairs:
+        if (m := re.match(r"^([^:]{3,40}?)\s*:\s*(\S.*)$", label, re.S)) and speaker(m[1]) and speaker(label):  # '관광국장 홍가짜: 아닙니다.'가 통째로 이름 칸에 든 경우
+            label, text = m[1], (m[2] + "\n" + text).strip()
         who = speaker(label)
         if who is None:
             if out and len(label) > 60:  # 발언 안에서 ○로 시작한 긴 글

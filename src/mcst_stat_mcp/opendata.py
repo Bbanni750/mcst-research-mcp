@@ -25,12 +25,15 @@ from .transit import LONG
 
 PORTAL = "https://www.data.go.kr/data/{}/openapi.do"
 KTO = "B551011/"
+EXTRA = {"B090041": {"_type": "json"}, "1360000": {"dataType": "JSON"}, "1741000": {"type": "json"}, "B552015": {"dataType": "json"}}  # JSON을 달라는 인자 이름이 기관마다 다르다
 # 자료 이름: (포털 번호, 포털에 적힌 이름)
 DATASETS = {
     "지역별 방문자 수": ("15101972", "한국관광공사_빅데이터_지역별 방문자수_GW"), "관광 수요 강도": ("15151868", "한국관광공사_지역별 관광 수요 강도"), "관광 자원 수요": ("15152138", "한국관광공사_지역별 관광 자원 수요"),
     "관광 다양성": ("15151365", "한국관광공사_지역별 관광 다양성"), "관광지 집중률 예측": ("15128555", "한국관광공사_관광지 집중률 방문자 추이 예측 정보"), "연관 관광지": ("15128560", "한국관광공사_관광지별 연관 관광지 정보"),
     "문화기반시설총람": ("15125097", "한국문화정보원_전국문화기반시설총람 정보 조회서비스"), "체육기금 지원": ("15107664", "서울올림픽기념국민체육진흥공단_국민체육진흥기금 지원 정보_GW"),
-    "체육기금 실적": ("15107662", "서울올림픽기념국민체육진흥공단_국민체육진흥기금 종합지원실적지표 정보_GW"), "공항 탑승객": ("15167062", "한국공항공사_전국공항 시간대별 탑승승객 수 조회_GW"),
+    "체육기금 실적": ("15107662", "서울올림픽기념국민체육진흥공단_국민체육진흥기금 종합지원실적지표 정보_GW"), "공휴일": ("15012690", "한국천문연구원_특일 정보"), "날씨": ("15059093", "기상청_지상(종관, ASOS) 일자료 조회서비스"),
+    "주민등록 인구": ("15108072", "행정안전부_행정동별(통반단위) 성/연령별 주민등록 인구수"), "국민연금 사업장": ("3046071", "국민연금공단_국민연금 가입 사업장 내역"),
+    "공항 탑승객": ("15167062", "한국공항공사_전국공항 시간대별 탑승승객 수 조회_GW"),
 }
 
 
@@ -116,6 +119,14 @@ class OpenDataClient(JsonClient):
             msg = str(data.get("resultMsg") or "")
             code = "AGAIN" if "DuplicateKey" in msg else str(data["resultCode"])
             raise self._error(code, "기관 서버의 일시 오류입니다. 다시 시도해 주세요." if code == "AGAIN" else f"API 오류: {msg.splitlines()[0][:120] if msg else code}", operation)
+        if isinstance(data, dict) and "head" in (data.get("Response") or {}):  # 행정안전부 인구: 틀이 head와 items뿐이다
+            head, items = data["Response"]["head"], data["Response"].get("items") or {}
+            code, rows = str(head.get("resultCode")), items.get("item") or [] if isinstance(items, dict) else []
+            if head.get("resultMsg") == "NODATA_ERROR":
+                return {"items": [], "total": 0}
+            if code.strip("0"):
+                raise self._error(code, f"API 오류: {head.get('resultMsg')}", operation)
+            return {"items": rows if isinstance(rows, list) else [rows], "total": int(head.get("totalCount") or 0)}
         body = (data.get("response") or {}).get("body") if isinstance(data, dict) else None
         if isinstance(body, dict) and "data" in body and "items" not in body:
             rows = body["data"] or []
@@ -124,7 +135,7 @@ class OpenDataClient(JsonClient):
 
     async def rows(self, dataset: str, path: str, params: dict[str, str], *, size: int, max_pages: int) -> dict[str, Any]:
         """{items, total, truncated}. 줄이 많아 원자료는 기억하지 않는다(도구가 계산한 결과만 기억한다)."""
-        extra = {"MobileOS": "ETC", "MobileApp": "research", "_type": "json"} if path.startswith(KTO) else {"type": "json"} if path.startswith("B551178/") else {"resultType": "json"} if path.startswith("B551014/") else {}
+        extra = {"MobileOS": "ETC", "MobileApp": "research", "_type": "json"} if path.startswith(KTO) else {"type": "json"} if path.startswith("B551178/") else {"resultType": "json"} if path.startswith("B551014/") else EXTRA.get(path.split("/")[0], {})
         items: list[dict[str, Any]] = []
         total = 0
         for p in range(1, max_pages + 1):

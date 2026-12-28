@@ -18,7 +18,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
 from . import (
-    assembly_open_tools, assembly_tools, citations, company_tools, content_tools, council_tools, customs_tools, dataset_tools, econ_tools, emp_tools, ext_tools, facility_tools, fiscal_tools, g2b_tools, game, lofin_tools, minutes_tools, permit_tools, policydocs_tools, policynews_tools, region_tools, subsidy_tools, tour_tools, transit_tools, yearbook_scan_tools, yearbook_tools,
+    assembly_open_tools, assembly_tools, background_tools, citations, company_tools, content_tools, council_tools, customs_tools, dataset_tools, econ_tools, emp_tools, ext_tools, facility_tools, fiscal_tools, g2b_tools, game, lofin_tools, minutes_tools, permit_tools, policydocs_tools, policynews_tools, region_tools, subsidy_tools, tour_tools, transit_tools, yearbook_scan_tools, yearbook_tools,
 )
 from .citations import CitedServer, SourceLog
 from .client import McstApiError, McstClient
@@ -74,6 +74,8 @@ mcp = CitedServer(
         "이 값은 출입국 기록 집계라 문화셈터의 외래관광객조사·국민여행조사(표본조사)와 다르니 어느 자료인지 구분해 밝힌다. "
         "시도·시군구의 방문자 수는 tour_region_visitors(이동통신 추정, 하루 평균으로 비교), 관광 수요 지표는 tour_region_index(지수), 관광지가 붐빌 날은 tour_spot_crowding(예측), 함께 찾는 관광지는 tour_related_spots로 조회한다. "
         "문화시설의 수·이용자·직원은 culture_facilities(총람), 국민체육진흥기금은 sports_fund, 공항 이용객은 airport_passengers, 게임 등급분류는 game_ratings로 조회한다. "
+        "공휴일과 달마다 쉬는 날 수는 holidays, 지난 날씨는 weather_history, 시도·시군구·읍면동의 성별·나이별 주민등록 인구는 population_by_age, 회사의 국민연금 가입자 수는 pension_workplaces로 조회한다. "
+        "방문자·관객의 변화를 공휴일이나 날씨 때문이라고 단정하지 않는다. "
         "예산·결산·세입·세출·국가채무 등 국가·지방 재정 수치는 열린재정 fiscal_* 도구로 조회한다: "
         "fiscal_search(데이터셋 찾기) → fiscal_describe(요청인자 확인) → fiscal_get_data(수치). "
         "열린재정 수치를 답할 때는 source.citation과 이용조건(source.license_note)을 밝힌다. "
@@ -102,7 +104,7 @@ mcp = CitedServer(
         "기업의 매출·이익·부채는 company_search(회사 찾기) → company_finance(연도별 비교)로 조회한다. 산업 전체 규모나 투자 조언에 쓰지 않는다. "
         "시군구 사이의 대중교통 이동은 transit_routes, 읍면동별 이용 인원은 transit_passengers로 조회한다. 교통카드 기록이라 관광객·관람객 수로 해석하지 않는다. "
         "KOPIS·KOBIS·공공데이터포털·열린재정·열린국회정보·한국은행·지방의정포털 키가 없다는 오류가 나면 get_api_key_guide의 other_apis로 안내한다. "
-        "문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원·기획재정부·한국재정정보원·고용노동부·한국고용정보원·국회사무처·관세청·행정안전부·한국문화예술위원회·국립세종도서관·금융위원회·국토교통부·한국은행·한국관광공사·한국문화정보원·국민체육진흥공단·한국공항공사·게임물관리위원회·조달청과 무관한 비공식 도구이다."
+        "문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원·기획재정부·한국재정정보원·고용노동부·한국고용정보원·국회사무처·관세청·행정안전부·한국문화예술위원회·국립세종도서관·금융위원회·국토교통부·한국은행·한국관광공사·한국문화정보원·국민체육진흥공단·한국공항공사·게임물관리위원회·조달청·기상청·한국천문연구원·국민연금공단과 무관한 비공식 도구이다."
     ),
     lifespan=_lifespan,
     source_log=SourceLog(),
@@ -715,6 +717,7 @@ policydocs_tools.register(mcp)
 company_tools.register(mcp)
 transit_tools.register(mcp)
 region_tools.register(mcp)
+background_tools.register(mcp)
 facility_tools.register(mcp)
 game.register(mcp)
 yearbook_tools.register(mcp, LOCAL_READ_ONLY)

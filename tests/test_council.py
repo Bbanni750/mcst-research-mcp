@@ -155,3 +155,9 @@ def test_council_names():
     one = lambda x: [i for i, _ in council.find_councils(x)]  # noqa: E731
     assert one("서울") == ["002001"] and one("전남광주") == ["065001"] and one("화성시의회") == ["031032"] and one("전라남도의회") == ["061001"] and len(one("중구")) > 3 and one("없는곳") == []
     assert len(council.councils()) == 245 and json.dumps(council.councils())
+
+
+def test_label_with_words_and_scripts():
+    s = council.speeches('<p><b>○관광국장 홍가짜: 아닙니다.</b></p><p><b>○김가짜 위원</b> 네.</p>')
+    assert [(x["speaker"], x["text"]) for x in s] == [("관광국장", "아닙니다."), ("김가짜 위원", "네.")]
+    assert council.plain("<script>let a = 1;</script><p>회의록</p>") == "회의록"
