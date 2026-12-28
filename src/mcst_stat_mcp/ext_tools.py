@@ -19,7 +19,7 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from . import assembly, company, customs, ecos, fiscal, kobis, kopis, lofin, opendata, permits, policydocs, policynews, subsidy, tourstat, transit
+from . import assembly, company, customs, ecos, fiscal, g2b, kobis, kopis, lofin, opendata, permits, policydocs, policynews, subsidy, tourstat, transit
 from .config import EXTERNAL_APIS, ConfigError, external_key, external_key_status
 from .extbase import ExternalApiError, ExternalClient, numberize
 
@@ -126,6 +126,13 @@ KEY_GUIDES = {
         ],
         "link": transit.ROUTE_URL,
     },
+    "g2b": {
+        "steps": [
+            "출입국관광통계와 같은 공공데이터포털 인증키(DATA_GO_KR_API_KEY)를 씁니다.",
+            "'조달청_나라장터 공공데이터개방표준서비스'를 활용신청합니다(무료, 자동승인).",
+        ],
+        "link": g2b.SITE_URL,
+    },
     "opendata": {
         "steps": [
             "출입국관광통계와 같은 공공데이터포털 인증키(DATA_GO_KR_API_KEY)를 씁니다.",
@@ -204,7 +211,7 @@ _state = _State()
 _CLASSES: dict[str, type[ExternalClient]] = {
     "kopis": kopis.KopisClient, "kobis": kobis.KobisClient, "datagokr": tourstat.TourStatClient,
     "customs": customs.CustomsClient, "permits": permits.PermitClient, "policynews": policynews.PolicyNewsClient, "lofin": lofin.LofinClient, "subsidy": subsidy.SubsidyClient,
-    "policydocs": policydocs.PolicyDocsClient, "company": company.CompanyClient, "transit": transit.TransitClient, "opendata": opendata.OpenDataClient, "ecos": ecos.EcosClient,
+    "policydocs": policydocs.PolicyDocsClient, "company": company.CompanyClient, "transit": transit.TransitClient, "opendata": opendata.OpenDataClient, "ecos": ecos.EcosClient, "g2b": g2b.G2bClient,
     "openfiscal": fiscal.FiscalClient, "assembly": assembly.AssemblyClient,
 }
 

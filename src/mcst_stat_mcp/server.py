@@ -18,7 +18,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
 from . import (
-    assembly_open_tools, assembly_tools, citations, company_tools, content_tools, customs_tools, dataset_tools, econ_tools, emp_tools, ext_tools, facility_tools, fiscal_tools, game, lofin_tools, minutes_tools, permit_tools, policydocs_tools, policynews_tools, region_tools, subsidy_tools, tour_tools, transit_tools, yearbook_scan_tools, yearbook_tools,
+    assembly_open_tools, assembly_tools, citations, company_tools, content_tools, customs_tools, dataset_tools, econ_tools, emp_tools, ext_tools, facility_tools, fiscal_tools, g2b_tools, game, lofin_tools, minutes_tools, permit_tools, policydocs_tools, policynews_tools, region_tools, subsidy_tools, tour_tools, transit_tools, yearbook_scan_tools, yearbook_tools,
 )
 from .citations import CitedServer, SourceLog
 from .client import McstApiError, McstClient
@@ -92,6 +92,7 @@ mcp = CitedServer(
         "시도·시군구의 예산·결산·재정지표(축제경비, 문화및관광 분야 예산, 재정자립도 등)는 지방재정365로 조회한다: "
         "local_finance_search → local_finance_describe → local_finance_get_data. 국가 재정은 fiscal_*를 쓴다. "
         "국고보조금 예산은 subsidy_budget(합계)·subsidy_projects(사업별), 수행기관·공모사업은 subsidy_data로 조회한다. 보조금 예산은 부처 전체 예산이 아니다. "
+        "나라장터의 입찰공고는 bid_search, 한 공고의 낙찰 결과는 bid_result, 맺은 계약은 contract_search로 조회한다. 문화·체육·관광 기관만 보려면 culture_only=True를 쓴다. 기관의 전체 지출로 해석하지 않는다. "
         "공연·전시·문학 단행본의 연도별·장르별·지역별 건수와 개별 기록은 문예연감 yearbook_stats, yearbook_search로 조회한다. "
         "2005년 등 옛 문예연감(스캔본)의 공연·전시·책 기록은 yearbook_scan_search로 찾고, 글자 인식 자료라 틀린 글자가 있을 수 있음을 반드시 알린다. "
         "2014년까지와 2015년부터는 조사 방식이 달라 이어서 비교하지 않으며, cautions를 함께 알린다. "
@@ -100,7 +101,7 @@ mcp = CitedServer(
         "기업의 매출·이익·부채는 company_search(회사 찾기) → company_finance(연도별 비교)로 조회한다. 산업 전체 규모나 투자 조언에 쓰지 않는다. "
         "시군구 사이의 대중교통 이동은 transit_routes, 읍면동별 이용 인원은 transit_passengers로 조회한다. 교통카드 기록이라 관광객·관람객 수로 해석하지 않는다. "
         "KOPIS·KOBIS·공공데이터포털·열린재정·열린국회정보·한국은행 키가 없다는 오류가 나면 get_api_key_guide의 other_apis로 안내한다. "
-        "문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원·기획재정부·한국재정정보원·고용노동부·한국고용정보원·국회사무처·관세청·행정안전부·한국문화예술위원회·국립세종도서관·금융위원회·국토교통부·한국은행·한국관광공사·한국문화정보원·국민체육진흥공단·한국공항공사·게임물관리위원회와 무관한 비공식 도구이다."
+        "문화체육관광부·예술경영지원센터·영화진흥위원회·한국문화관광연구원·기획재정부·한국재정정보원·고용노동부·한국고용정보원·국회사무처·관세청·행정안전부·한국문화예술위원회·국립세종도서관·금융위원회·국토교통부·한국은행·한국관광공사·한국문화정보원·국민체육진흥공단·한국공항공사·게임물관리위원회·조달청과 무관한 비공식 도구이다."
     ),
     lifespan=_lifespan,
     source_log=SourceLog(),
@@ -707,6 +708,7 @@ permit_tools.register(mcp)
 policynews_tools.register(mcp)
 lofin_tools.register(mcp)
 subsidy_tools.register(mcp)
+g2b_tools.register(mcp)
 policydocs_tools.register(mcp)
 company_tools.register(mcp)
 transit_tools.register(mcp)

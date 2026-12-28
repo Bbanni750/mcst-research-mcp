@@ -37,8 +37,9 @@ class ExternalApiError(Exception):
 
 
 class MemoryCache:
-    def __init__(self, ttl_seconds: float, clock: Callable[[], float] = time.monotonic) -> None:
+    def __init__(self, ttl_seconds: float, clock: Callable[[], float] = time.monotonic, max_entries: int = 500) -> None:
         self.ttl_seconds = ttl_seconds
+        self.max_entries = max_entries
         self._clock = clock
         self._data: dict[str, tuple[float, Any]] = {}
 
@@ -52,7 +53,7 @@ class MemoryCache:
         return hit[1]
 
     def set(self, key: str, value: Any) -> None:
-        if len(self._data) > 500:  # 오래 켜 둔 서버에서 메모리가 늘지 않게
+        if len(self._data) > self.max_entries:  # 오래 켜 둔 서버에서 메모리가 늘지 않게
             self._data.clear()
         self._data[key] = (self._clock(), value)
 
