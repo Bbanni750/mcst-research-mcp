@@ -48,6 +48,7 @@ Requires your own API key from the portal (not needed for the microdata tools). 
 | `assembly_*` (3개) | 열린국회정보 자료 281개 찾기와 조회 (의원, 표결, 제안이유, 국회 보고서 등) |
 | `bill_*` (2개) | 국회 의안 찾기와 심사 경과 (열린국회정보) |
 | `minutes_*` (2개) | 국회 위원회·공청회·국정감사 회의록 찾기, PDF 링크 (열린국회정보). 발언 내용은 없음 |
+| `council_*` (3개) | 지방의회(시·도, 시·군·구) 회의록 찾기와 발언 읽기, 조례안 등 의안과 처리 결과 (국회도서관 지방의정포털). 의원이 아닌 사람은 직책만 보여 줌 |
 | `trade_by_country` | 품목(HS코드)별·국가별 월별 수출입 금액과 중량 (관세청). 물품만 집계 |
 | `permit_*` (3개) | 공연장·박물관·관광숙박·여행업·게임·영화·출판·체육시설 등 195개 업종의 인허가 건수와 시설 찾기 (행정안전부). 업종마다 활용신청 필요 |
 | `local_finance_*` (3개) | 시도·시군구의 예산·결산·축제경비·재정지표 등 146개 데이터셋 (지방재정365) |
@@ -126,6 +127,7 @@ Requires your own API key from the portal (not needed for the microdata tools). 
 | 인허가 시설·업체 | 공공데이터포털에서 업종마다 활용신청. 필요한 업종의 신청 주소는 "인허가 업종 목록 보여줘"라고 물으면 나옴(키는 위와 같음) |
 | 정책뉴스 | 공공데이터포털에서 [문화체육관광부_정책브리핑_정책뉴스_API](https://www.data.go.kr/data/15095335/openapi.do) 활용신청(키는 위와 같음) |
 | 국회 의안·회의록과 그 밖의 국회 자료 | [열린국회정보](https://open.assembly.go.kr) → Open API → 인증키 발급 |
+| 지방의회 회의록·의안 | [지방의정포털](https://clik.nanet.go.kr) 로그인 → Open API 이용신청(하루 1,000번) |
 | 시·군·구 고용, 원천데이터 집계, 문예연감 | 필요 없음 |
 
 ---
@@ -162,7 +164,7 @@ Requires your own API key from the portal (not needed for the microdata tools). 
    }
    ```
    - `MCST_DATA_DIR`은 원천데이터를 쓸 때만 필요합니다(비우면 `문서\mcst-data`).
-   - 특정 버전에 고정하려면 주소 끝에 `@v0.12.0`처럼 버전을 붙입니다.
+   - 특정 버전에 고정하려면 주소 끝에 `@v0.13.0`처럼 버전을 붙입니다.
    - Windows에서 Claude Desktop이 `uvx`를 찾지 못하면 `command`에 전체 경로를 넣으세요. 경로는 PowerShell에서 `(Get-Command uvx).Source`로 확인할 수 있습니다(JSON 안에서는 `\`를 `\\`로 씁니다).
 3. Claude Desktop을 **완전히 종료**(트레이 아이콘까지)했다가 다시 켭니다. 새 대화의 도구 목록에 `mcst-stat`이 보이면 연결된 것입니다.
 4. "문화셈터 키 상태 확인해 줘"라고 물어 키가 정상인지 확인할 수 있습니다.

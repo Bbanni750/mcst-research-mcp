@@ -19,7 +19,7 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from . import assembly, company, customs, ecos, fiscal, g2b, kobis, kopis, lofin, opendata, permits, policydocs, policynews, subsidy, tourstat, transit
+from . import assembly, company, council, customs, ecos, fiscal, g2b, kobis, kopis, lofin, opendata, permits, policydocs, policynews, subsidy, tourstat, transit
 from .config import EXTERNAL_APIS, ConfigError, external_key, external_key_status
 from .extbase import ExternalApiError, ExternalClient, numberize
 
@@ -147,6 +147,14 @@ KEY_GUIDES = {
         ],
         "link": ecos.KEY_URL,
     },
+    "clik": {
+        "steps": [
+            "국회도서관 지방의정포털(https://clik.nanet.go.kr)에 로그인합니다(회원가입 필요).",
+            "Open API 안내 화면에서 이용신청을 합니다(무료). 승인까지 시간이 걸릴 수 있습니다. 키 하나로 하루 1,000번 조회합니다.",
+            "받은 키를 아래 where_to_put 위치의 CLIK_API_KEY에 넣고 Claude를 다시 시작합니다.",
+        ],
+        "link": council.GUIDE_URL,
+    },
     "lofin": {
         "steps": [
             "지방재정365(https://www.lofin365.go.kr)에 로그인합니다.",
@@ -184,6 +192,7 @@ API_BOX = {
     "OPENFISCAL_API_KEY": "열린재정 Open API 인증키",
     "ASSEMBLY_API_KEY": "열린국회정보 Open API 인증키",
     "LOFIN365_API_KEY": "지방재정365 Open API 인증키",
+    "CLIK_API_KEY": "지방의정포털 Open API 인증키",
 }
 
 
@@ -212,7 +221,7 @@ _CLASSES: dict[str, type[ExternalClient]] = {
     "kopis": kopis.KopisClient, "kobis": kobis.KobisClient, "datagokr": tourstat.TourStatClient,
     "customs": customs.CustomsClient, "permits": permits.PermitClient, "policynews": policynews.PolicyNewsClient, "lofin": lofin.LofinClient, "subsidy": subsidy.SubsidyClient,
     "policydocs": policydocs.PolicyDocsClient, "company": company.CompanyClient, "transit": transit.TransitClient, "opendata": opendata.OpenDataClient, "ecos": ecos.EcosClient, "g2b": g2b.G2bClient,
-    "openfiscal": fiscal.FiscalClient, "assembly": assembly.AssemblyClient,
+    "openfiscal": fiscal.FiscalClient, "clik": council.CouncilClient, "assembly": assembly.AssemblyClient,
 }
 
 

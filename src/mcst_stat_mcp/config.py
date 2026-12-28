@@ -4,7 +4,7 @@
 - 문화셈터 발급 화면의 URL을 통째로 붙여넣어도 ctfcnVl 값만 골라 쓴다(v2).
 - 키 값은 절대 로그나 오류 메시지에 넣지 않는다.
 - 로컬 원천데이터 도구는 인증키 없이도 동작한다(load_local_settings).
-- KOPIS·KOBIS·공공데이터포털·열린재정·열린국회정보·지방재정365·한국은행 키(KOPIS_API_KEY, KOBIS_API_KEY, DATA_GO_KR_API_KEY, OPENFISCAL_API_KEY, ASSEMBLY_API_KEY, LOFIN365_API_KEY, ECOS_API_KEY)는 따로 읽고, 없어도 다른 도구는 그대로 쓴다(external_key).
+- KOPIS·KOBIS·공공데이터포털·열린재정·열린국회정보·지방재정365·한국은행·지방의정포털 키(KOPIS_API_KEY, KOBIS_API_KEY, DATA_GO_KR_API_KEY, OPENFISCAL_API_KEY, ASSEMBLY_API_KEY, LOFIN365_API_KEY, ECOS_API_KEY, CLIK_API_KEY)는 따로 읽고, 없어도 다른 도구는 그대로 쓴다(external_key).
 """
 
 from __future__ import annotations
@@ -237,6 +237,7 @@ EXTERNAL_APIS: dict[str, ExternalApi] = {
     "g2b": ExternalApi("g2b", "DATA_GO_KR_API_KEY", "serviceKey", "공공데이터포털(조달청 나라장터)"),
     "lofin": ExternalApi("lofin", "LOFIN365_API_KEY", "Key", "지방재정365(지방재정통합공개시스템)"),
     "ecos": ExternalApi("ecos", "ECOS_API_KEY", "key", "한국은행 경제통계시스템(ECOS)"),
+    "clik": ExternalApi("clik", "CLIK_API_KEY", "key", "지방의정포털(지방의회 회의록·의안)"),
     "assembly": ExternalApi("assembly", "ASSEMBLY_API_KEY", "KEY", "열린국회정보(국회 의안·회의록)"),
 }
 
