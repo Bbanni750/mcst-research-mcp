@@ -131,6 +131,19 @@ async def test_yearbook_tools(tmp_path, monkeypatch):
     assert (await call("yearbook_stats", {"kind": "공연", "by": "title"})).is_error
 
 
+@pytest.mark.anyio
+async def test_same_named_districts_are_not_merged(tmp_path, monkeypatch):
+    monkeypatch.setenv("MCST_DB_PATH", str(tmp_path / "local.duckdb"))
+    con = duckdb.connect(str(tmp_path / "yearbook.duckdb"))
+    con.execute("CREATE TABLE items (" + ", ".join(f"{c} {({'year': 'INTEGER', 'counted': 'BOOLEAN', 'start_date': 'DATE', 'end_date': 'DATE', 'runs': 'DOUBLE'}).get(c, 'VARCHAR')}" for c in yearbook.COLUMNS) + ")")
+    for y, kind, rg, d in ((2024, "공연", "서울", "중구"), (2024, "공연", "서울", "중구"), (2024, "공연", "부산", "중구"), (2020, "전시", "전북", "진안군"), (2022, "공연", "경북", "군위군"), (2023, "전시", "대구", "군위군")):
+        con.execute("INSERT INTO items (year, kind, counted, region, district) VALUES (?, ?, true, ?, ?)", [y, kind, rg, d])
+    con.close()
+    r = (await call("yearbook_stats", {"kind": "공연", "by": "district"})).structured_content
+    assert r["rows"] == [{"region": "서울", "district": "중구", "value": 2}, {"region": "부산", "district": "중구", "value": 1}]
+    assert r["zero"] == ["대구 군위군", "전북 진안군"] and any("0건" in c for c in r["cautions"])
+
+
 def test_deploy_copies_yearbook():
     s = (server.__file__ and __import__("pathlib").Path(server.__file__).parents[2] / "scripts" / "deploy_cloudrun.py").read_text("utf-8")
     assert "yearbook.duckdb" in s and "LOFIN365_API_KEY" in s

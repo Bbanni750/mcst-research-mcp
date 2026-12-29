@@ -10,6 +10,7 @@ import duckdb
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
+from . import opendata as od
 from . import yearbook as yb
 from .ext_tools import _clamp, _guard
 from .yearbook_scan_tools import scan_years
@@ -68,6 +69,30 @@ def check(kind: str, start: int | None, end: int | None) -> tuple[int, int]:
     return a, b
 
 
+def silent_places(by: str, region: str | None, a: int, w: str, args: list[Any]) -> list[str]:
+    """조건에 맞는 기록이 0건이라 표에 나오지 않는 시도·시군구.
+
+    2014년까지는 '전주'와 '전주시'처럼 표기가 섞여 있어 가려낼 수 없다. 그 뒤에 새로 생기거나 다른 시도로 옮긴 곳은
+    (미추홀구, 대구 군위군 등) 자료에 처음 나온 해부터만 세고, 옮기기 전의 시도(경북 군위군)로는 세지 않는다.
+    """
+    got = {tuple(r) for r in query(f"SELECT DISTINCT region, district FROM items WHERE {w}", args)}
+    want = yb.region(region) if (region or "").strip() else None
+    if by == "region":
+        have = {r for r, _ in got}
+        return [] if want else [r for r in yb.SHORT if r not in have]
+    table = od.region_table()
+    now = {(yb.region(table["sido"].get(c[:2], "")), d["name"].split()[0]) for c, d in table["districts"].items()}
+    seen = {(r, d): (lo, hi) for r, d, lo, hi in query("SELECT region, district, min(year), max(year) FROM items WHERE counted AND district IS NOT NULL GROUP BY 1, 2", [])}
+
+    def there(place: tuple[str, str]) -> bool:
+        lo, hi = seen.get(place, (9999, 0))
+        moved = hi < a and any(d == place[1] and r != place[0] and other > hi for (r, d), (other, _) in seen.items())
+        return lo <= a and not moved
+
+    return [f"{r} {d}" for r, d in sorted(now, key=lambda x: (yb.SHORT.index(x[0]) if x[0] in yb.SHORT else 99, x[1]))
+            if (want is None or r == want) and (r, d) not in got and there((r, d))]
+
+
 def cautions(kind: str, a: int, b: int) -> list[str]:
     out = [COUNT_NOTE]
     if kind in yb.BREAKS and a <= 2014 < b:
@@ -103,6 +128,8 @@ def register(mcp: MCPServer, read_only: Any) -> None:
         - genre: 장르로 좁히기. 공연은 국악·양악·연극·무용·혼합 또는 세부 장르(뮤지컬, 오페라, 발레 등), 전시는 회화·사진 등, 단행본은 시·소설 등
         - region: 시도 이름, category: 예 '창작초연', '개인전', '번역'
         - measure: count(건수) | runs(공연 횟수의 합, 공연만)
+        - limit: 보일 줄 수(기본 30, 최대 200)
+        by=district의 줄에는 region(시도)이 함께 있다. '중구'처럼 여러 시도에 있는 이름은 시도까지 밝힌다. zero는 기록이 0건인 곳이다.
         2014년까지와 2015년부터는 조사 방식이 달라 이어서 비교하면 안 된다. 결과의 cautions를 수치와 함께 알린다.
         """
 
@@ -119,11 +146,12 @@ def register(mcp: MCPServer, read_only: Any) -> None:
             frm = "items, unnest(string_split(subgenre, ';')) t(x)" if by == "subgenre" else "items"
             n = _clamp(limit, 1, 200)
             total = (await asyncio.to_thread(query, f"SELECT {val} FROM items WHERE {w}", args))[0][0]
-            got = await asyncio.to_thread(query, f"SELECT {col} k, {val} v FROM {frm} WHERE {w} GROUP BY 1 ORDER BY " + ("k NULLS LAST" if by in ("year", "month") else "v DESC, k"), args)
+            place = by == "district"  # '중구'처럼 여러 시도에 있는 이름이 합쳐지지 않게 시도와 함께 묶는다
+            got = await asyncio.to_thread(query, f"SELECT {col} k, {val} v{', region r' if place else ''} FROM {frm} WHERE {w} GROUP BY {'1, 3' if place else '1'} ORDER BY " + ("k NULLS LAST" if by in ("year", "month") else "v DESC, r, k" if place else "v DESC, k"), args)
             blank = {"month": "해를 넘겨 이어지거나 날짜 없음"}.get(by, "표시 없음")
             notes, shown = [], got[:n]
             if len(got) > n:
-                notes.append(f"{len(got)}개 중 많은 순서로 {n}개만 보였습니다. 나머지 합은 {sum(v for _, v in got[n:]):,}입니다.")
+                notes.append(f"{len(got)}개 중 많은 순서로 {n}개만 보였습니다. 나머지 합은 {sum(g[1] for g in got[n:]):,}입니다.")
             if by == "subgenre":
                 notes.append("한 공연에 세부 장르가 여러 개면 각각 세므로 합이 전체보다 큽니다.")
             cau = cautions(kind, a, b) + ([RUNS_NOTE] if measure == "runs" else [])
@@ -135,7 +163,14 @@ def register(mcp: MCPServer, read_only: Any) -> None:
                 cau.append("장소·주최 이름은 해마다 표기가 달라 같은 곳이 나뉘어 있을 수 있습니다.")
             out: dict[str, Any] = {"kind": kind, "by": by, "measure": "건수" if measure == "count" else "공연 횟수", "years": f"{a}~{b}" if a != b else str(a),
                                    "filters": {k: v for k, v in {"genre": genre, "region": region, "category": category}.items() if v}, "total": total,
-                                   "rows": [{by: blank if k is None else k, "value": v} for k, v in shown], "cautions": cau}
+                                   "rows": [{**({"region": g[2] or blank} if place else {}), by: blank if g[0] is None else g[0], "value": g[1]} for g in shown], "cautions": cau}
+            if by in ("region", "district"):
+                if a >= 2015:
+                    out["zero"] = await asyncio.to_thread(silent_places, by, region, a, w, args)
+                    if out["zero"]:
+                        cau.append(f"zero의 {len(out['zero'])}곳은 조건에 맞는 기록이 0건입니다. 편람에 실린 것이 없다는 뜻이며, 실제로 없었다는 뜻은 아닙니다.")
+                else:
+                    cau.append("2014년까지는 지역 이름의 표기가 섞여 있어, 기록이 0건인 곳을 따로 알려 주지 못합니다. 표에 없는 곳을 0건이라고 단정하지 마세요.")
             if by == "year" and not genre and not region and not category and measure == "count" and kind in ("공연", "전시", "단행본"):
                 off = {y: sum(o[g] for g in ("국악", "양악", "연극", "무용", "혼합")) if kind == "공연" else o[kind] for y, o in yb.OFFICIAL.items()}
                 for r in out["rows"]:

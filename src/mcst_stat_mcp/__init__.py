@@ -12,11 +12,23 @@ from __future__ import annotations
 
 import os
 import sys
+import time
 
 LOOPBACK = ("127.0.0.1", "localhost", "::1")
 
 
+def use_korean_time() -> None:
+    """조회 시각과 '오늘'을 한국 시각으로 맞춘다. Cloud Run 같은 서버는 세계 표준시(9시간 늦음)로 돈다.
+
+    Windows는 이 방법을 쓸 수 없어 PC에 맞춰 둔 시각을 그대로 쓴다.
+    """
+    if hasattr(time, "tzset"):
+        os.environ["TZ"] = "KST-9"  # 시간대 자료가 없는 가벼운 이미지에서도 듣는 표기(UTC+9)
+        time.tzset()
+
+
 def main() -> None:
+    use_korean_time()
     args = sys.argv[1:]
     if not args:
         from .server import run

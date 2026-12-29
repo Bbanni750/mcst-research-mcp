@@ -17,6 +17,8 @@ from typing import Any
 
 from mcp.server import MCPServer
 
+from . import contracts
+
 logger = logging.getLogger(__name__)
 
 DISCLAIMER = (
@@ -132,6 +134,8 @@ class CitedServer(MCPServer):
         def decorate(fn: Callable[..., Awaitable[Any]]) -> Callable[..., Awaitable[Any]]:
             name = kwargs.get("name") or fn.__name__
             register(fn if name in CATALOG_TOOLS else self._cited(name, fn))
+            tools = self._tool_manager._tools  # SDK에 등록된 도구를 바꾸는 공개 함수가 없다
+            tools[name] = contracts.apply(tools[name])
             return fn
 
         return decorate
