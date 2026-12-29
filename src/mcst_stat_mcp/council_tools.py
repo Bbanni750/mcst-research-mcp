@@ -27,7 +27,7 @@ BILL = "처리 결과가 비었거나 '분류불가'인 의안이 있습니다. 
 def council_source(dataset: str, link: str | None = None, period: str | None = None) -> dict[str, Any]:
     return drop_empty({
         "provider": "국회도서관 지방의정포털(CLIK)", "dataset": dataset, "period": period, "link": link or C.SITE_URL, "retrieved_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "citation": f"출처: 국회도서관 지방의정포털, {dataset}, {C.SITE_URL}", "license_note": "지방의정포털에서 자료를 다시 싣는 조건을 확인하지 못했습니다. 길게 옮겨 싣기 전에 포털이나 해당 의회에 확인하세요.",
+        "citation": f"출처: 국회도서관 지방의정포털, {dataset}, {C.SITE_URL}", "license_note": "국회도서관에 문의해 확인(2026년 12월): Open API는 누구나 쓸 수 있고, 센 값과 짧은 문장은 출처를 밝히고 실을 수 있습니다. 열린국회정보 Open API 이용약관과 지방의정포털 이용약관을 지켜야 합니다. 회의록 전문을 옮겨 싣는 것은 확인한 범위가 아니므로 포털에 따로 물어보세요. 한 사람의 발언만 모아 엮는 것은 저작권법 제24조의 자유이용에서 빠집니다.",
         "notice": "국회도서관·지방의회와 무관한 비공식 도구입니다.",
     })
 
