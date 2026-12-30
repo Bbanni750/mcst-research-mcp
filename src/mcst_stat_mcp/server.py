@@ -18,7 +18,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
 from . import (
-    assembly_open_tools, assembly_tools, background_tools, citations, company_tools, content_tools, council_tools, customs_tools, dataset_tools, econ_tools, emp_tools, ext_tools, facility_tools, fiscal_tools, g2b_tools, game, lofin_tools, minutes_tools, permit_tools, policydocs_tools, policynews_tools, region_tools, subsidy_tools, tour_tools, transit_tools, yearbook_scan_tools, yearbook_tools,
+    assembly_open_tools, assembly_tools, background_tools, citations, company_tools, content_tools, council_tools, customs_tools, dataset_tools, econ_tools, emp_tools, ext_tools, facility_tools, fiscal_tools, g2b_tools, game, library_tools, lofin_tools, minutes_tools, permit_tools, policydocs_tools, policynews_tools, region_tools, subsidy_tools, tour_tools, transit_tools, yearbook_scan_tools, yearbook_tools,
 )
 from .citations import CitedServer, SourceLog
 from .client import McstApiError, McstClient
@@ -73,7 +73,7 @@ mcp = CitedServer(
         "방한 외래관광객·국민 해외관광객 수, 평균 체재일, 관광수지(월별 출입국 집계)는 tour_* 도구로 조회한다. "
         "이 값은 출입국 기록 집계라 문화셈터의 외래관광객조사·국민여행조사(표본조사)와 다르니 어느 자료인지 구분해 밝힌다. "
         "시도·시군구의 방문자 수는 tour_region_visitors(이동통신 추정, 하루 평균으로 비교), 관광 수요 지표는 tour_region_index(지수), 관광지가 붐빌 날은 tour_spot_crowding(예측), 함께 찾는 관광지는 tour_related_spots로 조회한다. "
-        "문화시설의 수·이용자·직원은 culture_facilities(총람), 국민체육진흥기금은 sports_fund, 공항 이용객은 airport_passengers, 게임 등급분류는 game_ratings로 조회한다. "
+        "문화시설의 수·이용자·직원은 culture_facilities(총람), 도서관을 이름·종류로 찾는 것은 library_search(작은도서관·학교·대학 포함), 국민체육진흥기금은 sports_fund, 공항 이용객은 airport_passengers, 게임 등급분류는 game_ratings로 조회한다. "
         "공휴일과 달마다 쉬는 날 수는 holidays, 지난 날씨는 weather_history, 시도·시군구·읍면동의 성별·나이별 주민등록 인구는 population_by_age, 회사의 국민연금 가입자 수는 pension_workplaces로 조회한다. "
         "방문자·관객의 변화를 공휴일이나 날씨 때문이라고 단정하지 않는다. "
         "예산·결산·세입·세출·국가채무 등 국가·지방 재정 수치는 열린재정 fiscal_* 도구로 조회한다: "
@@ -719,6 +719,7 @@ transit_tools.register(mcp)
 region_tools.register(mcp)
 background_tools.register(mcp)
 facility_tools.register(mcp)
+library_tools.register(mcp)
 game.register(mcp)
 yearbook_tools.register(mcp, LOCAL_READ_ONLY)
 yearbook_scan_tools.register(mcp, LOCAL_READ_ONLY)

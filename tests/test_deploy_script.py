@@ -109,3 +109,10 @@ def test_cleanup_policy_only_touches_this_service(deploy):
     delete = next(x for x in policy if x["action"]["type"] == "Delete")
     assert keep["mostRecentVersions"] == {"keepCount": 2, "packageNamePrefixes": ["mcst-stat"]}
     assert delete["condition"] == {"tagState": "any", "packageNamePrefixes": ["mcst-stat"]}
+
+
+def test_store_settings_are_kept_for_next_deploy(deploy, tmp_path, monkeypatch):
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
+    assert deploy.store_settings() == {}
+    deploy.write_private(deploy.store_file(), '{"bucket": "b-1", "service_account": "x@y"}')
+    assert deploy.store_settings() == {"bucket": "b-1", "service_account": "x@y"}

@@ -61,6 +61,19 @@ def secret_file() -> Path:
     return local_base() / APP_NAME / "cloudrun-secret.txt"
 
 
+def store_file() -> Path:
+    """클라우드 저장소 설정 {"bucket": 버킷 이름, "service_account": 실행 계정}. 있으면 배포할 때마다 함께 넣는다."""
+    return local_base() / APP_NAME / "cloudrun-store.json"
+
+
+def store_settings() -> dict[str, str]:
+    path = store_file()
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    return {k: str(data[k]) for k in ("bucket", "service_account") if data.get(k)}
+
+
 def build_dir() -> Path:
     return local_base() / "mcst-stat-mcp-v2" / "cloudrun-build"
 
@@ -352,6 +365,10 @@ def main(argv: list[str] | None = None) -> int:
     if new_secret and a.rotate_secret:
         print("  ! 비밀 주소 값을 바꿨습니다. Claude 커넥터에 등록한 이전 주소는 더는 동작하지 않으니 새 주소로 바꾸세요.")
     env["MCST_REMOTE_SECRET"] = secret
+    store = store_settings()
+    if store.get("bucket"):
+        env["MCST_STORE_DIR"] = f"gs://{store['bucket']}"
+        print("  - 클라우드 저장소: 켜짐")
 
     # Windows에서는 gcloud.cmd를 먼저 찾는다(같은 폴더의 확장자 없는 gcloud는 bash용 스크립트).
     exe = (shutil.which("gcloud.cmd") if os.name == "nt" else None) or shutil.which("gcloud")
@@ -397,6 +414,8 @@ def main(argv: list[str] | None = None) -> int:
         "--memory", "1Gi", "--cpu", "1", "--cpu-boost", "--min-instances", "0", "--max-instances", "1",
         "--concurrency", "10", "--timeout", "600", "--labels", "app=mcst-stat", "--quiet",
     ]
+    if store.get("service_account"):
+        deploy_args += ["--service-account", store["service_account"]]
     try:
         if a.dry_run:
             print("[4/5] (dry-run) 실행할 명령:")

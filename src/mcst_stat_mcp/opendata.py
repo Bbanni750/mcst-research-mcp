@@ -12,7 +12,10 @@
 
 from __future__ import annotations
 
+import asyncio
+import copy
 import json
+from collections.abc import Callable
 from functools import lru_cache
 from importlib import resources
 from typing import Any
@@ -21,6 +24,7 @@ import httpx2
 
 from .extbase import ExternalApiError
 from .gokr import JsonClient
+from .tourstat import TourStatClient
 from .transit import LONG
 
 PORTAL = "https://www.data.go.kr/data/{}/openapi.do"
@@ -33,6 +37,7 @@ DATASETS = {
     "문화기반시설총람": ("15125097", "한국문화정보원_전국문화기반시설총람 정보 조회서비스"), "체육기금 지원": ("15107664", "서울올림픽기념국민체육진흥공단_국민체육진흥기금 지원 정보_GW"),
     "체육기금 실적": ("15107662", "서울올림픽기념국민체육진흥공단_국민체육진흥기금 종합지원실적지표 정보_GW"), "공휴일": ("15012690", "한국천문연구원_특일 정보"), "날씨": ("15059093", "기상청_지상(종관, ASOS) 일자료 조회서비스"),
     "주민등록 인구": ("15108072", "행정안전부_행정동별(통반단위) 성/연령별 주민등록 인구수"), "국민연금 사업장": ("3046071", "국민연금공단_국민연금 가입 사업장 내역"),
+    "도서관 정보": ("15154373", "국립중앙도서관_도서관 정보 제공 서비스"), "서지 정보": ("15154402", "국립중앙도서관_서지 정보 제공 서비스"),
     "공항 탑승객": ("15167062", "한국공항공사_전국공항 시간대별 탑승승객 수 조회_GW"),
 }
 
@@ -105,6 +110,10 @@ class OpenDataClient(JsonClient):
     PROVIDER = "공공데이터포털"
     BASE_URL = "https://apis.data.go.kr/"
 
+    def __init__(self, api_key: str, **kw: Any) -> None:
+        super().__init__(api_key, **kw)
+        self._every = asyncio.Lock()  # 통째로 받는 일이 겹치지 않게
+
     def _error(self, code: str, message: str, operation: str) -> ExternalApiError:
         if code in ("20", "30") and operation in DATASETS:
             message = f"이 인증키로는 이 자료를 쓸 수 없습니다. 공공데이터포털에서 '{DATASETS[operation][1]}'({page_url(operation)})를 활용신청해 주세요. 신청하면 바로 승인되고, 쓸 수 있게 되기까지 1시간쯤 걸릴 수 있습니다."
@@ -134,7 +143,40 @@ class OpenDataClient(JsonClient):
         return super()._parse(operation, resp)
 
     async def rows(self, dataset: str, path: str, params: dict[str, str], *, size: int, max_pages: int) -> dict[str, Any]:
-        """{items, total, truncated}. 줄이 많아 원자료는 기억하지 않는다(도구가 계산한 결과만 기억한다)."""
+        """{items, total, truncated}. 줄이 많아 원자료는 기억하지 않는다(도구가 계산한 결과만 기억한다). 저장소를 켜면 허락한 자료만 파일로 남는다."""
+        return await self._whole(path, params, lambda: self._all_rows(dataset, path, params, size, max_pages))
+
+    async def first_page(self, dataset: str, path: str, size: int = 1, page: int = 1) -> dict[str, Any]:
+        """XML로만 답하는 자료(국립중앙도서관)의 한 쪽"""
+        return TourStatClient._parse(self, dataset, await self._fetch(path, {"pageNo": str(page), "numOfRows": str(size)}, dataset))
+
+    async def every_page(self, dataset: str, path: str, tidy: Callable[[dict[str, Any]], dict[str, Any]]) -> dict[str, Any]:
+        """한 번에 20줄까지만 주는 XML 자료를 통째로 받아 정리한 결과를 기억한다(700쪽에 40초쯤). 하나라도 빠지면 오류로 끝낸다.
+        1초에 20번 안팎까지는 받아 주지만 여러 줄로 30번을 넘기면 한동안 모두 막히므로(2026-12-30 확인) 한 줄로 부른다."""
+        key = f"every:{path}"
+        if (known := self._cache.get(key)) is not None:
+            return known
+        size = 20
+
+        async def live() -> dict[str, Any]:
+            one = copy.copy(self)  # 연결은 함께 쓰고, 다른 조회를 막지 않게 차례를 지키는 자물쇠만 따로 둔다
+            one._lock, one._last_call, one._min_interval = asyncio.Lock(), None, 0.06
+            total = (await one.first_page(dataset, path))["total"]
+            items: list[dict[str, Any]] = []
+            for p in range(1, -(-total // size) + 1):
+                items += [tidy(r) for r in (await one.first_page(dataset, path, size, p))["items"]]
+            if not total or len(items) != total:
+                raise self._error("PARTIAL", f"{total}줄 가운데 {len(items)}줄만 받았습니다. 잠시 후 다시 시도해 주세요.", dataset)
+            return {"items": items, "total": total, "truncated": False}
+
+        async with self._every:
+            if (known := self._cache.get(key)) is not None:  # 같은 때에 물은 다른 조회가 받아 두었으면 그것을 쓴다
+                return known
+            data = await self._whole(path, {}, live, wait=80.0)
+            self._cache.set(key, data)
+            return data
+
+    async def _all_rows(self, dataset: str, path: str, params: dict[str, str], size: int, max_pages: int) -> dict[str, Any]:
         extra = {"MobileOS": "ETC", "MobileApp": "research", "_type": "json"} if path.startswith(KTO) else {"type": "json"} if path.startswith("B551178/") else {"resultType": "json"} if path.startswith("B551014/") else EXTRA.get(path.split("/")[0], {})
         items: list[dict[str, Any]] = []
         total = 0
@@ -152,6 +194,10 @@ class OpenDataClient(JsonClient):
             if len(items) >= total or not got["items"]:
                 break
         return {"items": items, "total": total, "truncated": len(items) < total}
+
+    @property
+    def storing(self) -> bool:
+        return self._store is not None
 
     def remembered(self, key: str) -> Any | None:
         return self._cache.get(key)

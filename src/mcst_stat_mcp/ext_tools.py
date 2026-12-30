@@ -862,10 +862,11 @@ def register(mcp: MCPServer) -> None:  # noqa: C901 - 도구 정의 모음
 
         - basis: performance(공연통계, 상연일 기준, 기본) | booking(예매통계, 예매일 기준)
         - by (basis별로 쓸 수 있는 값):
-          performance → day(일별) | weekday(요일별, 최대 7일) | area(지역별) | genre(장르별)
+          performance → year(연도별) | month(월별) | day(일별) | weekday(요일별, 최대 7일) | area(지역별) | genre(장르별)
                         | performance(공연별, title·genre로 거름) | venue(공연시설별, venue·area로 거름) | price(가격대별, genre)
-          booking → day(일별) | weekday(요일별) | genre(장르별, genre로 거름) | time(시간대별) | price(가격대별)
-        - start_date, end_date: 기간(최대 31일). 비우면 어제까지 7일
+          booking → year(연도별) | month(월별) | day(일별) | weekday(요일별) | genre(장르별, genre로 거름) | time(시간대별) | price(가격대별)
+        - start_date, end_date: 기간(최대 31일). 비우면 어제까지 7일. year·month는 달 단위로 최대 24개월(예 '2025', '2026-03'. 비우면 최근 12개월)이고
+          날짜별 값을 더하느라 한 달에 2초쯤 걸린다. 장르 같은 조건은 쓸 수 없고 공연건수는 내지 않는다(겹쳐 세어짐)
         - page, rows: 공연별·공연시설별일 때 쪽 번호와 쪽당 개수(최대 100).
           공연시설별(venue)은 rows가 시설 수라서, 결과 줄(공연장 단위)은 rows보다 많을 수 있다
         금액 단위는 원이다. 답할 때 source.citation, source.period, source.required_note를 함께 밝힌다.
@@ -873,8 +874,12 @@ def register(mcp: MCPServer) -> None:  # noqa: C901 - 도구 정의 모음
 
         async def run() -> dict[str, Any]:
             b, k = basis.strip().lower(), by.strip().lower()
+            if k in ("month", "year") and (b, "day") in kopis.STATS_SERVICES:
+                from .kopis_long import long_stats  # 그쪽이 이 파일의 함수를 쓴다
+
+                return await long_stats(b, k, start_date, end_date, {"genre": genre, "title": title, "venue": venue, "area": area})
             if (b, k) not in kopis.STATS_SERVICES:
-                ok = ", ".join(f"{x}/{y}" for x, y in kopis.STATS_SERVICES)
+                ok = ", ".join(f"{x}/{y}" for x, y in kopis.STATS_SERVICES) + ", 두 basis 모두 month와 year"
                 raise ToolError(f"basis/by 조합을 쓸 수 없습니다. 쓸 수 있는 조합: {ok}")
             path, ststype = kopis.STATS_SERVICES[(b, k)]
             max_days = 7 if (path == "prfstsTotal" and ststype == "dayWeek") else kopis.MAX_DAYS

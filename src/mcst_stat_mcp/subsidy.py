@@ -51,6 +51,7 @@ def unfold(rows: list[dict[str, Any]]) -> Counter[tuple[tuple[str, Any], ...]]:
 
 class SubsidyClient(TourStatClient):
     PROVIDER = "국고보조금"
+    REFRESH_WAIT = 40.0  # 평소에도 느리다
     BASE_URL = BASE_URL
 
     def __init__(self, api_key: str, **kw: Any) -> None:
@@ -89,6 +90,9 @@ class SubsidyClient(TourStatClient):
         return await self._request(op, {**params, "resultType": "json", "pageNo": str(page), "numOfRows": str(size)}, op)
 
     async def every(self, op: str, params: dict[str, str], size: int = PAGE, max_pages: int = 30) -> dict[str, Any]:
+        return await self._whole(op, params, lambda: self._all_items(op, params, size, max_pages))
+
+    async def _all_items(self, op: str, params: dict[str, str], size: int, max_pages: int) -> dict[str, Any]:
         items: list[dict[str, Any]] = []
         total = 0
         for p in range(1, max_pages + 1):

@@ -151,6 +151,9 @@ class TourStatClient(ExternalClient):
 
     async def fetch_all(self, operation: str, params: dict[str, Any], max_pages: int = 5) -> dict[str, Any]:
         """쪽을 넘기며 모두 받는다(최대 max_pages쪽). truncated=True면 다 받지 못한 것."""
+        return await self._whole(operation, params, lambda: self._all_pages(operation, params, max_pages))
+
+    async def _all_pages(self, operation: str, params: dict[str, Any], max_pages: int) -> dict[str, Any]:
         items: list[dict[str, Any]] = []
         total = 0
         for page in range(1, max_pages + 1):

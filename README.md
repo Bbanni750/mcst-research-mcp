@@ -40,6 +40,7 @@ Requires your own API key from the portal (not needed for the microdata tools). 
 | `emp_*` (3개) | 시·군·구의 구인·구직, 고용보험, 실업급여 합계 (EIS 고용행정통계) |
 | `tour_region_*`, `tour_spot_crowding`, `tour_related_spots` | 시도·시군구 방문자 수와 관광 수요 지표, 관광지 붐빔 예측, 연관 관광지 (한국관광공사) |
 | `culture_facilities` | 박물관·미술관·도서관·문예회관 등 문화시설 (전국문화기반시설총람) |
+| `library_*` (2개) | 작은도서관·학교·대학까지 전국 도서관 찾기, 서지 정보의 종류별 건수 (국립중앙도서관). 책 찾기는 기관이 제공하지 않음. 활용신청 필요 |
 | `sports_fund` | 국민체육진흥기금 지원실적과 예산 |
 | `airport_passengers` | 공항 시간대별 탑승객 (한국공항공사) |
 | `holidays` | 공휴일, 달마다 쉬는 날 수, 연휴 (한국천문연구원, 2004~2028년). 활용신청 필요 |

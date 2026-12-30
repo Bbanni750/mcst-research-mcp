@@ -34,7 +34,8 @@ class JsonClient(TourStatClient):
         try:
             head = json.loads(resp.text)["OpenAPI_ServiceResponse"]["cmmMsgHeader"]
         except (ValueError, KeyError, TypeError):
-            return super()._status_error(operation, resp)
+            err = super()._status_error(operation, resp)
+            return self._error(RATE, "기관 서버가 잠시 호출을 막고 있습니다(초당 요청 제한). 잠시 후 다시 시도해 주세요.", operation) if err is not None and err.code == "23" else err
         msg = str(head.get("errMsg") or "")
         if "PER_SECOND" in msg:
             return self._error(RATE, "기관 서버가 잠시 호출을 막고 있습니다(초당 요청 제한). 잠시 후 다시 시도해 주세요.", operation)

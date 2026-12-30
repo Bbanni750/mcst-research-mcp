@@ -17,7 +17,7 @@ from typing import Any
 
 from mcp.server import MCPServer
 
-from . import contracts
+from . import contracts, store
 
 logger = logging.getLogger(__name__)
 
@@ -80,6 +80,8 @@ def reference_text(source: dict[str, Any], args: dict[str, Any], at: datetime) -
     if cond := _conditions(args):
         text += f" | 조회 조건: {cond}"
     text += f" | 조회: {at:%Y-%m-%d %H:%M}"
+    if source.get("stored"):
+        text += f"({source['stored']})"
     link = str(source.get("link") or "")
     if link and link not in text:
         text += f" | {link}"
@@ -143,13 +145,17 @@ class CitedServer(MCPServer):
     def _cited(self, name: str, fn: Callable[..., Awaitable[Any]]) -> Callable[..., Awaitable[Any]]:
         @functools.wraps(fn)
         async def wrapped(*args: Any, **kwargs: Any) -> Any:
-            result = await fn(*args, **kwargs)
+            with store.used() as kept:
+                result = await fn(*args, **kwargs)
             if not isinstance(result, dict):
                 return result
             source = result.get("source")
             if not isinstance(source, dict):
                 logger.warning("%s 결과에 source가 없습니다.", name)
                 source = {"citation": f"출처 확인 필요({name})"}
+            if kept:  # 저장소에서 꺼낸 자료면 받은 날을 밝힌다
+                source = {**source, "stored": store.note(kept)}
+                result = {**result, "source": source}
             if self.source_log is None:
                 ref = reference_text(source, kwargs, datetime.now())
             else:

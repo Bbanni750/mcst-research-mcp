@@ -412,6 +412,14 @@
       "description": "전국문화기반시설총람의 시설과 합계"
     },
     {
+      "name": "library_search",
+      "description": "전국 도서관 찾기와 세기(작은도서관·학교·대학 포함)"
+    },
+    {
+      "name": "library_records",
+      "description": "국립중앙도서관 서지 정보의 종류별 건수"
+    },
+    {
       "name": "sports_fund",
       "description": "국민체육진흥기금 지원실적과 예산"
     },

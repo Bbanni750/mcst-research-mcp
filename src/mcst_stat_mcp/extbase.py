@@ -12,10 +12,12 @@ import asyncio
 import logging
 import time
 from collections.abc import Awaitable, Callable, Mapping
+from datetime import date
 from typing import Any
 
 import httpx2
 
+from . import store
 from .cache import make_cache_key
 
 logger = logging.getLogger(__name__)
@@ -64,6 +66,8 @@ class ExternalClient:
     PROVIDER = ""
     BASE_URL = ""
     KEY_PARAM = ""
+    REFRESH_WAIT = 10.0  # 저장소에 예전 자료가 있을 때 새 자료를 기다리는 시간(초)
+    REST = 300.0  # 기관 서버가 멈춘 것을 보면 이만큼은 다시 묻지 않고 예전 자료를 쓴다
     OK_STATUSES: tuple[int, ...] = (200,)  # 열린재정은 정상 응답도 HTTP 201로 준다
 
     def __init__(
@@ -91,6 +95,8 @@ class ExternalClient:
         self._monotonic = monotonic
         self._lock = asyncio.Lock()
         self._last_call: float | None = None
+        self._store = store.Store.from_env()
+        self._down_until = 0.0
 
     async def __aenter__(self) -> ExternalClient:
         return self
@@ -121,6 +127,37 @@ class ExternalClient:
         resp = await self._fetch(path, clean, operation)
         data = self._parse(operation, resp)  # 오류면 여기서 예외 → 저장하지 않음
         self._cache.set(key, data)
+        return data
+
+    async def _whole(self, path: str, params: Mapping[str, Any], live: Callable[[], Awaitable[dict[str, Any]]], wait: float | None = None) -> dict[str, Any]:
+        """여러 쪽을 다 받은 결과 하나를 저장소에서 먼저 찾는다. 저장소가 꺼져 있거나 허락하지 않은 자료면 live()만 부른다.
+        wait: 예전 자료가 있을 때 새 자료를 기다릴 시간. 원래 오래 걸리는 자료는 넉넉히 준다."""
+        clean = {k: str(v) for k, v in params.items() if v is not None and str(v) != ""}
+        today = date.today()
+        days = store.keep_days(self.PROVIDER, path, clean, today) if self._store else None
+        if self._store is None or days is None:
+            return await live()
+        request = store.Store.request(self.PROVIDER, path, clean)
+        hit = await asyncio.to_thread(self._store.get, request)  # 클라우드 저장소를 읽는 동안 다른 조회가 멈추지 않게
+        age = (today - hit[0]).days if hit else None
+        if hit is not None and age is not None and 0 <= age < days:
+            store.mark(hit[0], False)
+            return hit[1]
+        if hit is None or age is None or not 0 <= age <= store.OLDEST:
+            data = await live()
+        else:
+            try:
+                if self._monotonic() < self._down_until:
+                    raise TimeoutError
+                data = await asyncio.wait_for(live(), wait or self.REFRESH_WAIT)
+            except (TimeoutError, ExternalApiError) as e:
+                if isinstance(e, ExternalApiError) and e.code not in ("NETWORK", "RATE", "HTTP_429") and not e.code.startswith("HTTP_5"):
+                    raise  # 키나 요청이 틀린 것은 예전 자료로 덮지 않는다
+                if self._monotonic() >= self._down_until:
+                    self._down_until = self._monotonic() + self.REST
+                store.mark(hit[0], True)
+                return hit[1]
+        await asyncio.to_thread(self._store.put, request, data, today, self._api_key)
         return data
 
     async def _fetch(self, path: str, params: dict[str, str], operation: str) -> httpx2.Response:

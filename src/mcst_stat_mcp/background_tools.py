@@ -206,10 +206,16 @@ def register(mcp: MCPServer) -> None:
                 raise ToolError("날짜별은 186일, 달·해는 10년까지 한 번에 볼 수 있습니다. 기간을 나눠 주세요.")
             client = get_ext_client("opendata")
             key = f"weather:{no}:{a}:{z}"
-            rows = client.remembered(key)
-            if rows is None:
-                got = await client.rows(WEATHER, P_WEATHER, {"dataCd": "ASOS", "dateCd": "DAY", "startDt": f"{a:%Y%m%d}", "endDt": f"{z:%Y%m%d}", "stnIds": str(no)}, size=999, max_pages=5)
-                rows = client.remember(key, [weather_day(r) for r in got["items"]])
+            get = lambda s, e: client.rows(WEATHER, P_WEATHER, {"dataCd": "ASOS", "dateCd": "DAY", "startDt": f"{s:%Y%m%d}", "endDt": f"{e:%Y%m%d}", "stnIds": str(no)}, size=999, max_pages=5)  # noqa: E731
+            if getattr(client, "storing", False):  # 저장소: 한 해씩 통째로 받아 두면 기간을 바꿔 물어도 다시 쓴다
+                rows = []
+                for y in range(a.year, z.year + 1):
+                    got = await get(date(y, 1, 1), min(date(y, 12, 31), last))
+                    rows += [d for d in map(weather_day, got["items"]) if str(a) <= d["date"] <= str(z)]
+            else:
+                rows = client.remembered(key)
+                if rows is None:
+                    rows = client.remember(key, [weather_day(r) for r in (await get(a, z))["items"]])
             if not rows:
                 raise ToolError(f"{name} 관측소의 {a}~{z} 자료가 없습니다. 관측을 늦게 시작한 곳일 수 있습니다.")
             out: dict[str, Any] = {"station": name, "station_number": no, "from": str(a), "to": str(z), "by": by, "rows": rows if by == "day" else weather_sum(rows, 7 if by == "month" else 4),

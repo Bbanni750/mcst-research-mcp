@@ -27,7 +27,7 @@ CHOICES: dict[str, dict[str, tuple[str, ...]]] = {
     "query_remote_dataset": {"stat": _STAT},
     "kobis_box_office": {"period": ("daily", "weekly", "weekend", "weekdays"), "movie_type": ("all", "commercial", "diversity"), "nation": ("all", "korean", "foreign")},
     "kopis_search_performances": {"state": ("공연예정", "공연중", "공연완료", "01", "02", "03")},
-    "kopis_stats": {"basis": ("performance", "booking"), "by": ("day", "weekday", "area", "genre", "performance", "venue", "price", "time")},
+    "kopis_stats": {"basis": ("performance", "booking"), "by": ("year", "month", "day", "weekday", "area", "genre", "performance", "venue", "price", "time")},
     "tour_visitor_counts": {"direction": _DIRECTION},
     "tour_visitor_details": {"direction": _DIRECTION, "group_by": ("sex", "age", "purpose", "port")},
     "emp_job_seeking": {"group_by": ("none", "month", "sex", "age", "occupation", "industry")},
@@ -49,6 +49,7 @@ CHOICES: dict[str, dict[str, tuple[str, ...]]] = {
     "tour_region_index": {"kind": ("체류 강도", "소비 강도", "서비스 수요", "문화자원 수요", "관광객 다양성", "소비 다양성", "국제 다양성")},
     "weather_history": {"by": ("month", "day", "year")},
     "population_by_age": {"by": ("region", "district", "dong")},
+    "library_search": {"kind": ("작은도서관", "공공도서관", "전문·특수도서관", "대학도서관", "초등학교", "중학교", "고등학교", "국립도서관"), "by": ("kind", "region", "opened")},
     "culture_facilities": {"kind": ("박물관", "미술관", "공공도서관", "국립도서관", "문예회관", "지방문화원", "문화의집", "생활문화센터", "문학관", "지역문화재단"), "by": ("region", "district", "owner", "year")},
     "sports_fund": {"kind": ("실적", "예산"), "by": ("project", "program", "item", "org", "year", "list")},
     "airport_passengers": {"flight": ("국내", "국제"), "direction": ("출발", "도착"), "by": ("day", "hour", "weekday", "month", "type")},
@@ -105,6 +106,7 @@ RANGES: dict[str, dict[str, tuple[int, int | None]]] = {
     "tour_spot_crowding": {"limit": (1, 100)},
     "tour_related_spots": {"limit": (1, 50)},
     "pension_workplaces": {"limit": (1, 20)},
+    "library_search": {"limit": (1, 200), "opened_from": (1880, 2100), "opened_to": (1880, 2100)},
     "culture_facilities": {"limit": (1, 200)},
     "sports_fund": {"limit": (1, 200)},
     "game_ratings": {"limit": (1, 200)},
@@ -126,7 +128,7 @@ SECONDS: dict[str, float | None] = {
         "emp_job_seeking", "emp_insured", "emp_unemployment_benefit", "tour_visitor_counts", "tour_visitor_details", "tour_avg_stay", "tour_balance",
         "tour_region_visitors", "tour_region_index", "trade_by_country", "content_goods_trade", "content_service_trade", "permit_stats", "permit_search",
         "company_finance", "transit_routes", "transit_passengers", "weather_history", "population_by_age", "pension_workplaces", "sports_fund",
-        "airport_passengers", "game_ratings", "get_api_key_guide",
+        "airport_passengers", "game_ratings", "kopis_stats", "library_search", "get_api_key_guide",
     ), _MANY),
 }
 
